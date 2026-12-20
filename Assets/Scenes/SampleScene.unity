@@ -405,7 +405,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -466,6 +466,7 @@ GameObject:
   - component: {fileID: 519420031}
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
+  - component: {fileID: 519420033}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -591,6 +592,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &519420033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89a9bb81ced2c4bb09638519e3d86d10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CombatFeel
+  wickLight: {fileID: 1608077887}
+  strikeStop: 0.03
+  burstStop: 0.07
+  strikeShake: 0.05
+  burstShake: 0.25
+  shakeDuration: 0.15
+  reduceShake: 0
 --- !u!1 &563684422
 GameObject:
   m_ObjectHideFlags: 0
@@ -894,7 +914,7 @@ MonoBehaviour:
     rid: 1004014008798806020
   m_FalloffIntensity: 0.5
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 0.5
+  m_Intensity: 0.05
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: 00000000i
@@ -1549,6 +1569,8 @@ MonoBehaviour:
   emptyRadius: 2
   fullRadius: 7
   smoothTime: 0.1
+  flashRadius: 9
+  flashDuration: 0.4
   normalColor: {r: 1, g: 0.85, b: 0.6, a: 1}
   fadingColor: {r: 0.8, g: 0.35, b: 0.18, a: 1}
 --- !u!114 &1608077888
@@ -1572,7 +1594,7 @@ MonoBehaviour:
     rid: 1004014008798806308
   m_FalloffIntensity: 0.5
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 1
+  m_Intensity: 1.5
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: 00000000i

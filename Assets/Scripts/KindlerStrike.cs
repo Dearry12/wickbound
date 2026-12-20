@@ -78,6 +78,15 @@ public class KindlerStrike : MonoBehaviour
         else if (hitSomething) wick.Model.GainStrike();
 
         ShowSlash(burst);
+        PlayFeel(hitSomething, burst);
+    }
+
+    private static void PlayFeel(bool hitSomething, bool burst)
+    {
+        if (!hitSomething || CombatFeel.Instance == null) return;
+
+        if (burst) CombatFeel.Instance.PlayBurst();
+        else CombatFeel.Instance.PlayStrike();
     }
 
     // Menampilkan jangkauan pukulan. Nanti diganti animasi sungguhan.

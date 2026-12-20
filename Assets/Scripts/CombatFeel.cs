@@ -1,0 +1,81 @@
+using UnityEngine;
+
+// Memberi bobot pada pukulan: waktu berhenti sesaat, kamera bergetar, cahaya melebar.
+// Tidak mengubah kerusakan atau aturan combat apa pun.
+public class CombatFeel : MonoBehaviour
+{
+    public static CombatFeel Instance { get; private set; }
+
+    [SerializeField] private WickLight wickLight;
+
+    [Header("Waktu berhenti (detik)")]
+    [SerializeField] private float strikeStop = 0.03f;
+    [SerializeField] private float burstStop = 0.07f;
+
+    [Header("Getaran kamera (unit)")]
+    [SerializeField] private float strikeShake = 0.05f;
+    [SerializeField] private float burstShake = 0.25f;
+    [SerializeField] private float shakeDuration = 0.15f;
+    [SerializeField] private bool reduceShake;
+
+    private Vector3 restPosition;
+    private float stopTimer;
+    private float shakeTimer;
+    private float shakeStrength;
+
+    private void Awake()
+    {
+        Instance = this;
+        restPosition = transform.position;
+    }
+
+    private void OnDisable()
+    {
+        Time.timeScale = 1f;
+        if (Instance == this) Instance = null;
+    }
+
+    public void PlayStrike()
+    {
+        Play(strikeStop, strikeShake);
+    }
+
+    public void PlayBurst()
+    {
+        Play(burstStop, burstShake);
+        if (wickLight != null) wickLight.Flash();
+    }
+
+    private void Play(float stop, float shake)
+    {
+        // Durasi 0 berarti tanpa hit stop. Tanpa pengecekan ini waktu berhenti selamanya,
+        // karena tidak ada timer yang menyalakannya lagi.
+        if (stop > 0f)
+        {
+            stopTimer = stop;
+            Time.timeScale = 0f;
+        }
+
+        shakeTimer = shakeDuration;
+        shakeStrength = reduceShake ? 0f : shake;
+    }
+
+    private void LateUpdate()
+    {
+        // unscaledDeltaTime tetap berjalan walaupun waktu game sedang dihentikan.
+        if (stopTimer > 0f)
+        {
+            stopTimer -= Time.unscaledDeltaTime;
+            if (stopTimer <= 0f) Time.timeScale = 1f;
+        }
+
+        Vector2 offset = Vector2.zero;
+        if (shakeTimer > 0f)
+        {
+            shakeTimer -= Time.unscaledDeltaTime;
+            offset = Random.insideUnitCircle * (shakeStrength * Mathf.Max(shakeTimer, 0f) / shakeDuration);
+        }
+
+        transform.position = restPosition + (Vector3)offset;
+    }
+}

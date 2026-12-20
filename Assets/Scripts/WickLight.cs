@@ -12,6 +12,10 @@ public class WickLight : MonoBehaviour
     [SerializeField] private float fullRadius = 7f;
     [SerializeField] private float smoothTime = 0.1f;
 
+    [Header("Kilatan Burst")]
+    [SerializeField] private float flashRadius = 9f;
+    [SerializeField] private float flashDuration = 0.4f;
+
     [Header("Warna")]
     [SerializeField] private Color normalColor = new Color(1f, 0.85f, 0.60f);
     [SerializeField] private Color fadingColor = new Color(0.80f, 0.35f, 0.18f);
@@ -19,11 +23,17 @@ public class WickLight : MonoBehaviour
     private Light2D wickLight;
     private float radius;
     private float radiusVelocity;
+    private float flashTimer;
 
     private void Awake()
     {
         wickLight = GetComponent<Light2D>();
         radius = fullRadius;
+    }
+
+    public void Flash()
+    {
+        flashTimer = flashDuration;
     }
 
     // LateUpdate berjalan setelah semua Update, jadi cahaya mengikuti posisi terbaru Kindler.
@@ -36,8 +46,12 @@ public class WickLight : MonoBehaviour
         float goal = Mathf.Lerp(emptyRadius, fullRadius, target.Model.Normalized);
         radius = Mathf.SmoothDamp(radius, goal, ref radiusVelocity, smoothTime);
 
-        wickLight.pointLightOuterRadius = radius;
-        wickLight.pointLightInnerRadius = radius * 0.35f;
+        // Kilatan dimulai lebar, lalu mengecil kembali ke radius Wick yang baru.
+        flashTimer = Mathf.Max(0f, flashTimer - Time.deltaTime);
+        float shown = Mathf.Lerp(radius, Mathf.Max(radius, flashRadius), flashTimer / flashDuration);
+
+        wickLight.pointLightOuterRadius = shown;
+        wickLight.pointLightInnerRadius = shown * 0.35f;
         wickLight.color = target.Model.State == WickState.Fading ? fadingColor : normalColor;
     }
 }
