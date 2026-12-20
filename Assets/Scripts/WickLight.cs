@@ -44,7 +44,8 @@ public class WickLight : MonoBehaviour
         transform.position = target.transform.position;
 
         float goal = Mathf.Lerp(emptyRadius, fullRadius, target.Model.Normalized);
-        radius = Mathf.SmoothDamp(radius, goal, ref radiusVelocity, smoothTime);
+        // Saat hit stop deltaTime bernilai 0, dan SmoothDamp bisa membagi dengan 0.
+        if (Time.deltaTime > 0f) radius = Mathf.SmoothDamp(radius, goal, ref radiusVelocity, smoothTime);
 
         // Kilatan dimulai lebar, lalu mengecil kembali ke radius Wick yang baru.
         flashTimer = Mathf.Max(0f, flashTimer - Time.deltaTime);

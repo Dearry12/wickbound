@@ -26,7 +26,7 @@ public class CombatFeel : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-        restPosition = transform.position;
+        restPosition = transform.localPosition;
     }
 
     private void OnDisable()
@@ -76,6 +76,7 @@ public class CombatFeel : MonoBehaviour
             offset = Random.insideUnitCircle * (shakeStrength * Mathf.Max(shakeTimer, 0f) / shakeDuration);
         }
 
-        transform.position = restPosition + (Vector3)offset;
+        // Posisi lokal: getaran menumpang di atas gerakan CameraRig, tidak menimpanya.
+        transform.localPosition = restPosition + (Vector3)offset;
     }
 }

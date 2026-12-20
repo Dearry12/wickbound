@@ -60,6 +60,12 @@ public class WickModel
         Add(tuning.burstGain);
     }
 
+    // Dipakai sumber hangat di dunia, seperti suar yang sudah menyala.
+    public void Warm(float amount)
+    {
+        Add(amount);
+    }
+
     // Waktu hanya mengurangi Wick sampai drainFloor. Yang membawa pemain ke Fading adalah Dash.
     public void Tick(float deltaTime)
     {
