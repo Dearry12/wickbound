@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 // Serangan Kindler. Strike di dekat bara berubah menjadi Ignition Burst.
 [RequireComponent(typeof(KindlerMovement))]
@@ -28,8 +27,7 @@ public class KindlerStrike : MonoBehaviour
 
     private void Update()
     {
-        var keyboard = Keyboard.current;
-        if (keyboard == null || !keyboard.jKey.wasPressedThisFrame) return;
+        if (!KindlerInput.StrikePressed) return;
         if (movement.IsDashing || Time.time < nextStrikeTime) return;
 
         nextStrikeTime = Time.time + cooldown;
@@ -42,7 +40,7 @@ public class KindlerStrike : MonoBehaviour
 
         foreach (Collider2D hit in hits)
         {
-            if (!hit.TryGetComponent(out TrainingDummy target)) continue;
+            if (!hit.TryGetComponent(out IStrikeTarget target)) continue;
 
             Ember ember = Ember.FindNearest(hit.transform.position, igniteRadius);
 

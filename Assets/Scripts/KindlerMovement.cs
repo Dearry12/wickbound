@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class KindlerMovement : MonoBehaviour
 {
@@ -46,6 +45,7 @@ public class KindlerMovement : MonoBehaviour
     private float dashTimer;
     private float dashCooldownTimer;
     private Vector2 dashVelocity;
+    private float knockbackTimer;
 
     // Dibaca oleh script lain, hanya bisa diubah dari sini.
     public float Facing => facing;
@@ -59,15 +59,9 @@ public class KindlerMovement : MonoBehaviour
 
     private void Update()
     {
-        var keyboard = Keyboard.current;
-        if (keyboard == null) return;
-
-        moveInput = 0f;
-        if (keyboard.aKey.isPressed) moveInput -= 1f;
-        if (keyboard.dKey.isPressed) moveInput += 1f;
-
-        upHeld = keyboard.wKey.isPressed;
-        jumpHeld = keyboard.spaceKey.isPressed;
+        moveInput = KindlerInput.Move;
+        upHeld = KindlerInput.UpHeld;
+        jumpHeld = KindlerInput.JumpHeld;
 
         jumpBufferTimer -= Time.deltaTime;
         dashBufferTimer -= Time.deltaTime;
@@ -75,8 +69,8 @@ public class KindlerMovement : MonoBehaviour
         // Batas minimum menjaga tombol tetap terbaca oleh FixedUpdate
         // walaupun buffer di Inspector diisi 0.
         float minBuffer = Time.fixedDeltaTime * 2f;
-        if (keyboard.spaceKey.wasPressedThisFrame) jumpBufferTimer = Mathf.Max(jumpBuffer, minBuffer);
-        if (keyboard.kKey.wasPressedThisFrame) dashBufferTimer = Mathf.Max(dashBuffer, minBuffer);
+        if (KindlerInput.JumpPressed) jumpBufferTimer = Mathf.Max(jumpBuffer, minBuffer);
+        if (KindlerInput.DashPressed) dashBufferTimer = Mathf.Max(dashBuffer, minBuffer);
     }
 
     private void FixedUpdate()
@@ -87,6 +81,13 @@ public class KindlerMovement : MonoBehaviour
 
         coyoteTimer -= Time.fixedDeltaTime;
         dashCooldownTimer -= Time.fixedDeltaTime;
+
+        if (knockbackTimer > 0f)
+        {
+            knockbackTimer -= Time.fixedDeltaTime;
+            body.gravityScale = gravityScale;
+            return; // Terdorong: pemain belum bisa mengendalikan Kindler.
+        }
 
         if (IsGrounded() && velocity.y <= 0.01f)
         {
@@ -118,6 +119,23 @@ public class KindlerMovement : MonoBehaviour
 
         body.gravityScale = velocity.y < 0f ? gravityScale * fallMultiplier : gravityScale;
         body.linearVelocity = velocity;
+    }
+
+    public void Knockback(Vector2 velocity, float duration)
+    {
+        isDashing = false;
+        isJumping = false;
+        knockbackTimer = duration;
+        body.linearVelocity = velocity;
+    }
+
+    public void Teleport(Vector2 position)
+    {
+        isDashing = false;
+        isJumping = false;
+        knockbackTimer = 0f;
+        body.position = position;
+        body.linearVelocity = Vector2.zero;
     }
 
     private void StartDash()

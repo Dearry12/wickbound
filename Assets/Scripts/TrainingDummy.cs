@@ -1,8 +1,8 @@
 using UnityEngine;
 
-// Sasaran latihan. Nanti digantikan oleh Ashling.
+// Sasaran latihan yang diam, untuk menguji Strike dan Burst.
 [RequireComponent(typeof(Rigidbody2D), typeof(SpriteRenderer))]
-public class TrainingDummy : MonoBehaviour
+public class TrainingDummy : MonoBehaviour, IStrikeTarget
 {
     [SerializeField] private int maxHealth = 6;
     [SerializeField] private float knockbackDuration = 0.15f;
