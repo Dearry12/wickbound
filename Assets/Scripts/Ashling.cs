@@ -1,14 +1,9 @@
 using UnityEngine;
 
-// Musuh pertama. Menerjang ke posisi terakhir pemain, tepat di tempat bara tertinggal.
-[RequireComponent(typeof(Rigidbody2D), typeof(SpriteRenderer), typeof(BoxCollider2D))]
-public class Ashling : MonoBehaviour, IStrikeTarget
+// Musuh darat. Menerjang ke posisi terakhir pemain, tepat di tempat bara tertinggal.
+public class Ashling : Enemy
 {
-    private enum State { Chase, Windup, Lunge, Recover, Dead }
-
-    [Header("Target")]
-    [SerializeField] private KindlerHealth target;
-    [SerializeField] private LayerMask playerLayer;
+    private enum State { Chase, Windup, Lunge, Recover }
 
     [Header("Gerak")]
     [SerializeField] private float sightRange = 7f;
@@ -21,66 +16,19 @@ public class Ashling : MonoBehaviour, IStrikeTarget
     [SerializeField] private float signalTime = 0.15f;
     [SerializeField] private float lungeTime = 0.35f;
     [SerializeField] private float recoverTime = 0.80f;
-    [SerializeField] private float respawnTime = 1.5f;
-
-    [Header("Nyawa")]
-    [SerializeField] private int maxHealth = 6;
-    [SerializeField] private float knockbackDuration = 0.15f;
-    [SerializeField] private float flashDuration = 0.12f;
 
     private static readonly Color ChaseColor = new Color(0.23f, 0.26f, 0.31f);
     private static readonly Color WarningColor = new Color(0.85f, 0.87f, 0.89f);
     private static readonly Color RecoverColor = new Color(0.42f, 0.48f, 0.55f);
-    private static readonly Color BurstColor = new Color(0.96f, 0.60f, 0.14f);
 
-    private Rigidbody2D body;
-    private SpriteRenderer sprite;
-    private BoxCollider2D box;
-    private Vector2 startPosition;
     private State state;
-    private float stateTimer;
     private float lungeSpeed;
     private float lockedTargetX;
     private bool targetLocked;
-    private int health;
-    private float knockbackTimer;
-    private float knockbackSpeed;
-    private float flashTimer;
-    private Color flashColor;
 
-    private void Awake()
+    protected override void Think()
     {
-        body = GetComponent<Rigidbody2D>();
-        sprite = GetComponent<SpriteRenderer>();
-        box = GetComponent<BoxCollider2D>();
-        startPosition = body.position;
-        health = maxHealth;
-    }
-
-    private void Update()
-    {
-        flashTimer -= Time.deltaTime;
-        sprite.color = flashTimer > 0f ? flashColor : StateColor();
-
-        if (state != State.Dead) return;
-
-        stateTimer -= Time.deltaTime;
-        if (stateTimer <= 0f) Revive();
-    }
-
-    private void FixedUpdate()
-    {
-        if (state == State.Dead || target == null) return;
-
-        if (knockbackTimer > 0f)
-        {
-            knockbackTimer -= Time.fixedDeltaTime;
-            SetHorizontalSpeed(knockbackSpeed);
-            return;
-        }
-
-        stateTimer -= Time.fixedDeltaTime;
-        Vector2 toTarget = (Vector2)target.transform.position - body.position;
+        Vector2 toTarget = TargetPosition - body.position;
 
         switch (state)
         {
@@ -96,7 +44,7 @@ public class Ashling : MonoBehaviour, IStrikeTarget
                 if (!targetLocked && stateTimer <= signalTime)
                 {
                     targetLocked = true;
-                    lockedTargetX = target.transform.position.x;
+                    lockedTargetX = TargetPosition.x;
                 }
 
                 if (stateTimer <= 0f)
@@ -109,7 +57,7 @@ public class Ashling : MonoBehaviour, IStrikeTarget
 
             case State.Lunge:
                 SetHorizontalSpeed(lungeSpeed);
-                HitPlayer();
+                HitPlayer(lungeSpeed);
                 if (stateTimer <= 0f) Enter(State.Recover, recoverTime);
                 break;
 
@@ -120,25 +68,31 @@ public class Ashling : MonoBehaviour, IStrikeTarget
         }
     }
 
-    public void TakeHit(int damage, float direction, float knockbackDistance, bool isBurst)
+    protected override void OnBurst()
     {
-        if (state == State.Dead) return;
+        Enter(State.Recover, recoverTime);
+    }
 
-        health -= damage;
-        flashColor = isBurst ? BurstColor : Color.white;
-        flashTimer = flashDuration;
+    protected override void OnRevive()
+    {
+        Enter(State.Chase, 0f);
+    }
 
-        if (health <= 0)
+    protected override Color StateColor()
+    {
+        switch (state)
         {
-            Die();
-            return;
+            case State.Windup:
+                // Perlahan memucat, lalu putih terang saat waktunya Dash.
+                if (targetLocked) return Color.white;
+                return Color.Lerp(ChaseColor, WarningColor, 0.6f * (1f - stateTimer / windupTime));
+            case State.Lunge:
+                return Color.white;
+            case State.Recover:
+                return RecoverColor;
+            default:
+                return ChaseColor;
         }
-
-        knockbackSpeed = direction * knockbackDistance / knockbackDuration;
-        knockbackTimer = knockbackDuration;
-
-        // Hanya Burst yang cukup kuat untuk membatalkan serangan musuh.
-        if (isBurst) Enter(State.Recover, recoverTime);
     }
 
     private void Chase(Vector2 toTarget)
@@ -162,35 +116,6 @@ public class Ashling : MonoBehaviour, IStrikeTarget
         }
     }
 
-    private void HitPlayer()
-    {
-        Bounds bounds = box.bounds;
-        if (Physics2D.OverlapBox(bounds.center, bounds.size, 0f, playerLayer) == null) return;
-
-        float direction = lungeSpeed >= 0f ? 1f : -1f;
-        target.TryTakeHit(direction);
-    }
-
-    private void Die()
-    {
-        state = State.Dead;
-        stateTimer = respawnTime;
-        knockbackTimer = 0f;
-        sprite.enabled = false;
-        body.simulated = false;
-    }
-
-    // Muncul lagi supaya latihan bisa diulang. Dihapus saat ruangan sungguhan dibuat.
-    private void Revive()
-    {
-        health = maxHealth;
-        transform.position = startPosition;
-        body.simulated = true;
-        body.linearVelocity = Vector2.zero;
-        sprite.enabled = true;
-        Enter(State.Chase, 0f);
-    }
-
     private void Enter(State next, float duration)
     {
         state = next;
@@ -200,22 +125,5 @@ public class Ashling : MonoBehaviour, IStrikeTarget
     private void SetHorizontalSpeed(float speed)
     {
         body.linearVelocity = new Vector2(speed, body.linearVelocity.y);
-    }
-
-    private Color StateColor()
-    {
-        switch (state)
-        {
-            case State.Windup:
-                // Perlahan memucat, lalu putih terang saat waktunya Dash.
-                if (targetLocked) return Color.white;
-                return Color.Lerp(ChaseColor, WarningColor, 0.6f * (1f - stateTimer / windupTime));
-            case State.Lunge:
-                return Color.white;
-            case State.Recover:
-                return RecoverColor;
-            default:
-                return ChaseColor;
-        }
     }
 }
