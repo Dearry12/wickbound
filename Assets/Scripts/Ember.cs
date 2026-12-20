@@ -1,0 +1,71 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+// Satu gumpalan Ember Trail: muncul di titik awal Dash, mengecil, lalu padam.
+public class Ember : MonoBehaviour
+{
+    private const int MaxActive = 3;
+
+    // Daftar semua bara yang sedang menyala, dari yang tertua.
+    private static readonly List<Ember> active = new List<Ember>();
+
+    [SerializeField] private float lifetime = 2f;
+
+    private Vector3 startScale;
+    private float age;
+
+    private void Awake()
+    {
+        startScale = transform.localScale;
+    }
+
+    private void OnEnable()
+    {
+        active.Add(this);
+        if (active.Count > MaxActive) active[0].Extinguish();
+    }
+
+    private void OnDisable()
+    {
+        active.Remove(this);
+    }
+
+    private void Update()
+    {
+        age += Time.deltaTime;
+
+        if (age >= lifetime)
+        {
+            Extinguish();
+            return;
+        }
+
+        // Ukuran memberi tahu pemain sisa umur bara tanpa UI.
+        transform.localScale = startScale * Mathf.Lerp(1f, 0.3f, age / lifetime);
+    }
+
+    public void Extinguish()
+    {
+        gameObject.SetActive(false); // Langsung keluar dari daftar.
+        Destroy(gameObject);
+    }
+
+    // Mengembalikan bara terdekat dalam radius, atau null kalau tidak ada.
+    public static Ember FindNearest(Vector2 position, float radius)
+    {
+        Ember nearest = null;
+        float nearestDistance = radius;
+
+        foreach (Ember ember in active)
+        {
+            float distance = Vector2.Distance(position, ember.transform.position);
+            if (distance <= nearestDistance)
+            {
+                nearest = ember;
+                nearestDistance = distance;
+            }
+        }
+
+        return nearest;
+    }
+}
