@@ -13,7 +13,6 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     [SerializeField] private int maxHealth = 6;
     [SerializeField] private float knockbackDuration = 0.15f;
     [SerializeField] private float flashDuration = 0.12f;
-    [SerializeField] private float respawnTime = 1.5f;
 
     private static readonly Color BurstColor = new Color(0.96f, 0.60f, 0.14f);
 
@@ -25,7 +24,6 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     private BoxCollider2D box;
     private int health;
     private bool isDead;
-    private float respawnTimer;
     private float knockbackTimer;
     private float knockbackSpeed;
     private float flashTimer;
@@ -42,14 +40,19 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
         health = maxHealth;
     }
 
+    private void OnEnable()
+    {
+        if (target != null) target.WorldReset += Revive;
+    }
+
+    private void OnDisable()
+    {
+        if (target != null) target.WorldReset -= Revive;
+    }
+
     private void Update()
     {
-        if (isDead)
-        {
-            respawnTimer -= Time.deltaTime;
-            if (respawnTimer <= 0f) Revive();
-            return;
-        }
+        if (isDead) return;
 
         flashTimer -= Time.deltaTime;
         sprite.color = flashTimer > 0f ? flashColor : StateColor();
@@ -116,18 +119,18 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     private void Die()
     {
         isDead = true;
-        respawnTimer = respawnTime;
         knockbackTimer = 0f;
         sprite.enabled = false;
         body.simulated = false;
     }
 
-    // Muncul lagi supaya latihan bisa diulang. Dihapus saat ruangan sungguhan dibuat.
+    // Kembali ke keadaan awal setiap kali Kindler beristirahat atau terbentuk lagi.
     private void Revive()
     {
         isDead = false;
         health = maxHealth;
         flashTimer = 0f;
+        knockbackTimer = 0f;
         transform.position = startPosition;
         body.simulated = true;
         body.linearVelocity = Vector2.zero;

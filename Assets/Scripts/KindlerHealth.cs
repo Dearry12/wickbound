@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 // Wax Seals: nyawa Kindler.
@@ -10,10 +11,13 @@ public class KindlerHealth : MonoBehaviour
     [SerializeField] private float knockbackDuration = 0.18f;
     [SerializeField] private float fallLimit = -15f;
 
+    // Diumumkan saat Kindler beristirahat atau terbentuk lagi. Musuh mendengarkannya.
+    public event Action WorldReset;
+
     private KindlerMovement movement;
     private KindlerWick wick;
     private SpriteRenderer sprite;
-    private Vector2 startPosition;
+    private Vector2 checkpoint;
     private int seals;
     private float invulnerableTimer;
 
@@ -22,7 +26,7 @@ public class KindlerHealth : MonoBehaviour
         movement = GetComponent<KindlerMovement>();
         wick = GetComponent<KindlerWick>();
         sprite = GetComponent<SpriteRenderer>();
-        startPosition = transform.position;
+        checkpoint = transform.position;
         seals = maxSeals;
     }
 
@@ -58,12 +62,25 @@ public class KindlerHealth : MonoBehaviour
         return true;
     }
 
+    // Dipanggil Rest Brazier: pulih penuh dan mengingat tempat ini.
+    public void Rest(Vector2 position)
+    {
+        checkpoint = position;
+        Restore();
+    }
+
     private void Respawn()
     {
-        seals = maxSeals;
         invulnerableTimer = invulnerableTime;
+        movement.Teleport(checkpoint);
+        Restore();
+    }
+
+    private void Restore()
+    {
+        seals = maxSeals;
         wick.Model.Refill();
-        movement.Teleport(startPosition);
+        WorldReset?.Invoke();
     }
 
     // Tampilan sementara untuk prototipe.

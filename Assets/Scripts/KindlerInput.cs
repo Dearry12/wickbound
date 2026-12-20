@@ -49,6 +49,10 @@ public static class KindlerInput
         (Keyboard.current != null && Keyboard.current.kKey.wasPressedThisFrame) ||
         (Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame);
 
+    public static bool InteractPressed =>
+        (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame) ||
+        (Gamepad.current != null && Gamepad.current.buttonNorth.wasPressedThisFrame);
+
     public static bool StrikePressed =>
         (Keyboard.current != null && Keyboard.current.jKey.wasPressedThisFrame) ||
         (Gamepad.current != null && Gamepad.current.buttonWest.wasPressedThisFrame);
