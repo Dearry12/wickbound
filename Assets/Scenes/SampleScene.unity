@@ -298,7 +298,8 @@ MonoBehaviour:
   chaseSpeed: 2.5
   lungeRange: 4.5
   maxHeightDifference: 1.5
-  windupTime: 0.45
+  windupTime: 0.6
+  signalTime: 0.15
   lungeTime: 0.35
   recoverTime: 0.8
   respawnTime: 1.5
@@ -808,6 +809,9 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 256
+  slashDuration: 0.08
+  strikeColor: {r: 1, g: 0.95, b: 0.77, a: 1}
+  burstColor: {r: 0.96, g: 0.6, b: 0.14, a: 1}
   igniteRadius: 1
   burstDamage: 4
   burstKnockback: 3

@@ -17,7 +17,8 @@ public class Ashling : MonoBehaviour, IStrikeTarget
     [SerializeField] private float maxHeightDifference = 1.5f;
 
     [Header("Waktu")]
-    [SerializeField] private float windupTime = 0.45f;
+    [SerializeField] private float windupTime = 0.60f;
+    [SerializeField] private float signalTime = 0.15f;
     [SerializeField] private float lungeTime = 0.35f;
     [SerializeField] private float recoverTime = 0.80f;
     [SerializeField] private float respawnTime = 1.5f;
@@ -39,6 +40,8 @@ public class Ashling : MonoBehaviour, IStrikeTarget
     private State state;
     private float stateTimer;
     private float lungeSpeed;
+    private float lockedTargetX;
+    private bool targetLocked;
     private int health;
     private float knockbackTimer;
     private float knockbackSpeed;
@@ -87,10 +90,18 @@ public class Ashling : MonoBehaviour, IStrikeTarget
 
             case State.Windup:
                 SetHorizontalSpeed(0f);
+
+                // Tanda putih terang: posisi pemain dikunci. Dash setelah ini meloloskan pemain,
+                // dan bara tertinggal tepat di tempat Ashling akan berhenti.
+                if (!targetLocked && stateTimer <= signalTime)
+                {
+                    targetLocked = true;
+                    lockedTargetX = target.transform.position.x;
+                }
+
                 if (stateTimer <= 0f)
                 {
-                    // Posisi pemain dikunci sekarang. Dash setelah ini akan meloloskan pemain.
-                    float distance = Mathf.Clamp(toTarget.x, -sightRange, sightRange);
+                    float distance = Mathf.Clamp(lockedTargetX - body.position.x, -sightRange, sightRange);
                     lungeSpeed = distance / lungeTime;
                     Enter(State.Lunge, lungeTime);
                 }
@@ -142,6 +153,7 @@ public class Ashling : MonoBehaviour, IStrikeTarget
         else if (distance <= lungeRange)
         {
             SetHorizontalSpeed(0f);
+            targetLocked = false;
             Enter(State.Windup, windupTime);
         }
         else
@@ -195,8 +207,11 @@ public class Ashling : MonoBehaviour, IStrikeTarget
         switch (state)
         {
             case State.Windup:
+                // Perlahan memucat, lalu putih terang saat waktunya Dash.
+                if (targetLocked) return Color.white;
+                return Color.Lerp(ChaseColor, WarningColor, 0.6f * (1f - stateTimer / windupTime));
             case State.Lunge:
-                return WarningColor;
+                return Color.white;
             case State.Recover:
                 return RecoverColor;
             default:

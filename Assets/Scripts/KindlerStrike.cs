@@ -12,6 +12,11 @@ public class KindlerStrike : MonoBehaviour
     [SerializeField] private float strikeKnockback = 0.4f;
     [SerializeField] private LayerMask enemyLayer;
 
+    [Header("Tampilan sementara")]
+    [SerializeField] private float slashDuration = 0.08f;
+    [SerializeField] private Color strikeColor = new Color(1f, 0.95f, 0.77f);
+    [SerializeField] private Color burstColor = new Color(0.96f, 0.60f, 0.14f);
+
     [Header("Ignition Burst")]
     [SerializeField] private float igniteRadius = 1.5f;
     [SerializeField] private int burstDamage = 4;
@@ -19,14 +24,20 @@ public class KindlerStrike : MonoBehaviour
 
     private KindlerMovement movement;
     private float nextStrikeTime;
+    private SpriteRenderer slash;
+    private float slashTimer;
 
     private void Awake()
     {
         movement = GetComponent<KindlerMovement>();
+        slash = CreateSlash();
     }
 
     private void Update()
     {
+        slashTimer -= Time.deltaTime;
+        slash.enabled = slashTimer > 0f;
+
         if (!KindlerInput.StrikePressed) return;
         if (movement.IsDashing || Time.time < nextStrikeTime) return;
 
@@ -38,6 +49,8 @@ public class KindlerStrike : MonoBehaviour
     {
         Collider2D[] hits = Physics2D.OverlapBoxAll(HitboxCenter(movement.Facing), hitboxSize, 0f, enemyLayer);
 
+        bool burst = false;
+
         foreach (Collider2D hit in hits)
         {
             if (!hit.TryGetComponent(out IStrikeTarget target)) continue;
@@ -46,6 +59,7 @@ public class KindlerStrike : MonoBehaviour
 
             if (ember != null)
             {
+                burst = true;
                 ember.Extinguish();
                 target.TakeHit(burstDamage, movement.Facing, burstKnockback, true);
             }
@@ -54,6 +68,27 @@ public class KindlerStrike : MonoBehaviour
                 target.TakeHit(strikeDamage, movement.Facing, strikeKnockback, false);
             }
         }
+
+        ShowSlash(burst);
+    }
+
+    // Menampilkan jangkauan pukulan. Nanti diganti animasi sungguhan.
+    private void ShowSlash(bool burst)
+    {
+        slash.transform.position = HitboxCenter(movement.Facing);
+        slash.color = burst ? burstColor : strikeColor;
+        slash.enabled = true;
+        slashTimer = slashDuration;
+    }
+
+    private SpriteRenderer CreateSlash()
+    {
+        var renderer = new GameObject("Slash").AddComponent<SpriteRenderer>();
+        renderer.sprite = GetComponent<SpriteRenderer>().sprite;
+        renderer.transform.localScale = new Vector3(hitboxSize.x, hitboxSize.y, 1f);
+        renderer.sortingOrder = 1;
+        renderer.enabled = false;
+        return renderer;
     }
 
     private Vector2 HitboxCenter(float facing)
