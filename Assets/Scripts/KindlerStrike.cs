@@ -23,6 +23,7 @@ public class KindlerStrike : MonoBehaviour
     [SerializeField] private float burstKnockback = 3f;
 
     private KindlerMovement movement;
+    private KindlerWick wick;
     private float nextStrikeTime;
     private SpriteRenderer slash;
     private float slashTimer;
@@ -30,6 +31,7 @@ public class KindlerStrike : MonoBehaviour
     private void Awake()
     {
         movement = GetComponent<KindlerMovement>();
+        wick = GetComponent<KindlerWick>();
         slash = CreateSlash();
     }
 
@@ -49,11 +51,13 @@ public class KindlerStrike : MonoBehaviour
     {
         Collider2D[] hits = Physics2D.OverlapBoxAll(HitboxCenter(movement.Facing), hitboxSize, 0f, enemyLayer);
 
+        bool hitSomething = false;
         bool burst = false;
 
         foreach (Collider2D hit in hits)
         {
             if (!hit.TryGetComponent(out IStrikeTarget target)) continue;
+            hitSomething = true;
 
             Ember ember = Ember.FindNearest(hit.transform.position, igniteRadius);
 
@@ -68,6 +72,10 @@ public class KindlerStrike : MonoBehaviour
                 target.TakeHit(strikeDamage, movement.Facing, strikeKnockback, false);
             }
         }
+
+        // Wick bertambah sekali per pukulan, berapa pun musuh yang kena.
+        if (burst) wick.Model.GainBurst();
+        else if (hitSomething) wick.Model.GainStrike();
 
         ShowSlash(burst);
     }

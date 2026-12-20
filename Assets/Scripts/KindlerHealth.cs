@@ -11,6 +11,7 @@ public class KindlerHealth : MonoBehaviour
     [SerializeField] private float fallLimit = -15f;
 
     private KindlerMovement movement;
+    private KindlerWick wick;
     private SpriteRenderer sprite;
     private Vector2 startPosition;
     private int seals;
@@ -19,6 +20,7 @@ public class KindlerHealth : MonoBehaviour
     private void Awake()
     {
         movement = GetComponent<KindlerMovement>();
+        wick = GetComponent<KindlerWick>();
         sprite = GetComponent<SpriteRenderer>();
         startPosition = transform.position;
         seals = maxSeals;
@@ -60,6 +62,7 @@ public class KindlerHealth : MonoBehaviour
     {
         seals = maxSeals;
         invulnerableTimer = invulnerableTime;
+        wick.Model.Refill();
         movement.Teleport(startPosition);
     }
 
@@ -67,6 +70,6 @@ public class KindlerHealth : MonoBehaviour
     private void OnGUI()
     {
         var style = new GUIStyle(GUI.skin.label) { fontSize = Screen.height / 25 };
-        GUI.Label(new Rect(20f, 20f, Screen.width, Screen.height / 10f), $"Wax Seals: {seals}", style);
+        GUI.Label(new Rect(Screen.width * 0.12f, 20f, Screen.width, Screen.height / 10f), $"Wax Seals: {seals}", style);
     }
 }

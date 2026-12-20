@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[RequireComponent(typeof(KindlerWick))]
 public class KindlerMovement : MonoBehaviour
 {
     [Header("Lari")]
@@ -20,6 +21,7 @@ public class KindlerMovement : MonoBehaviour
     [SerializeField] private float dashDuration = 0.18f;
     [SerializeField] private float dashCooldown = 0.15f;
     [SerializeField] private float dashBuffer = 0.10f;
+    [SerializeField] private float fadingDashMultiplier = 0.75f;
     [SerializeField] private Ember emberPrefab;
 
     // Timer dianggap habis di bawah angka ini, supaya pembulatan float
@@ -28,6 +30,7 @@ public class KindlerMovement : MonoBehaviour
 
     private Rigidbody2D body;
     private BoxCollider2D box;
+    private KindlerWick wick;
 
     // Input: diisi di Update, dipakai di FixedUpdate.
     private float moveInput;
@@ -55,6 +58,7 @@ public class KindlerMovement : MonoBehaviour
     {
         body = GetComponent<Rigidbody2D>();
         box = GetComponent<BoxCollider2D>();
+        wick = GetComponent<KindlerWick>();
     }
 
     private void Update()
@@ -144,6 +148,10 @@ public class KindlerMovement : MonoBehaviour
             ? Vector2.up * (dashUpDistance / dashDuration)
             : Vector2.right * (facing * dashDistance / dashDuration);
 
+        // Dash lebih pendek saat api hampir padam.
+        if (wick.Model.State == WickState.Fading) dashVelocity *= fadingDashMultiplier;
+        bool leavesEmber = wick.Model.SpendDash();
+
         isDashing = true;
         isJumping = false;
         canDash = false;
@@ -152,7 +160,7 @@ public class KindlerMovement : MonoBehaviour
         dashCooldownTimer = dashDuration + dashCooldown;
 
         // Bara tertinggal di titik awal, bukan di titik akhir.
-        if (emberPrefab != null) Instantiate(emberPrefab, body.position, Quaternion.identity);
+        if (leavesEmber && emberPrefab != null) Instantiate(emberPrefab, body.position, Quaternion.identity);
     }
 
     private float ApplyJump(float velocityY)
