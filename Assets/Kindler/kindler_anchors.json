@@ -1,0 +1,1102 @@
+{
+ "head_Blazing": {
+  "cell": [
+   0,
+   0,
+   32,
+   32
+  ],
+  "WickTip": [
+   15,
+   7
+  ],
+  "base_row": 29,
+  "height": 18,
+  "width": 16,
+  "EyeAnchor": [
+   16,
+   21
+  ]
+ },
+ "head_Steady": {
+  "cell": [
+   32,
+   0,
+   32,
+   32
+  ],
+  "WickTip": [
+   15,
+   10
+  ],
+  "base_row": 29,
+  "height": 16,
+  "width": 16,
+  "EyeAnchor": [
+   16,
+   22
+  ]
+ },
+ "head_Fading": {
+  "cell": [
+   64,
+   0,
+   32,
+   32
+  ],
+  "WickTip": [
+   17,
+   14
+  ],
+  "base_row": 29,
+  "height": 12,
+  "width": 16,
+  "EyeAnchor": [
+   16,
+   25
+  ]
+ },
+ "head_Wick0": {
+  "cell": [
+   96,
+   0,
+   32,
+   32
+  ],
+  "WickTip": [
+   19,
+   20
+  ],
+  "base_row": 29,
+  "height": 10,
+  "width": 16,
+  "EyeAnchor": [
+   16,
+   26
+  ]
+ },
+ "weapon_Taper": {
+  "cell": [
+   0,
+   0,
+   32,
+   16
+  ],
+  "Grip": [
+   3,
+   8
+  ],
+  "length": 14
+ },
+ "weapon_LongMatch": {
+  "cell": [
+   32,
+   0,
+   32,
+   16
+  ],
+  "Grip": [
+   4,
+   8
+  ],
+  "length": 22
+ },
+ "weapon_TwinSpark": {
+  "cell": [
+   64,
+   0,
+   32,
+   16
+  ],
+  "Grip": [
+   2,
+   8
+  ],
+  "length": 6
+ },
+ "weapon_WaxLadle": {
+  "cell": [
+   96,
+   0,
+   32,
+   16
+  ],
+  "Grip": [
+   4,
+   6
+  ],
+  "length": 19
+ },
+ "scarf_tail": {
+  "cell": [
+   0,
+   0,
+   16,
+   7
+  ],
+  "Base": [
+   14,
+   3
+  ],
+  "length": 14,
+  "note": "pangkal kanan x=14, ujung kiri x=1"
+ },
+ "body_idle_f1": {
+  "cell": [
+   0,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   32,
+   37
+  ],
+  "HandAnchor": [
+   42,
+   49
+  ]
+ },
+ "body_idle_f2": {
+  "cell": [
+   64,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   32,
+   38
+  ],
+  "HandAnchor": [
+   42,
+   50
+  ]
+ },
+ "body_idle_f3": {
+  "cell": [
+   128,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   32,
+   37
+  ],
+  "HandAnchor": [
+   42,
+   49
+  ]
+ },
+ "body_idle_f4": {
+  "cell": [
+   192,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   32,
+   36
+  ],
+  "HandAnchor": [
+   42,
+   48
+  ]
+ },
+ "body_run_f1": {
+  "cell": [
+   0,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   34,
+   38
+  ],
+  "HandAnchor": [
+   39,
+   50
+  ]
+ },
+ "body_run_f2": {
+  "cell": [
+   64,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   34,
+   39
+  ],
+  "HandAnchor": [
+   38,
+   51
+  ]
+ },
+ "body_run_f3": {
+  "cell": [
+   128,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   34,
+   36
+  ],
+  "HandAnchor": [
+   45,
+   48
+  ]
+ },
+ "body_run_f4": {
+  "cell": [
+   192,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   34,
+   38
+  ],
+  "HandAnchor": [
+   46,
+   49
+  ]
+ },
+ "body_run_f5": {
+  "cell": [
+   256,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   34,
+   39
+  ],
+  "HandAnchor": [
+   45,
+   50
+  ]
+ },
+ "body_run_f6": {
+  "cell": [
+   320,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   34,
+   36
+  ],
+  "HandAnchor": [
+   40,
+   48
+  ]
+ },
+ "body_jump_f1": {
+  "cell": [
+   0,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   32,
+   41
+  ],
+  "HandAnchor": [
+   42,
+   53
+  ]
+ },
+ "body_jump_f2": {
+  "cell": [
+   64,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   32,
+   33
+  ],
+  "HandAnchor": [
+   43,
+   44
+  ]
+ },
+ "body_jump_f3": {
+  "cell": [
+   128,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   32,
+   38
+  ],
+  "HandAnchor": [
+   44,
+   47
+  ]
+ },
+ "body_jump_f4": {
+  "cell": [
+   192,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   32,
+   35
+  ],
+  "HandAnchor": [
+   40,
+   43
+  ]
+ },
+ "body_dash_f1": {
+  "cell": [
+   0,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   30,
+   40
+  ],
+  "HandAnchor": [
+   36,
+   50
+  ]
+ },
+ "body_dash_f2": {
+  "cell": [
+   64,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   36,
+   41
+  ],
+  "HandAnchor": [
+   47,
+   52
+  ]
+ },
+ "body_strike_f1": {
+  "cell": [
+   0,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   31,
+   38
+  ],
+  "HandAnchor": [
+   30,
+   48
+  ],
+  "weapon_angle": 160
+ },
+ "body_strike_f2": {
+  "cell": [
+   64,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   34,
+   38
+  ],
+  "HandAnchor": [
+   48,
+   48
+  ],
+  "weapon_angle": 0
+ },
+ "body_strike_f3": {
+  "cell": [
+   128,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   35,
+   38
+  ],
+  "HandAnchor": [
+   50,
+   49
+  ],
+  "weapon_angle": -10
+ },
+ "body_strike_f4": {
+  "cell": [
+   192,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   33,
+   38
+  ],
+  "HandAnchor": [
+   44,
+   50
+  ],
+  "weapon_angle": -30
+ },
+ "body_strike_f5": {
+  "cell": [
+   256,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   33,
+   39
+  ],
+  "HandAnchor": [
+   40,
+   56
+  ],
+  "weapon_angle": -120
+ },
+ "body_strike_f6": {
+  "cell": [
+   320,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   33,
+   35
+  ],
+  "HandAnchor": [
+   46,
+   40
+  ],
+  "weapon_angle": 60
+ },
+ "body_strike_f7": {
+  "cell": [
+   384,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   33,
+   34
+  ],
+  "HandAnchor": [
+   45,
+   36
+  ],
+  "weapon_angle": 80
+ },
+ "body_strike_f8": {
+  "cell": [
+   448,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   33,
+   37
+  ],
+  "HandAnchor": [
+   44,
+   44
+  ],
+  "weapon_angle": 45
+ },
+ "body_strike_f9": {
+  "cell": [
+   512,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   31,
+   34
+  ],
+  "HandAnchor": [
+   28,
+   34
+  ],
+  "weapon_angle": 110
+ },
+ "body_strike_f10": {
+  "cell": [
+   576,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   34,
+   37
+  ],
+  "HandAnchor": [
+   48,
+   46
+  ],
+  "weapon_angle": 20
+ },
+ "body_strike_f11": {
+  "cell": [
+   640,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   35,
+   41
+  ],
+  "HandAnchor": [
+   50,
+   57
+  ],
+  "weapon_angle": -45
+ },
+ "body_strike_f12": {
+  "cell": [
+   704,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   33,
+   38
+  ],
+  "HandAnchor": [
+   45,
+   52
+  ],
+  "weapon_angle": -20
+ },
+ "body_hurt_f1": {
+  "cell": [
+   0,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   29,
+   39
+  ],
+  "HandAnchor": [
+   45,
+   44
+  ]
+ },
+ "body_hurt_f2": {
+  "cell": [
+   64,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   31,
+   38
+  ],
+  "HandAnchor": [
+   41,
+   51
+  ]
+ },
+ "body_form_f1": {
+  "cell": [
+   0,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   32,
+   59
+  ],
+  "HandAnchor": [
+   40,
+   61
+  ]
+ },
+ "body_form_f2": {
+  "cell": [
+   64,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   32,
+   55
+  ],
+  "HandAnchor": [
+   40,
+   60
+  ]
+ },
+ "body_form_f3": {
+  "cell": [
+   128,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   32,
+   46
+  ],
+  "HandAnchor": [
+   40,
+   56
+  ]
+ },
+ "body_form_f4": {
+  "cell": [
+   192,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   32,
+   35
+  ],
+  "HandAnchor": [
+   41,
+   54
+  ]
+ },
+ "body_form_f5": {
+  "cell": [
+   256,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   32,
+   39
+  ],
+  "HandAnchor": [
+   41,
+   51
+  ]
+ },
+ "body_form_f6": {
+  "cell": [
+   320,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   32,
+   37
+  ],
+  "HandAnchor": [
+   42,
+   49
+  ]
+ },
+ "body_walk_f1": {
+  "cell": [
+   0,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   32,
+   37
+  ],
+  "HandAnchor": [
+   41,
+   49
+  ]
+ },
+ "body_walk_f2": {
+  "cell": [
+   64,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   32,
+   38
+  ],
+  "HandAnchor": [
+   41,
+   50
+  ]
+ },
+ "body_walk_f3": {
+  "cell": [
+   128,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   32,
+   36
+  ],
+  "HandAnchor": [
+   42,
+   48
+  ]
+ },
+ "body_walk_f4": {
+  "cell": [
+   192,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   32,
+   37
+  ],
+  "HandAnchor": [
+   43,
+   49
+  ]
+ },
+ "body_walk_f5": {
+  "cell": [
+   256,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   32,
+   38
+  ],
+  "HandAnchor": [
+   43,
+   50
+  ]
+ },
+ "body_walk_f6": {
+  "cell": [
+   320,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   32,
+   36
+  ],
+  "HandAnchor": [
+   42,
+   48
+  ]
+ },
+ "body_fall_f1": {
+  "cell": [
+   0,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   32,
+   35
+  ],
+  "HandAnchor": [
+   40,
+   43
+  ]
+ },
+ "body_fall_f2": {
+  "cell": [
+   64,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   32,
+   35
+  ],
+  "HandAnchor": [
+   40,
+   42
+  ]
+ },
+ "body_death_f1": {
+  "cell": [
+   0,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   32,
+   37
+  ],
+  "HandAnchor": [
+   42,
+   49
+  ]
+ },
+ "body_death_f2": {
+  "cell": [
+   64,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   32,
+   39
+  ],
+  "HandAnchor": [
+   41,
+   51
+  ]
+ },
+ "body_death_f3": {
+  "cell": [
+   128,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   32,
+   46
+  ],
+  "HandAnchor": [
+   40,
+   56
+  ]
+ },
+ "body_death_f4": {
+  "cell": [
+   192,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   32,
+   55
+  ],
+  "HandAnchor": [
+   40,
+   60
+  ]
+ },
+ "body_death_f5": {
+  "cell": [
+   256,
+   0,
+   64,
+   64
+  ],
+  "HeadAnchor": [
+   32,
+   59
+  ],
+  "HandAnchor": [
+   40,
+   61
+  ]
+ },
+ "eyes_normal": {
+  "cell": [
+   0,
+   0,
+   12,
+   3
+  ],
+  "pivot": [
+   6,
+   1
+  ],
+  "note": "pivot (6,1) diletakkan di EyeAnchor kepala"
+ },
+ "eyes_blink_half": {
+  "cell": [
+   12,
+   0,
+   12,
+   3
+  ],
+  "pivot": [
+   6,
+   1
+  ],
+  "note": "pivot (6,1) diletakkan di EyeAnchor kepala"
+ },
+ "eyes_blink_closed": {
+  "cell": [
+   24,
+   0,
+   12,
+   3
+  ],
+  "pivot": [
+   6,
+   1
+  ],
+  "note": "pivot (6,1) diletakkan di EyeAnchor kepala"
+ },
+ "eyes_hurt": {
+  "cell": [
+   36,
+   0,
+   12,
+   3
+  ],
+  "pivot": [
+   6,
+   1
+  ],
+  "note": "pivot (6,1) diletakkan di EyeAnchor kepala"
+ },
+ "eyes_focus": {
+  "cell": [
+   48,
+   0,
+   12,
+   3
+  ],
+  "pivot": [
+   6,
+   1
+  ],
+  "note": "pivot (6,1) diletakkan di EyeAnchor kepala"
+ },
+ "eyes_dim": {
+  "cell": [
+   60,
+   0,
+   12,
+   3
+  ],
+  "pivot": [
+   6,
+   1
+  ],
+  "note": "pivot (6,1) diletakkan di EyeAnchor kepala"
+ },
+ "scarf_tail_idle_1": {
+  "cell": [
+   0,
+   0,
+   16,
+   9
+  ],
+  "Base": [
+   14,
+   4
+  ]
+ },
+ "scarf_tail_idle_2": {
+  "cell": [
+   16,
+   0,
+   16,
+   9
+  ],
+  "Base": [
+   14,
+   4
+  ]
+ },
+ "scarf_tail_run_1": {
+  "cell": [
+   32,
+   0,
+   16,
+   9
+  ],
+  "Base": [
+   14,
+   4
+  ]
+ },
+ "scarf_tail_run_2": {
+  "cell": [
+   48,
+   0,
+   16,
+   9
+  ],
+  "Base": [
+   14,
+   4
+  ]
+ },
+ "scarf_tail_run_3": {
+  "cell": [
+   64,
+   0,
+   16,
+   9
+  ],
+  "Base": [
+   14,
+   4
+  ]
+ },
+ "scarf_tail_run_4": {
+  "cell": [
+   80,
+   0,
+   16,
+   9
+  ],
+  "Base": [
+   14,
+   4
+  ]
+ },
+ "scarf_tail_dash": {
+  "cell": [
+   96,
+   0,
+   16,
+   9
+  ],
+  "Base": [
+   14,
+   4
+  ]
+ }
+}

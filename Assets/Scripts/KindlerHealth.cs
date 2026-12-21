@@ -16,7 +16,7 @@ public class KindlerHealth : MonoBehaviour
 
     private KindlerMovement movement;
     private KindlerWick wick;
-    private SpriteRenderer sprite;
+    private SpriteRenderer[] sprites;
     private Vector2 checkpoint;
     private int seals;
     private float invulnerableTimer;
@@ -25,7 +25,8 @@ public class KindlerHealth : MonoBehaviour
     {
         movement = GetComponent<KindlerMovement>();
         wick = GetComponent<KindlerWick>();
-        sprite = GetComponent<SpriteRenderer>();
+        // Semua bagian Kindler: kotak lama, badan, kepala, mata, dan seterusnya.
+        sprites = GetComponentsInChildren<SpriteRenderer>(true);
         checkpoint = transform.position;
         seals = maxSeals;
     }
@@ -35,10 +36,13 @@ public class KindlerHealth : MonoBehaviour
         invulnerableTimer -= Time.deltaTime;
 
         // Berkedip selama kebal.
-        Color color = sprite.color;
         bool dim = invulnerableTimer > 0f && Mathf.Repeat(Time.time, 0.16f) < 0.08f;
-        color.a = dim ? 0.3f : 1f;
-        sprite.color = color;
+        foreach (SpriteRenderer part in sprites)
+        {
+            Color color = part.color;
+            color.a = dim ? 0.3f : 1f;
+            part.color = color;
+        }
 
         if (transform.position.y < fallLimit) Respawn();
     }

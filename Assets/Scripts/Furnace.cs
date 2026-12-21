@@ -69,7 +69,8 @@ public class Furnace : MonoBehaviour
         // Kindler masuk ke tungku dan tidak keluar lagi.
         player.Teleport(player.transform.position);
         player.enabled = false;
-        player.GetComponent<SpriteRenderer>().enabled = false;
+        foreach (SpriteRenderer part in player.GetComponentsInChildren<SpriteRenderer>())
+            part.enabled = false;
 
         var strike = player.GetComponent<KindlerStrike>();
         if (strike != null) strike.enabled = false;
