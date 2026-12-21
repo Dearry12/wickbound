@@ -21,6 +21,7 @@ public class Furnace : MonoBehaviour
     [SerializeField] private float effigyWakeTime = 1.5f;
 
     private SpriteRenderer sprite;
+    private Collider2D playerBody;
     private bool isLit;
     private float timer;
     private float darkIntensity;
@@ -32,6 +33,7 @@ public class Furnace : MonoBehaviour
     private void Awake()
     {
         sprite = GetComponent<SpriteRenderer>();
+        if (player != null) playerBody = player.GetComponent<Collider2D>();
         if (lastEmber != null) lastEmber.SetActive(false);
         if (effigy != null) effigyColor = effigy.color;
     }
@@ -40,7 +42,7 @@ public class Furnace : MonoBehaviour
     {
         if (!isLit)
         {
-            if (player != null && CanEnter && Inside(player.transform.position)) Ignite();
+            if (player != null && CanEnter && Touching()) Ignite();
             return;
         }
 
@@ -76,11 +78,15 @@ public class Furnace : MonoBehaviour
         if (lastEmber != null) lastEmber.SetActive(true);
     }
 
-    private bool Inside(Vector2 point)
+    // Cukup bersentuhan dengan tungku, tidak perlu masuk sampai ke tengah.
+    private bool Touching()
     {
-        Bounds bounds = sprite.bounds;
-        return point.x >= bounds.min.x && point.x <= bounds.max.x
-            && point.y >= bounds.min.y && point.y <= bounds.max.y;
+        if (playerBody == null) return false;
+
+        Bounds furnace = sprite.bounds;
+        Bounds kindler = playerBody.bounds;
+        return kindler.max.x >= furnace.min.x && kindler.min.x <= furnace.max.x
+            && kindler.max.y >= furnace.min.y && kindler.min.y <= furnace.max.y;
     }
 
     // Tampilan sementara untuk prototipe.
