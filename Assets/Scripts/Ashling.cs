@@ -106,7 +106,10 @@ public class Ashling : Enemy
         }
         else if (distance <= lungeRange)
         {
+            // Diam menunggu kalau musuh lain sedang menyerang.
             SetHorizontalSpeed(0f);
+            if (!TryClaimAttack()) return;
+
             targetLocked = false;
             Enter(State.Windup, windupTime);
         }
@@ -118,6 +121,7 @@ public class Ashling : Enemy
 
     private void Enter(State next, float duration)
     {
+        if (next == State.Chase) ReleaseAttack();
         state = next;
         stateTimer = duration;
     }

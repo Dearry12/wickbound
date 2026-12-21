@@ -16,6 +16,12 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
 
     private static readonly Color BurstColor = new Color(0.96f, 0.60f, 0.14f);
 
+    // Giliran menyerang: hanya satu musuh yang boleh bersiap menyerang pada satu waktu,
+    // lalu ada jeda singkat sebelum musuh berikutnya boleh mulai.
+    private const float AttackGap = 0.5f;
+    private static Enemy attacker;
+    private static float nextAttackTime;
+
     protected Rigidbody2D body;
     protected Vector2 startPosition;
     protected float stateTimer;
@@ -55,6 +61,26 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     private void OnDisable()
     {
         if (target != null) target.WorldReset -= Revive;
+        ReleaseAttack();
+    }
+
+    // Minta giliran sebelum mulai ancang-ancang. False berarti tunggu dulu.
+    protected bool TryClaimAttack()
+    {
+        if (attacker == this) return true;
+        if (attacker != null || Time.time < nextAttackTime) return false;
+
+        attacker = this;
+        return true;
+    }
+
+    // Lepaskan giliran setelah serangan selesai, dibatalkan, atau musuh kalah.
+    protected void ReleaseAttack()
+    {
+        if (attacker != this) return;
+
+        attacker = null;
+        nextAttackTime = Time.time + AttackGap;
     }
 
     private void Update()
@@ -137,6 +163,7 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
         knockbackTimer = 0f;
         sprite.enabled = false;
         body.simulated = false;
+        ReleaseAttack();
         OnDefeated();
     }
 
@@ -147,6 +174,7 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     {
         if (isDead && StaysDefeated) return;
 
+        ReleaseAttack();
         isDead = false;
         health = maxHealth;
         flashTimer = 0f;

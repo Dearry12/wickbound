@@ -155,7 +155,8 @@ public class PaleMoth : Enemy
         Vector2 perch = TargetPosition + new Vector2(side * hoverOffset.x, hoverOffset.y);
 
         // Batas waktu mencegahnya menunggu selamanya kalau posisinya terhalang dinding.
-        if (FlyTo(perch, hoverSpeed) || stateTimer <= 0f)
+        // Tetap melayang menunggu kalau musuh lain sedang menyerang.
+        if ((FlyTo(perch, hoverSpeed) || stateTimer <= 0f) && TryClaimAttack())
         {
             targetLocked = false;
             Enter(State.Windup, windupTime);
@@ -213,6 +214,8 @@ public class PaleMoth : Enemy
 
     private void Enter(State next, float duration)
     {
+        bool attacking = next == State.Windup || next == State.Dive || next == State.Recover;
+        if (!attacking) ReleaseAttack();
         state = next;
         stateTimer = duration;
     }
