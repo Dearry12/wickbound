@@ -46,6 +46,12 @@ public class CombatFeel : MonoBehaviour
         if (wickLight != null) wickLight.Flash();
     }
 
+    // Benturan dari musuh: hanya getaran, tanpa hit stop dan kilatan.
+    public void PlayImpact()
+    {
+        Play(0f, burstShake);
+    }
+
     private void Play(float stop, float shake)
     {
         // Durasi 0 berarti tanpa hit stop. Tanpa pengecekan ini waktu berhenti selamanya,

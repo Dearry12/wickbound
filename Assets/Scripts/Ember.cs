@@ -50,6 +50,16 @@ public class Ember : MonoBehaviour
         Destroy(gameObject);
     }
 
+    // Memadamkan semua bara dalam radius, misalnya saat tudung The Snuffer menghantam.
+    public static void ExtinguishWithin(Vector2 position, float radius)
+    {
+        // Disalin dulu, karena Extinguish mengubah daftar yang sedang dibaca.
+        foreach (Ember ember in active.ToArray())
+        {
+            if (Vector2.Distance(position, ember.transform.position) <= radius) ember.Extinguish();
+        }
+    }
+
     // Mengembalikan bara terdekat dalam radius, atau null kalau tidak ada.
     public static Ember FindNearest(Vector2 position, float radius)
     {

@@ -30,6 +30,13 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     private Color flashColor;
 
     protected Vector2 TargetPosition => target.transform.position;
+    protected Bounds BodyBounds => box.bounds;
+    protected int Health => health;
+    protected int MaxHealth => maxHealth;
+
+    // Boss tidak terdorong, dan tidak kembali setelah dikalahkan.
+    protected virtual bool CanBeKnockedBack => true;
+    protected virtual bool StaysDefeated => false;
 
     protected virtual void Awake()
     {
@@ -87,8 +94,11 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
             return;
         }
 
-        knockbackSpeed = direction * knockbackDistance / knockbackDuration;
-        knockbackTimer = knockbackDuration;
+        if (CanBeKnockedBack)
+        {
+            knockbackSpeed = direction * knockbackDistance / knockbackDuration;
+            knockbackTimer = knockbackDuration;
+        }
 
         // Hanya Burst yang cukup kuat untuk membatalkan serangan musuh.
         if (isBurst) OnBurst();
@@ -110,8 +120,13 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
 
     protected void HitPlayer(float direction)
     {
-        Bounds bounds = box.bounds;
-        if (Physics2D.OverlapBox(bounds.center, bounds.size, 0f, playerLayer) == null) return;
+        HitPlayerInArea(box.bounds.center, box.bounds.size, direction);
+    }
+
+    // Untuk serangan yang tidak memakai tubuh musuh, seperti tudung The Snuffer.
+    protected void HitPlayerInArea(Vector2 center, Vector2 size, float direction)
+    {
+        if (Physics2D.OverlapBox(center, size, 0f, playerLayer) == null) return;
 
         target.TryTakeHit(direction >= 0f ? 1f : -1f);
     }
@@ -122,11 +137,16 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
         knockbackTimer = 0f;
         sprite.enabled = false;
         body.simulated = false;
+        OnDefeated();
     }
+
+    protected virtual void OnDefeated() { }
 
     // Kembali ke keadaan awal setiap kali Kindler beristirahat atau terbentuk lagi.
     private void Revive()
     {
+        if (isDead && StaysDefeated) return;
+
         isDead = false;
         health = maxHealth;
         flashTimer = 0f;
