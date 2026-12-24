@@ -40,7 +40,10 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     public event Action Telegraphed;
     public event Action Attacked;
 
-    // Didengarkan oleh simpanan.
+    // Kena pukul, termasuk pukulan terakhir. Didengarkan oleh suara.
+    public event Action Damaged;
+
+    // Didengarkan oleh simpanan dan suara.
     public event Action Defeated;
 
     // Dibaca oleh UI.
@@ -128,6 +131,7 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
         health -= damage;
         flashColor = isBurst ? BurstColor : Color.white;
         flashTimer = flashDuration;
+        Damaged?.Invoke();
 
         if (health <= 0)
         {

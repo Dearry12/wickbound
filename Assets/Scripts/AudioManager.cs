@@ -15,6 +15,9 @@ public class Sound
     // Jeda minimum sebelum suara yang sama boleh berbunyi lagi.
     public float minInterval = 0.05f;
 
+    // Seberapa jauh ambience mengalah sesaat, supaya hantaman terasa lebih besar.
+    [Range(0f, 1f)] public float duck;
+
     // Tetap jelas saat Fading meredam suara lain. Dipakai musuh, supaya aba-abanya terdengar.
     public bool staysClear;
 }
@@ -25,16 +28,18 @@ public class AudioManager : MonoBehaviour
     private static AudioManager instance;
 
     [SerializeField, Range(0f, 1f)] private float masterVolume = 0.8f;
-    [SerializeField] private int voiceCount = 10;
+    [SerializeField] private int voiceCount = 14;
 
     [Header("Ambience")]
     [SerializeField] private AudioClip ambienceClip;
     [SerializeField, Range(0f, 1f)] private float ambienceVolume = 0.25f;
+    [SerializeField] private float duckRecovery = 0.5f; // detik sampai ambience kembali penuh
 
     // Jumlah AudioSource tetap, jadi suara tidak bisa menumpuk tanpa batas.
     private AudioSource[] voices;
     private float[] voiceStart;
     private AudioSource ambience;
+    private float duck; // 0 ambience penuh, 1 hening
 
     // Dikenali dari rekaman pertamanya, jadi dua Ashling tidak membunyikan suara yang sama bersamaan.
     private readonly Dictionary<AudioClip, float> lastPlayed = new Dictionary<AudioClip, float>();
@@ -62,8 +67,8 @@ public class AudioManager : MonoBehaviour
 
     private void Update()
     {
-        // Supaya volume bisa diatur dari Inspector sambil bermain.
-        ambience.volume = ambienceVolume * masterVolume;
+        duck = Mathf.MoveTowards(duck, 0f, Time.unscaledDeltaTime / duckRecovery);
+        ambience.volume = ambienceVolume * masterVolume * (1f - duck);
     }
 
     // Aman dipanggil walaupun scene tidak punya AudioManager.
@@ -78,6 +83,8 @@ public class AudioManager : MonoBehaviour
         float now = Time.unscaledTime;
         if (lastPlayed.TryGetValue(sound.clips[0], out float last) && now - last < sound.minInterval) return;
         lastPlayed[sound.clips[0]] = now;
+
+        duck = Mathf.Max(duck, sound.duck);
 
         int index = FindVoice();
         voiceStart[index] = now;

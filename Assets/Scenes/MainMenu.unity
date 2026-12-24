@@ -940,6 +940,7 @@ MonoBehaviour:
   voiceCount: 10
   ambienceClip: {fileID: 8300000, guid: f0dbfe078a3234b5b9b6c0f65c35d3fd, type: 3}
   ambienceVolume: 0.5
+  duckRecovery: 0.5
 --- !u!4 &548228584
 Transform:
   m_ObjectHideFlags: 0

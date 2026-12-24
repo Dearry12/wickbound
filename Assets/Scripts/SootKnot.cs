@@ -19,6 +19,7 @@ public class SootKnot : MonoBehaviour, IStrikeTarget
 
     // Didengarkan oleh suara.
     public event Action Broken;
+    public event Action Resisted; // Strike biasa tidak mempan
 
     // Dibaca oleh simpanan.
     public bool IsBroken => isBroken;
@@ -59,7 +60,11 @@ public class SootKnot : MonoBehaviour, IStrikeTarget
         if (isBroken) return;
 
         flashTimer = flashDuration;
-        if (!isBurst) return;
+        if (!isBurst)
+        {
+            Resisted?.Invoke();
+            return;
+        }
 
         Break();
         Broken?.Invoke();

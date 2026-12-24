@@ -8,6 +8,10 @@ public class EnemySounds : MonoBehaviour
     [SerializeField] private Sound attack;
     [SerializeField] private Sound slam; // hanya The Snuffer
 
+    [Header("Bahan tubuhnya, menumpang di atas suara pukulan Kindler")]
+    [SerializeField] private Sound hit;
+    [SerializeField] private Sound defeat;
+
     private Enemy enemy;
     private Snuffer snuffer; // null untuk musuh biasa
 
@@ -21,6 +25,8 @@ public class EnemySounds : MonoBehaviour
     {
         enemy.Telegraphed += OnTelegraphed;
         enemy.Attacked += OnAttacked;
+        enemy.Damaged += OnDamaged;
+        enemy.Defeated += OnDefeated;
         if (snuffer != null) snuffer.Slammed += OnSlammed;
     }
 
@@ -28,10 +34,14 @@ public class EnemySounds : MonoBehaviour
     {
         enemy.Telegraphed -= OnTelegraphed;
         enemy.Attacked -= OnAttacked;
+        enemy.Damaged -= OnDamaged;
+        enemy.Defeated -= OnDefeated;
         if (snuffer != null) snuffer.Slammed -= OnSlammed;
     }
 
     private void OnTelegraphed() => AudioManager.Play(telegraph);
     private void OnAttacked() => AudioManager.Play(attack);
+    private void OnDamaged() => AudioManager.Play(hit);
+    private void OnDefeated() => AudioManager.Play(defeat);
     private void OnSlammed() => AudioManager.Play(slam);
 }

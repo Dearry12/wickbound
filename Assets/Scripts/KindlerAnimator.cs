@@ -7,7 +7,6 @@ public enum KindlerPose { Idle, Walk, Run, Jump, Fall, Dash, Strike, Hurt, Form,
 [RequireComponent(typeof(Animator))]
 public class KindlerAnimator : MonoBehaviour
 {
-    private const int StrikeCount = 3;
     private const float MovingSpeed = 0.1f;
 
     [SerializeField] private float walkBelowSpeed = 4f;
@@ -20,15 +19,12 @@ public class KindlerAnimator : MonoBehaviour
 
     [Header("Rangkaian Strike")]
     [SerializeField] private float strikeWindup = 0.03f;
-    [SerializeField] private float comboReset = 0.6f;
 
     private Animator animator;
     private KindlerMovement movement;
     private KindlerHealth health;
     private KindlerStrike strike;
     private float poseTimer;
-    private float lastStrikeTime = float.NegativeInfinity;
-    private int strikeIndex;
 
     // Dibaca kepala, mata, api, dan syal.
     public KindlerPose Pose { get; private set; } = KindlerPose.Idle;
@@ -94,14 +90,10 @@ public class KindlerAnimator : MonoBehaviour
 
     private void OnStruck(bool hitSomething)
     {
-        bool continues = Time.time - lastStrikeTime < comboReset;
-        strikeIndex = continues ? (strikeIndex + 1) % StrikeCount : 0;
-        lastStrikeTime = Time.time;
-
         // Pukulan yang kena langsung mulai dari tebasan. Kalau tidak,
         // hit stop akan membekukan Kindler di pose ancang-ancang.
         float start = hitSomething ? strikeWindup : 0f;
-        Play(KindlerPose.Strike, "Kindler_Strike" + (strikeIndex + 1), start);
+        Play(KindlerPose.Strike, "Kindler_Strike" + (strike.ComboStep + 1), start);
         poseTimer = strikeTime - start;
     }
 

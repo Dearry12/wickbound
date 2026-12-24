@@ -13,6 +13,10 @@ public class KindlerStrike : MonoBehaviour
     [SerializeField] private float strikeKnockback = 0.4f;
     [SerializeField] private LayerMask enemyLayer;
 
+    [Header("Rangkaian")]
+    // Strike yang berjarak lebih lama dari ini mulai lagi dari tebasan pertama.
+    [SerializeField] private float comboReset = 0.6f;
+
     [Header("Gambar tebasan")]
     [SerializeField] private float slashDuration = 0.08f;
     [SerializeField] private Sprite strikeSlash;
@@ -30,10 +34,15 @@ public class KindlerStrike : MonoBehaviour
     // Diumumkan untuk setiap sasaran yang kena: titik benturan, dan true kalau Burst.
     public event Action<Vector2, bool> Hit;
 
+    // Tebasan ke berapa dalam rangkaian: 0, 1, 2. Hanya untuk animasi dan suara, damage tetap sama.
+    public const int ComboLength = 3;
+    public int ComboStep { get; private set; }
+
     private KindlerMovement movement;
     private KindlerHealth health;
     private KindlerWick wick;
     private float nextStrikeTime;
+    private float lastStrikeTime = float.NegativeInfinity;
     private SpriteRenderer slash;
     private float slashTimer;
 
@@ -54,6 +63,8 @@ public class KindlerStrike : MonoBehaviour
         if (health.IsDying || movement.IsDashing || Time.time < nextStrikeTime) return;
 
         nextStrikeTime = Time.time + cooldown;
+        ComboStep = Time.time - lastStrikeTime < comboReset ? (ComboStep + 1) % ComboLength : 0;
+        lastStrikeTime = Time.time;
         Strike();
     }
 

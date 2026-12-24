@@ -45,11 +45,14 @@ def filtered(sound, low=0, high=0):
     return sound
 
 
-def cut(name, volume=1.0, at=0.0, start=None, length=None, speed=1.0, low=0, high=0, fade_in=0.002, fade_out=0.05, swell=0.0):
+def cut(name, volume=1.0, at=0.0, start=None, length=None, speed=1.0, low=0, high=0, fade_in=0.002, fade_out=0.05, swell=0.0, lead=None, reverse=False):
     """Satu lapisan. Tanpa start, potongan dimulai tepat di awal bunyinya. speed 0.5 = lebih berat dan lambat.
+    lead: potongan dimulai sekian detik sebelum puncaknya, supaya hantaman terdengar seketika.
     volume dihitung setelah puncaknya disamakan, supaya rekaman yang pelan dan keras setara."""
     sound = load(name)
     top = max(abs(s) for s in sound)
+    if lead is not None:
+        start = max(0, max(range(len(sound)), key=lambda i: abs(sound[i])) / RATE - lead)
     if start is None:
         start = max(0, next(i for i, s in enumerate(sound) if abs(s) > top * 0.05) / RATE - 0.003)
     sound = sound[int(start * RATE):]
@@ -57,6 +60,8 @@ def cut(name, volume=1.0, at=0.0, start=None, length=None, speed=1.0, low=0, hig
         sound = sound[:int(length * speed * RATE) + 2]
     count = int((len(sound) - 1) / speed)
     sound = [sound[int(i * speed)] * (1 - i * speed % 1) + sound[int(i * speed) + 1] * (i * speed % 1) for i in range(count)]
+    if reverse:
+        sound.reverse()
     sound = filtered(sound, low, high)
     top = max(abs(s) for s in sound) or 1
     for i in range(count):
@@ -90,8 +95,12 @@ def loudest(sound):
     return max(math.sqrt(sum(s * s for s in sound[i:i + size]) / size) for i in range(0, max(1, len(sound) - size), size // 2))
 
 
-def save(name, layers, target=0.22, peak=0.9, looped=0.0):
+def save(name, layers, target=0.22, peak=0.9, looped=0.0, drive=0.0):
+    """drive memadatkan puncak supaya hantaman terdengar tebal, bukan hanya lebih keras."""
     sound = mix(*layers)
+    if drive:
+        top = max(abs(s) for s in sound)
+        sound = [math.tanh(drive * s / top) for s in sound]
     if looped:
         sound = loop(sound, looped)
     gain = min(target / loudest(sound), peak / max(abs(s) for s in sound))
@@ -111,29 +120,85 @@ for i, (cloth, step) in enumerate([("rpg__cloth2", "rpg__footstep06"), ("rpg__cl
     save(f"lompat_{i}", [cut(cloth, 0.8, low=250, length=0.28, speed=1.15), cut(step, 0.45, length=0.12, speed=1.15)], 0.16)
 
 for i, (step, grit) in enumerate([("rpg__footstep00", "breaking__bfh1_rock_falling_09"), ("rpg__footstep01", "breaking__bfh1_rock_falling_02"), ("rpg__footstep08", "breaking__bfh1_rock_falling_07")], 1):
-    # Sepatu di batu, lalu kerikil kecil.
-    save(f"mendarat_{i}", [cut(step, 1, speed=0.9), cut(grit, 0.22, 0.03, length=0.3), cut("rpg__cloth3", 0.25, low=200, length=0.2)], 0.22)
+    # Sepatu di batu, lalu kerikil kecil. Pelan, supaya pertarungan yang menonjol.
+    save(f"mendarat_{i}", [cut(step, 1, speed=0.9), cut(grit, 0.22, 0.03, length=0.3), cut("rpg__cloth3", 0.25, low=200, length=0.2)], 0.15)
 
-for i, (swish, start) in enumerate([("swishes__swish-7", 0.4), ("swishes__swish-9", 6.2), ("swishes__swish-8", 14.0)], 1):
-    # Sumbu mendesis, badan melesat, api tertiup.
-    save(f"dash_{i}", [cut(swish, 0.6, speed=0.8, low=150), cut("swishes__swish-12", 0.8, speed=0.4, low=150, fade_out=0.08), cut("sfx100__splash_01", 0.5, low=2500, length=0.26, fade_out=0.2),
-                       cut("rpg__cloth1", 0.35, low=250, length=0.25), cut("fire__fire", 0.3, start=start, length=0.3, low=1500, fade_out=0.15)], 0.2)
+# ---------- Pertarungan ----------
+# Tiap hantaman punya empat lapisan: ketukan tajam, bobot rendah, bahan, dan ekor pendek.
+def snap(name="golok__golok_8", volume=0.6, at=0.0):
+    """Ketukan logam di 10 ms pertama: yang membuat pukulan terasa seketika."""
+    return cut(name, volume, at, lead=0.001, length=0.035, speed=0.7, low=900, high=9000, fade_in=0.0005, fade_out=0.025)
 
-for i, (swish, speed) in enumerate([("swishes__swish-4", 0.85), ("swishes__swish-3", 0.9), ("swishes__swish-10", 0.8)], 1):
-    save(f"strike_{i}", [cut(swish, 1, speed=speed, fade_out=0.03), cut("rpg__cloth2", 0.25, low=400, length=0.16)], 0.17)
 
-for i, (wood, crack) in enumerate([("metalwood__wood_hit_07", CRACKS[0]), ("metalwood__wood_hit_04", CRACKS[1]), ("metalwood__wood_hammer_01", CRACKS[2])], 1):
-    # Ketukan kering seperti kayu dan arang.
-    save(f"strike_kena_{i}", [cut(wood, 1, length=0.22), cut(crack, 0.55, 0.005), cut("breaking__bfh1_breaking_03", 0.2, 0.02, length=0.2)], 0.24)
+def weight(volume=0.7, at=0.0, name="pukul__hit37", speed=1.0, length=0.16):
+    """Bobot rendah yang pendek, dari pukulan asli."""
+    return cut(name, volume, at, lead=0.006, speed=speed, length=length, low=45, high=200, fade_in=0.001, fade_out=length * 0.7)
 
-# Dentum rendah, api menyambar, lalu percikan tinggi.
-save("burst", [cut("sfx100__explosion", 1, speed=0.8, low=80, fade_out=0.3), cut("rpg__doorClose_4", 0.6, speed=0.5, high=400, fade_out=0.4),
-               cut("swishes__swish-12", 0.7, speed=0.22, low=150, fade_out=0.2), cut("breaking__bfh1_breaking_01", 0.45, 0.03), cut(CRACKS[1], 0.35, 0.12), cut(CRACKS[0], 0.3, 0.26),
-               cut(CRACKS[3], 0.25, 0.41), cut(CRACKS[2], 0.18, 0.62), cut("fire__fire", 0.45, 0.1, start=11.4, length=1.1, low=500, fade_out=0.7)], 0.32)
 
-for i, (hit, crack) in enumerate([("breaking__bfh1_hit_06", "metalwood__wood_breaking_01"), ("breaking__bfh1_hit_07", "breaking__bfh1_wood_breaking_04"), ("breaking__bfh1_hit_08", "breaking__bfh1_wood_breaking_03")], 1):
-    # Benturan tumpul, lilin retak.
-    save(f"terluka_{i}", [cut(hit, 1), cut(crack, 0.5, 0.01, length=0.3), cut("rpg__cloth2", 0.2, 0.03, low=250)], 0.26)
+def punch(name, volume=1.0, at=0.0, speed=1.0, length=0.2):
+    """Badan pukulan: bagian yang masih terdengar di speaker laptop."""
+    return cut(name, volume, at, lead=0.004, speed=speed, length=length, low=170, high=6000, fade_in=0.001, fade_out=length * 0.6)
+
+
+def blade(name, volume=1.0, at=0.0, speed=0.7, length=0.16, lead=0.02):
+    """Bilah pedang. Diperlambat supaya tajam tanpa mendesis."""
+    return cut(name, volume, at, lead=lead, speed=speed, length=length, low=700, high=8000, fade_in=0.002, fade_out=length * 0.6)
+
+
+for i, (sword, swish) in enumerate([("pedang__sword.4", "swishes__swish-12"), ("pedang__sword.3", "swishes__swish-13"), ("pedang__sword.2", "swishes__swish-12")], 1):
+    # Tebasan 1 cepat, 2 lebih tinggi, 3 paling berat dan panjang.
+    early = 0.004 if i == 3 else 0.02  # rekaman ketiga naik pelan, jadi dipotong lebih dekat ke puncaknya
+    save(f"tebas1_{i}", [blade(sword, 1, speed=0.62, length=0.17, lead=early), cut(swish, 0.9, speed=0.5, low=200, fade_out=0.05), snap(volume=0.15)], 0.24, drive=1.5)
+    save(f"tebas2_{i}", [blade(sword, 1, speed=0.8, length=0.15, lead=early), cut(swish, 0.8, speed=0.62, low=250, fade_out=0.04), snap("golok__golok_9", 0.15)], 0.25, drive=1.5)
+    save(f"tebas3_{i}", [blade(sword, 1, speed=0.45, length=0.28, lead=0.03), blade("pedang__sword.5", 0.5, 0.01, speed=0.6, length=0.24), cut("swishes__swish-7", 0.9, speed=0.7, low=120),
+                         cut(swish, 0.8, speed=0.35, low=150), weight(0.35)], 0.32, drive=1.8)
+
+for i, (body, tap, wood) in enumerate([("pukul__hit19", "golok__golok_8", "kayu__impactwood14"), ("pukul__hit36", "golok__golok_9", "kayu__impactwood11"), ("pukul__hit23", "golok__golok_7", "kayu__impactwood13")], 1):
+    save(f"strike_kena_{i}", [snap(tap, 0.8), weight(0.6), punch(body, 1.0), punch(wood, 0.7, length=0.18), blade("pedang__sword.6", 0.5, length=0.16, lead=0.004)], 0.4, 0.95, drive=2.5)
+
+for i, (body, wood, clash) in enumerate([("pukul__hit25", "kayu__impactwood09", "senjata__sword-knife-clash-29"), ("pukul__hit20", "kayu__impactwood24", "senjata__sword-knife-clash-20"), ("pukul__hit24", "kayu__impactwood22", "senjata__sword-knife-clash-22")], 1):
+    # Pukulan ketiga: lebih rendah, lebih panjang, dengan dentang bilah dan serpihan.
+    save(f"strike_berat_{i}", [snap(volume=0.9), weight(0.9, name="pukul__hit35", speed=0.85, length=0.28), punch(body, 1.0, speed=0.85, length=0.3), punch(wood, 0.8, speed=0.85, length=0.32),
+                               blade(clash, 0.45, speed=0.55, length=0.32, lead=0.004), cut("metalwood__wood_breaking_01", 0.4, 0.01, lead=0.004, length=0.35)], 0.46, 0.95, drive=3.0)
+
+# Hisapan 35 ms, ledakan yang tiba di tengah hit stop, lalu serpihan dan api.
+save("burst", [cut("swishes__swish-9", 0.35, length=0.035, speed=4.5, reverse=True, low=300, swell=1.0, fade_out=0.004), snap(volume=0.9, at=0.035), weight(1.0, 0.035, "pukul__hit35", 0.7, 0.4),
+               cut("ledak__ledak", 0.5, 0.035, lead=0.02, length=0.9, low=40, fade_in=0.001, fade_out=0.7), punch("pukul__hit21", 1.0, 0.035, speed=0.7, length=0.4), cut("sfx100__explosion", 0.9, 0.035, lead=0.008, speed=0.7, low=120, fade_in=0.001, fade_out=0.3),
+               punch("kayu__impactwood24", 0.9, 0.035, speed=0.7, length=0.5), punch("kayu__impactwood09", 0.6, 0.05, speed=0.8, length=0.6), cut("kayu__crack05", 0.45, 0.06, lead=0.004, length=0.7, low=400, fade_out=0.4),
+               cut("swishes__swish-12", 0.5, 0.06, speed=0.2, low=150, fade_out=0.2), cut(CRACKS[1], 0.3, 0.2), cut(CRACKS[0], 0.28, 0.33), cut("breaking__bfh1_rock_falling_09", 0.3, 0.42), cut(CRACKS[3], 0.22, 0.55),
+               cut("fire__fire", 0.3, 0.12, start=11.4, length=1.1, low=500, fade_out=0.7)], 0.55, 0.97, drive=4.0)
+
+for i, (body, crack) in enumerate([("pukul__hit09", "kayu__crack03"), ("pukul__hit17", "kayu__crack01"), ("pukul__hit15", "kayu__crack09")], 1):
+    # Tidak enak didengar: hantaman tumpul, lilin retak, dan decit pendek.
+    save(f"terluka_{i}", [snap("metalwood__metal_hit_01", 0.5), weight(0.7, speed=0.8, length=0.2), punch(body, 1.0, speed=0.9, length=0.3), cut(crack, 0.5, 0.008, lead=0.004, length=0.3, low=300, fade_out=0.2),
+                          cut("rpg__creak3", 0.35, 0.02, speed=1.6 - 0.15 * i, length=0.2, fade_out=0.12)], 0.42, 0.95, drive=2.5)
+
+for i, swish in enumerate(["swishes__swish-10", "swishes__swish-3", "swishes__swish-4"], 1):
+    # Tolakan tegas, badan membelah udara, sumbu mendesis.
+    save(f"dash_{i}", [weight(0.5, length=0.1), cut(swish, 0.8, speed=0.9, low=150, fade_out=0.04), cut("swishes__swish-12", 0.9, 0.02, speed=0.42, low=250, fade_out=0.08),
+                       blade("pedang__sword.7", 0.35, speed=0.6, length=0.2, lead=0.03), cut("sfx100__splash_01", 0.35, 0.03, low=2500, length=0.22, fade_out=0.18)], 0.27, drive=1.8)
+
+# Bahan tiap sasaran, menumpang di atas strike_kena.
+for i, (crumble, crack) in enumerate([("kayu__crack05", CRACKS[1]), ("kayu__crack02", CRACKS[3])], 1):
+    # Ashling: arang rapuh.
+    save(f"kena_ashling_{i}", [cut(crumble, 1, lead=0.004, length=0.25, low=400, fade_out=0.18), cut(crack, 0.7, 0.01, lead=0.004), cut("breaking__bfh1_breaking_02", 0.7, lead=0.004, length=0.25)], 0.2, drive=1.8)
+for i, paper in enumerate(["sfx100__paper_01", "sfx100__paper_04"], 1):
+    # Pale Moth: sayap kering dan badan ringan.
+    save(f"kena_ngengat_{i}", [cut(paper, 1, lead=0.004, length=0.2, speed=1.2), cut("wings__wings_flap_large", 0.8, lead=0.01, length=0.2, speed=1.8, low=150), punch("tameng__impact.10", 0.7, length=0.12)], 0.2, drive=1.5)
+for i, (metal, clash) in enumerate([("rpg__metalPot1", "senjata__sword-knife-clash-32"), ("breaking__bfh1_metal_hit_06", "senjata__sword-thermos-hit-01")], 1):
+    # The Snuffer: bilah menghantam tudung logam berat.
+    save(f"kena_snuffer_{i}", [snap("golok__golok_6", 0.6), cut(metal, 0.9, lead=0.004, speed=0.75, length=0.45, fade_out=0.3), blade(clash, 0.7, speed=0.5, length=0.45, lead=0.003), cut("metal__bong1", 0.5, lead=0.004, speed=0.8, length=0.5, fade_out=0.4)], 0.28, drive=1.8)
+# Soot Knot, tumpul dan mati: tanda bahwa Strike biasa tidak mempan.
+save("kena_simpul", [punch("tameng__impact.8", 1, speed=0.7, length=0.2), cut("breaking__bfh1_rock_falling_02", 0.6, 0.01, length=0.3), cut("rpg__dropLeather", 0.6, lead=0.01, speed=0.8, length=0.25)], 0.24, drive=1.5)
+
+# Musuh kalah: penutup yang lebih besar daripada pukulannya.
+save("kalah_ashling", [weight(0.8, name="pukul__hit33", speed=0.8, length=0.3), punch("kayu__impactwood07", 0.9, speed=0.8, length=0.6), cut("kayu__crack04", 0.8, 0.01, lead=0.004, speed=0.8, length=0.9, low=250, fade_out=0.6), cut("breaking__bfh1_breaking_01", 0.6, 0.01, lead=0.004, speed=0.85),
+                       cut("breaking__bfh1_rock_falling_01", 0.45, 0.2), cut(CRACKS[1], 0.4, 0.15), cut(CRACKS[0], 0.35, 0.3), cut("breaking__bfh1_rock_falling_06", 0.25, 0.5)], 0.42, 0.95, drive=2.5)
+save("kalah_ngengat", [weight(0.6, length=0.2), punch("pukul__hit14", 0.7, length=0.25), cut("sfx100__paper_04", 0.9, lead=0.02, speed=0.8, length=0.6, fade_out=0.3), cut("wings__wings_flap_large", 0.9, lead=0.01, speed=1.1, length=0.35), cut("breaking__bfh1_breaking_02", 0.7, 0.01, lead=0.004),
+                       cut("wings__wings_flap_large", 0.4, 0.28, lead=0.01, speed=0.9, length=0.3), cut("breaking__bfh1_rock_falling_08", 0.3, 0.4)], 0.38, 0.95, drive=2.2)
+save("kalah_snuffer", [snap(volume=0.8), weight(1.0, name="pukul__hit35", speed=0.6, length=0.6), cut("ledak__ledak", 0.4, lead=0.02, length=1.8, low=40, fade_out=1.5), cut("rpg__metalPot3", 0.9, lead=0.004, speed=0.45, fade_out=0.8), cut("metal__bong1", 0.8, lead=0.004, speed=0.35, length=2.8, fade_out=2.0),
+                       blade("senjata__sword-knife-clash-41", 0.4, speed=0.4, length=1.6, lead=0.004), punch("kayu__impactwood25", 0.8, 0.02, speed=0.6, length=0.9), cut("breaking__bfh1_rock_breaking_01", 0.7, 0.1, speed=0.7), cut("breaking__bfh1_falling_04", 0.5, 0.5, speed=0.7),
+                       cut("breaking__bfh1_rock_falling_01", 0.45, 0.9, speed=0.8), cut("breaking__bfh1_rock_falling_09", 0.3, 1.5)], 0.5, 0.97, drive=3.0)
 
 # Api tertiup mati: hembusan, desis panjang, badan runtuh.
 save("padam", [cut("swishes__swish-12", 0.8, speed=0.2, low=200, fade_in=0.05, fade_out=0.25), cut("swishes__swish-9", 0.35, speed=0.5, low=120), cut("sfx100__splash_01", 0.7, 0.08, low=1800, speed=0.7, fade_out=0.7),
@@ -165,21 +230,21 @@ save("napas_api", [cut("fire__fire", 1, start=16.0, length=11.0, low=90, high=25
 save("ashling_aba", [cut("sfx100__paper_04", 1, length=0.6, low=400, swell=0.8, fade_out=0.02)] +
      [cut(CRACKS[n % 4], 0.2 + 0.08 * n, at, length=0.12, speed=0.85) for n, at in enumerate([0.02, 0.17, 0.29, 0.38, 0.45, 0.5])], 0.2)
 for i, (swish, crumble) in enumerate([("swishes__swish-9", "breaking__bfh1_breaking_03"), ("swishes__swish-7", "breaking__bfh1_breaking_02")], 1):
-    save(f"ashling_serang_{i}", [cut("swishes__swish-13", 0.9, speed=0.25, low=150, fade_out=0.1), cut(swish, 0.6, speed=0.7, low=120), cut(crumble, 0.45, 0.02, length=0.35, speed=0.9)], 0.22)
+    save(f"ashling_serang_{i}", [cut("swishes__swish-13", 0.9, speed=0.25, low=150, fade_out=0.1), cut(swish, 0.6, speed=0.7, low=120), blade("pedang__sword.10", 0.4, speed=0.5, length=0.3, lead=0.03), cut(crumble, 0.6, lead=0.004, length=0.35, speed=0.9), weight(0.5)], 0.32, drive=1.8)
 
 # Pale Moth 0,50 detik: kepak sayap makin cepat.
 save("ngengat_aba", [cut("wings__wings_flap_large", 0.4 + 0.15 * n, at, start=2.12, length=0.13, speed=2.0, low=150, fade_out=0.06) for n, at in enumerate([0.0, 0.14, 0.25, 0.33, 0.39])] +
      [cut("sfx100__paper_01", 0.2, length=0.5, low=1500, swell=1.5, fade_out=0.02)], 0.18)
 for i, swish in enumerate(["swishes__swish-3", "swishes__swish-4"], 1):
-    save(f"ngengat_serang_{i}", [cut("wings__wings_flap_large", 0.9, start=2.12, length=0.3, speed=1.7, low=200), cut(swish, 0.7, 0.03, speed=0.8), cut("sfx100__paper_01", 0.3, length=0.3, low=1000)], 0.2)
+    save(f"ngengat_serang_{i}", [cut("wings__wings_flap_large", 0.9, start=2.12, length=0.3, speed=1.7, low=200), cut(swish, 0.7, 0.03, speed=0.8), cut("sfx100__paper_01", 0.4, lead=0.02, length=0.3, low=1000), blade("pedang__sword.7", 0.35, speed=0.8, length=0.25, lead=0.03)], 0.3, drive=1.8)
 
 # The Snuffer 0,70 detik: tudung logam berat terseret naik.
 save("snuffer_aba", [cut("metalwood__metal_sheet_03", 0.8, length=0.7, speed=0.6, swell=1.0, fade_out=0.03), cut("rpg__creak2", 0.7, length=0.7, speed=0.8, swell=0.6, fade_out=0.03),
                      cut("sfx100__metal_09", 0.35, speed=0.7)], 0.22)
-save("snuffer_sapu", [cut("swishes__swish-13", 1, speed=0.18, low=120, fade_out=0.12), cut("swishes__swish-12", 0.7, 0.08, speed=0.25, low=120, fade_out=0.1), cut("metalwood__metal_sheet_06", 0.45, length=0.45, speed=0.8), cut("swishes__swish-9", 0.6, 0.06, speed=0.6, low=100)], 0.26)
+save("snuffer_sapu", [cut("swishes__swish-13", 1, speed=0.18, low=120, fade_out=0.12), cut("swishes__swish-12", 0.7, 0.08, speed=0.25, low=120, fade_out=0.1), cut("metalwood__metal_sheet_06", 0.45, length=0.45, speed=0.8), cut("swishes__swish-9", 0.6, 0.06, speed=0.6, low=100), blade("senjata__sword-thermos-scrape-04", 0.45, 0.02, speed=0.45, length=0.5, lead=0.05), weight(0.5, length=0.25)], 0.36, drive=2.0)
 # Dentang tudung di lantai batu, lalu pecahan batu.
-save("snuffer_hantam", [cut("rpg__metalPot3", 0.8, speed=0.55, fade_out=0.4), cut("metal__bong1", 0.45, speed=0.45, length=1.8, fade_out=1.0), cut("sfx100__slam_02", 1, speed=0.7),
-                        cut("rpg__doorClose_3", 0.8, speed=0.55, high=500), cut("breaking__bfh1_rock_falling_01", 0.35, 0.12), cut("breaking__bfh1_rock_falling_09", 0.25, 0.4)], 0.32)
+save("snuffer_hantam", [snap(volume=0.9), weight(1.0, name="pukul__hit35", speed=0.65, length=0.4), cut("rpg__metalPot3", 0.8, speed=0.55, fade_out=0.4), cut("metal__bong1", 0.45, speed=0.45, length=1.8, fade_out=1.0), cut("sfx100__slam_02", 1, speed=0.7),
+                        cut("rpg__doorClose_3", 0.8, speed=0.55, high=500), cut("breaking__bfh1_rock_falling_01", 0.35, 0.12), cut("breaking__bfh1_rock_falling_09", 0.25, 0.4)], 0.5, 0.97, drive=3.0)
 
 for name, sources in used.items():
     print(f"{name}|{', '.join(sources)}")

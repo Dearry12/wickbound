@@ -6326,6 +6326,7 @@ MonoBehaviour:
     volume: 0.55
     pitchVariation: 0.04
     minInterval: 0.1
+    duck: 0
     staysClear: 1
   attack:
     clips:
@@ -6334,13 +6335,32 @@ MonoBehaviour:
     volume: 0.55
     pitchVariation: 0.06
     minInterval: 0.1
+    duck: 0
     staysClear: 1
   slam:
     clips: []
     volume: 0.6
     pitchVariation: 0.06
     minInterval: 0.05
+    duck: 0
     staysClear: 0
+  hit:
+    clips:
+    - {fileID: 8300000, guid: 6a129350d16604bc282e8e012526ccbb, type: 3}
+    - {fileID: 8300000, guid: cc78e1d6296a7474cb6e361a14fd772f, type: 3}
+    volume: 0.45
+    pitchVariation: 0.06
+    minInterval: 0.05
+    duck: 0
+    staysClear: 1
+  defeat:
+    clips:
+    - {fileID: 8300000, guid: 8063d382e4b994904a376c108e683504, type: 3}
+    volume: 0.65
+    pitchVariation: 0.03
+    minInterval: 0.05
+    duck: 0.8
+    staysClear: 1
 --- !u!1 &384595252
 GameObject:
   m_ObjectHideFlags: 0
@@ -9838,10 +9858,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.012890625
-    y: 0.60138893
-    width: 0.25
-    height: 0.25
+    x: 0
+    y: 0.125
+    width: 1
+    height: 0.75000006
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
@@ -10345,6 +10365,7 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 256
+  comboReset: 0.6
   slashDuration: 0.08
   strikeSlash: {fileID: 3606139016759755268, guid: 9b1baa39f7f744ad2972876212f00945, type: 3}
   burstSlash: {fileID: -7030775046855169984, guid: 9b1baa39f7f744ad2972876212f00945, type: 3}
@@ -10409,61 +10430,96 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 81bde36481f614a209120f9f58d0d075, type: 3}
     - {fileID: 8300000, guid: 381c3460048ea4bf1b83514a923fc202, type: 3}
     - {fileID: 8300000, guid: 4b8765917f32b43dbb686c56d0c01632, type: 3}
-    volume: 0.45
+    volume: 0.35
     pitchVariation: 0.06
     minInterval: 0.05
+    duck: 0
     staysClear: 0
   land:
     clips:
     - {fileID: 8300000, guid: 48b96901d578c493fbd4fdddd70a52db, type: 3}
     - {fileID: 8300000, guid: 47f92f19623e6422483e5a1434da3b0d, type: 3}
     - {fileID: 8300000, guid: d1f4de6ed35e6473d81b167fc014034c, type: 3}
-    volume: 0.45
+    volume: 0.3
     pitchVariation: 0.08
     minInterval: 0.08
+    duck: 0
     staysClear: 0
   dash:
     clips:
     - {fileID: 8300000, guid: deac4a449638c4f85ae4034203747e81, type: 3}
     - {fileID: 8300000, guid: e7706718947f44b87a4b1d5f59e2c911, type: 3}
     - {fileID: 8300000, guid: d4700421ced8f4dee9798774d2234ae0, type: 3}
-    volume: 0.55
+    volume: 0.6
     pitchVariation: 0.05
     minInterval: 0.05
+    duck: 0.15
     staysClear: 0
-  strike:
-    clips:
-    - {fileID: 8300000, guid: b89a6efe4f8b4432bbb90d2ee3034e49, type: 3}
-    - {fileID: 8300000, guid: 1acadefe1ed694a9a99e8eac9de7b307, type: 3}
-    - {fileID: 8300000, guid: 35c0fb9a89ca043bfa940e4af6dbd223, type: 3}
-    volume: 0.35
-    pitchVariation: 0.08
+  strikes:
+  - clips:
+    - {fileID: 8300000, guid: 8bfa251f656a54b0eb7f094ee20566ed, type: 3}
+    - {fileID: 8300000, guid: bf5302ab0b82c48a4a5e1890afbd2ec8, type: 3}
+    - {fileID: 8300000, guid: b85bbde06d7524035bdf1eb1eca6a2d9, type: 3}
+    volume: 0.4
+    pitchVariation: 0.06
     minInterval: 0.05
+    duck: 0
+    staysClear: 0
+  - clips:
+    - {fileID: 8300000, guid: 24ce659b3e69d4e3198f424ff627bf72, type: 3}
+    - {fileID: 8300000, guid: 48b8ec31edf0e47759e796a357a69ab8, type: 3}
+    - {fileID: 8300000, guid: 0e2cac99de2ef4a2eb1bab8dade050c5, type: 3}
+    volume: 0.4
+    pitchVariation: 0.06
+    minInterval: 0.05
+    duck: 0
+    staysClear: 0
+  - clips:
+    - {fileID: 8300000, guid: e9f8165026af04920895a87e4ad4a2ed, type: 3}
+    - {fileID: 8300000, guid: a31ccf6dae9624c2abaa1c17c3bf4ebe, type: 3}
+    - {fileID: 8300000, guid: 315538127622047fc8f2ae7f37b16548, type: 3}
+    volume: 0.5
+    pitchVariation: 0.06
+    minInterval: 0.05
+    duck: 0
     staysClear: 0
   strikeHit:
     clips:
     - {fileID: 8300000, guid: 8733460481354453aafa2ed596728be6, type: 3}
     - {fileID: 8300000, guid: 162d95486ba324f859ec227519aeb2b4, type: 3}
     - {fileID: 8300000, guid: a0d8a3f494e7f47bfb04b3ffa273e4ea, type: 3}
-    volume: 0.6
-    pitchVariation: 0.08
+    volume: 0.65
+    pitchVariation: 0.06
     minInterval: 0.05
+    duck: 0.4
+    staysClear: 0
+  finisherHit:
+    clips:
+    - {fileID: 8300000, guid: b79f8f565dd704cbeb15179cad9f8d7e, type: 3}
+    - {fileID: 8300000, guid: 731e788ab14ae4faab7b9428f06eceee, type: 3}
+    - {fileID: 8300000, guid: e0931c2192d344502b7c97fafe09f818, type: 3}
+    volume: 0.75
+    pitchVariation: 0.05
+    minInterval: 0.05
+    duck: 0.6
     staysClear: 0
   burst:
     clips:
     - {fileID: 8300000, guid: 837f5fc0b8108455a924c5ece68eac1c, type: 3}
-    volume: 0.8
+    volume: 1
     pitchVariation: 0.03
     minInterval: 0.1
+    duck: 0.9
     staysClear: 0
   hurt:
     clips:
     - {fileID: 8300000, guid: 4cb5d670ae4624e6f967a3a8d5c06520, type: 3}
     - {fileID: 8300000, guid: a1d94f4a111ec4a089a3586fe3dba784, type: 3}
     - {fileID: 8300000, guid: 9543e4fa2dead4e60bc0d36c858d802d, type: 3}
-    volume: 0.65
+    volume: 0.7
     pitchVariation: 0.05
     minInterval: 0.1
+    duck: 0.6
     staysClear: 0
   death:
     clips:
@@ -10471,6 +10527,7 @@ MonoBehaviour:
     volume: 0.75
     pitchVariation: 0.02
     minInterval: 0.2
+    duck: 0.5
     staysClear: 0
   form:
     clips:
@@ -10478,6 +10535,7 @@ MonoBehaviour:
     volume: 0.6
     pitchVariation: 0.02
     minInterval: 0.2
+    duck: 0
     staysClear: 0
   rest:
     clips:
@@ -10485,6 +10543,7 @@ MonoBehaviour:
     volume: 0.6
     pitchVariation: 0
     minInterval: 1
+    duck: 0
     staysClear: 0
 --- !u!1 &616091848
 GameObject:
@@ -13940,12 +13999,21 @@ MonoBehaviour:
   knots:
   - {fileID: 261161932}
   furnace: {fileID: 1259512404}
+  knotHit:
+    clips:
+    - {fileID: 8300000, guid: 5ed3409254b4543e3ab9efc0de97c788, type: 3}
+    volume: 0.55
+    pitchVariation: 0.05
+    minInterval: 0.05
+    duck: 0
+    staysClear: 0
   knotBroken:
     clips:
     - {fileID: 8300000, guid: b60a2c7801ce948a9ad8123e20a6c361, type: 3}
     volume: 0.7
     pitchVariation: 0.02
     minInterval: 0.1
+    duck: 0
     staysClear: 0
   furnaceLit:
     clips:
@@ -13953,6 +14021,7 @@ MonoBehaviour:
     volume: 0.8
     pitchVariation: 0
     minInterval: 1
+    duck: 0
     staysClear: 0
 --- !u!114 &975133022
 MonoBehaviour:
@@ -13966,10 +14035,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c7fe013d0df94150b1f25cc2cd196d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
-  masterVolume: 0.8
-  voiceCount: 10
+  masterVolume: 1
+  voiceCount: 14
   ambienceClip: {fileID: 8300000, guid: f0dbfe078a3234b5b9b6c0f65c35d3fd, type: 3}
-  ambienceVolume: 0.5
+  ambienceVolume: 0.32
+  duckRecovery: 0.5
 --- !u!4 &975133023
 Transform:
   m_ObjectHideFlags: 0
@@ -23505,6 +23575,7 @@ MonoBehaviour:
     volume: 0.65
     pitchVariation: 0.04
     minInterval: 0.1
+    duck: 0
     staysClear: 1
   attack:
     clips:
@@ -23512,13 +23583,32 @@ MonoBehaviour:
     volume: 0.55
     pitchVariation: 0.06
     minInterval: 0.1
+    duck: 0
     staysClear: 1
   slam:
     clips:
     - {fileID: 8300000, guid: 6711bf1e60d1d439aabf2483dff580c1, type: 3}
-    volume: 0.75
+    volume: 0.8
     pitchVariation: 0.04
     minInterval: 0.1
+    duck: 0.7
+    staysClear: 1
+  hit:
+    clips:
+    - {fileID: 8300000, guid: 71caaccb9ca6c4bb080b1a94c4aa2048, type: 3}
+    - {fileID: 8300000, guid: 6bc5e5534dc58449c96c9308690159a9, type: 3}
+    volume: 0.45
+    pitchVariation: 0.06
+    minInterval: 0.05
+    duck: 0
+    staysClear: 1
+  defeat:
+    clips:
+    - {fileID: 8300000, guid: 5ae2ed97743ee4ae7807602a791a0862, type: 3}
+    volume: 0.8
+    pitchVariation: 0.03
+    minInterval: 0.05
+    duck: 0.8
     staysClear: 1
 --- !u!1 &1669935781
 GameObject:
@@ -24199,6 +24289,7 @@ MonoBehaviour:
     volume: 0.55
     pitchVariation: 0.04
     minInterval: 0.1
+    duck: 0
     staysClear: 1
   attack:
     clips:
@@ -24207,13 +24298,32 @@ MonoBehaviour:
     volume: 0.55
     pitchVariation: 0.06
     minInterval: 0.1
+    duck: 0
     staysClear: 1
   slam:
     clips: []
     volume: 0.6
     pitchVariation: 0.06
     minInterval: 0.05
+    duck: 0
     staysClear: 0
+  hit:
+    clips:
+    - {fileID: 8300000, guid: 44de8119697be42c0ad73ffa1bfef1ab, type: 3}
+    - {fileID: 8300000, guid: 26182c6b83f8a45469ba97c456990965, type: 3}
+    volume: 0.45
+    pitchVariation: 0.06
+    minInterval: 0.05
+    duck: 0
+    staysClear: 1
+  defeat:
+    clips:
+    - {fileID: 8300000, guid: 7b5137402818a4eaa93b5469a5c95b87, type: 3}
+    volume: 0.65
+    pitchVariation: 0.03
+    minInterval: 0.05
+    duck: 0.8
+    staysClear: 1
 --- !u!1 &1751984584
 GameObject:
   m_ObjectHideFlags: 0

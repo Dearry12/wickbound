@@ -10,8 +10,10 @@ public class KindlerSounds : MonoBehaviour
     [SerializeField] private Sound dash;
 
     [Header("Serangan")]
-    [SerializeField] private Sound strike;
+    // Satu suara untuk setiap tebasan dalam rangkaian. Yang terakhir paling berat.
+    [SerializeField] private Sound[] strikes;
     [SerializeField] private Sound strikeHit;
+    [SerializeField] private Sound finisherHit;
     [SerializeField] private Sound burst;
 
     [Header("Nyawa")]
@@ -60,8 +62,14 @@ public class KindlerSounds : MonoBehaviour
     private void OnJumped() => AudioManager.Play(jump);
     private void OnLanded() => AudioManager.Play(land);
     private void OnDashed() => AudioManager.Play(dash);
-    private void OnStruck(bool hitSomething) => AudioManager.Play(strike);
-    private void OnHit(Vector2 position, bool isBurst) => AudioManager.Play(isBurst ? burst : strikeHit);
+    private void OnStruck(bool hitSomething) => AudioManager.Play(strikes[striker.ComboStep]);
+
+    private void OnHit(Vector2 position, bool isBurst)
+    {
+        bool isFinisher = striker.ComboStep == KindlerStrike.ComboLength - 1;
+        AudioManager.Play(isBurst ? burst : isFinisher ? finisherHit : strikeHit);
+    }
+
     private void OnHurt() => AudioManager.Play(hurt);
     private void OnDied() => AudioManager.Play(death);
     private void OnRespawned() => AudioManager.Play(form);
