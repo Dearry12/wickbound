@@ -25,10 +25,13 @@ public class StoryHint : MonoBehaviour
     // Setengah lebar petunjuk tombol yang paling panjang.
     private const float LineHalfWidth = 3.7f;
 
+    private const float CoverTime = 0.15f;
+
     private SpriteRenderer storyText;
     private Vector2 place;
     private float storyAlpha;
     private float lineAlpha;
+    private float cover = 1f;
 
     public Lesson Lesson => lesson;
     public bool HasAction => line != null || lesson == Lesson.Rest; // tungku punya petunjuk tombolnya sendiri
@@ -74,11 +77,14 @@ public class StoryHint : MonoBehaviour
             transform.position = ScreenEdge.KeepInside(place, halfWidth);
         }
 
+        // Selama menu terbuka petunjuknya minggir, lalu kembali seperti semula.
+        cover = Mathf.MoveTowards(cover, KindlerInput.IsBlocked ? 0f : 1f, Time.unscaledDeltaTime / CoverTime);
+
         Color color = Color.Lerp(ColdTint, Color.white, storyAlpha);
-        color.a = storyAlpha;
+        color.a = storyAlpha * cover;
         storyText.color = color;
-        storyText.enabled = story != TextId.None && storyAlpha > 0f;
-        if (line != null) line.SetAlpha(lineAlpha);
+        storyText.enabled = story != TextId.None && color.a > 0f;
+        if (line != null) line.SetAlpha(lineAlpha * cover);
     }
 
     private void OnDrawGizmosSelected()

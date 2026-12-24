@@ -194,7 +194,7 @@ public class PowerMoment : MonoBehaviour
         isRevealed = true;
         IsReceiving = false;
         StopSparks();
-        flashAlpha = flashColor.a;
+        flashAlpha = GameSave.Data.reduceFlashes ? 0f : flashColor.a;
         textTimer = textTime;
         AudioManager.Play(revealSound);
     }

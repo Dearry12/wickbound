@@ -17,8 +17,8 @@ public class RestBrazier : MonoBehaviour
     [SerializeField] private PowerIntro intro;
     [SerializeField] private int introLine; // petunjuk tombol di PowerMoment
 
-    [Header("Pilihan senjata")]
-    [SerializeField] private WeaponChoice choice; // boleh kosong
+    [Header("Menu setelah menyala")]
+    [SerializeField] private RestMenu menu; // boleh kosong
 
     [Header("Cahaya")]
     [SerializeField] private float litRadius = 6f;
@@ -59,7 +59,7 @@ public class RestBrazier : MonoBehaviour
         Teach();
         target.Rest(target.transform.position);
         if (isNew && moment != null) moment.Play(intro, transform.position, introLine);
-        else if (wasLit && choice != null) choice.Open();
+        else if (wasLit && menu != null) menu.Open();
     }
 
     // Sudah dinyalakan di permainan sebelumnya. Kemampuannya ikut kembali, jadi simpanan

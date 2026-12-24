@@ -1,22 +1,26 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// Baris volume di halaman Settings. Slider bernilai 0 sampai 10.
-[RequireComponent(typeof(Slider))]
+// Volume di halaman Settings: lilin yang memanjang dan memendek. Atas dan bawah mengubahnya, dari 0 sampai 10.
+[RequireComponent(typeof(Slider), typeof(CandleRow))]
 public class VolumeSlider : MonoBehaviour
 {
     private enum Channel { Music, SoundEffects }
 
     [SerializeField] private Channel channel;
     [SerializeField] private Text label;
+    [SerializeField] private float shortest = 24f;
+    [SerializeField] private float tallest = 96f;
 
     private Slider slider;
+    private CandleRow candle;
 
     private float SavedVolume => channel == Channel.Music ? GameSave.Data.MusicVolume : GameSave.Data.volume;
 
     private void Awake()
     {
         slider = GetComponent<Slider>();
+        candle = GetComponent<CandleRow>();
     }
 
     private void OnEnable()
@@ -53,6 +57,7 @@ public class VolumeSlider : MonoBehaviour
     private void ShowLabel()
     {
         TextId title = channel == Channel.Music ? TextId.Music : TextId.SoundEffects;
-        label.text = $"{GameText.Get(title)} {slider.value / slider.maxValue * 100f:0}%";
+        label.text = $"{GameText.Get(title)}\n{slider.value / slider.maxValue * 100f:0}%";
+        candle.SetHeight(Mathf.Lerp(shortest, tallest, slider.value / slider.maxValue));
     }
 }

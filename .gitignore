@@ -139,3 +139,6 @@ crashlytics-build.properties
 
 # Model 3D mentah (GLB). Yang masuk git hanya hasil rendernya dan skripnya.
 /daftar_asset/
+
+# Python
+__pycache__/

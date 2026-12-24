@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 664b21fbfa543411493da22470a98f46, type: 3}
+  m_Name: MoveBook
+  m_EditorClassIdentifier: Assembly-CSharp::MoveBook
+  entries:
+  - lesson: 0
+    title: 23
+    use: 97
+    buttons: 00000000i
+    echo: {fileID: 11400000, guid: 2603096767a1b4e6c9ddf808496e7385, type: 2}
+  - lesson: 1
+    title: 24
+    use: 98
+    buttons: 03000000i
+    echo: {fileID: 11400000, guid: 518dbcccf0460486db0e3c67df57350d, type: 2}
+  - lesson: 2
+    title: 25
+    use: 99
+    buttons: 04000000i
+    echo: {fileID: 11400000, guid: dc43348303943412ba5d9e3c3756c9e0, type: 2}
+  - lesson: 17
+    title: 78
+    use: 79
+    buttons: 0200000004000000i
+    echo: {fileID: 11400000, guid: 64bcb189f3c524bc7bd597eaaa73a4f8, type: 2}
+  - lesson: 18
+    title: 81
+    use: 82
+    buttons: 0b000000i
+    echo: {fileID: 11400000, guid: b049a4fa2a8fd4d80b68aac60e56c42c, type: 2}
+  - lesson: 19
+    title: 84
+    use: 85
+    buttons: 04000000i
+    echo: {fileID: 11400000, guid: 75ff8488ca815495daff2599c79af911, type: 2}
+  - lesson: 3
+    title: 26
+    use: 100
+    buttons: 05000000i
+    echo: {fileID: 11400000, guid: e6f64501b7b474b4b8d57330c277411d, type: 2}
+  - lesson: 8
+    title: 27
+    use: 101
+    buttons: 0100000005000000i
+    echo: {fileID: 11400000, guid: f0f05b91fea2a4a159ba1e24a242535b, type: 2}
+  - lesson: 11
+    title: 102
+    use: 103
+    buttons: 05000000i
+    echo: {fileID: 11400000, guid: 9d04007e84eb043bf8a1fdac7a322372, type: 2}
+  - lesson: 10
+    title: 28
+    use: 104
+    buttons: 0200000005000000i
+    echo: {fileID: 11400000, guid: 4a22c2a4f40374ee4a1d55e8ff7de7e9, type: 2}
+  - lesson: 4
+    title: 105
+    use: 106
+    buttons: 0400000005000000i
+    echo: {fileID: 11400000, guid: 59f80c74952fd4bd0805a82eeb6ca13f, type: 2}
+  - lesson: 13
+    title: 38
+    use: 107
+    buttons: 04000000i
+    echo: {fileID: 11400000, guid: dc43348303943412ba5d9e3c3756c9e0, type: 2}
+  - lesson: 7
+    title: 31
+    use: 108
+    buttons: 07000000i
+    echo: {fileID: 11400000, guid: 0a771cbc6b2834a8e8ddf1267f908686, type: 2}
+  - lesson: 12
+    title: 32
+    use: 109
+    buttons: 08000000i
+    echo: {fileID: 11400000, guid: 2aa4819630aa645b3949c80748238d8b, type: 2}
+  - lesson: 16
+    title: 74
+    use: 75
+    buttons: 0a000000i
+    echo: {fileID: 11400000, guid: ecc1f22a5904b4bb0899ec6e9ad328c0, type: 2}

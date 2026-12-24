@@ -33,7 +33,7 @@ public class WickLight : MonoBehaviour
 
     public void Flash()
     {
-        flashTimer = flashDuration;
+        if (!GameSave.Data.reduceFlashes) flashTimer = flashDuration;
     }
 
     // LateUpdate berjalan setelah semua Update, jadi cahaya mengikuti posisi terbaru Kindler.

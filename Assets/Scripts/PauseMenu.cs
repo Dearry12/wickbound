@@ -14,7 +14,12 @@ public class PauseMenu : MonoBehaviour
     [SerializeField] private MenuPanel mainPanel;
     [SerializeField] private MenuPanel settingsPanel;
     [SerializeField] private MenuPanel controlsPanel;
+    [SerializeField] private MenuPanel movesPanel;
+    [SerializeField] private MenuPanel weaponsPanel;
+    [SerializeField] private KindlerWeapons weapons;
     [SerializeField] private Button resumeButton;
+    [SerializeField] private Button movesButton;
+    [SerializeField] private Button weaponsButton;
     [SerializeField] private Button settingsButton;
     [SerializeField] private Button menuButton;
     [SerializeField] private Text controllerLostLabel;
@@ -26,6 +31,8 @@ public class PauseMenu : MonoBehaviour
         KindlerInput.IsPaused = false;
         panel.SetActive(false);
         resumeButton.onClick.AddListener(Resume);
+        movesButton.onClick.AddListener(() => mainPanel.OpenNext(movesPanel));
+        weaponsButton.onClick.AddListener(() => mainPanel.OpenNext(weaponsPanel));
         settingsButton.onClick.AddListener(() => mainPanel.OpenNext(settingsPanel));
         menuButton.onClick.AddListener(OpenMenu);
         InputSystem.onDeviceChange += OnDeviceChange;
@@ -69,6 +76,9 @@ public class PauseMenu : MonoBehaviour
         panel.SetActive(true);
         settingsPanel.Close();
         controlsPanel.Close();
+        movesPanel.Close();
+        weaponsPanel.Close();
+        weaponsButton.gameObject.SetActive(weapons.Owned.Count > 1);
         mainPanel.Open();
     }
 

@@ -1,7 +1,8 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Menu utama: satu sumbu kecil dalam gelap. Memilih mulai menyalakannya.
+// Layar judul: empat lilin di dasar The Wickwell. Api yang sama melompat di antara pilihannya.
 public class MainMenu : MonoBehaviour
 {
     [SerializeField] private string gameScene = "SampleScene";
@@ -22,16 +23,17 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private Button startOverButton;
     [SerializeField] private Button cancelButton;
 
-    [Header("Sumbu")]
-    [SerializeField] private Image flame;
+    [Header("Api")]
+    [SerializeField] private FlameCursor flame;
+    [SerializeField] private float blowTime = 0.35f; // apinya padam dulu, baru layarnya gelap
+
+    private bool isEntering;
 
     private void Start()
     {
         GameSave.StopTracking();
-        flame.enabled = false;
-
         bool hasProgress = GameSave.Data.hasProgress;
-        continueButton.interactable = hasProgress;
+        continueButton.gameObject.SetActive(hasProgress);
         mainPanel.SetFirst(hasProgress ? continueButton : startButton);
         mainPanel.Open();
 
@@ -52,23 +54,25 @@ public class MainMenu : MonoBehaviour
 
     private void StartNew()
     {
-        if (fade.IsLeaving) return;
+        if (fade.IsLeaving || isEntering) return;
 
         GameSave.StartNew();
-        EnterGame();
+        flame.BlowOut();
+        StartCoroutine(EnterGame(blowTime));
     }
 
     private void OnContinue()
     {
-        if (fade.IsLeaving) return;
+        if (fade.IsLeaving || isEntering) return;
 
         GameSave.Continue();
-        EnterGame();
+        StartCoroutine(EnterGame(0f));
     }
 
-    private void EnterGame()
+    private IEnumerator EnterGame(float wait)
     {
-        flame.enabled = true;
+        isEntering = true;
+        yield return new WaitForSecondsRealtime(wait);
         fade.LoadScene(gameScene);
     }
 

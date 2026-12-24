@@ -16,7 +16,6 @@ public class CombatFeel : MonoBehaviour
     [SerializeField] private float strikeShake = 0.05f;
     [SerializeField] private float burstShake = 0.25f;
     [SerializeField] private float shakeDuration = 0.15f;
-    [SerializeField] private bool reduceShake;
 
     private Vector3 restPosition;
     private float stopTimer;
@@ -85,7 +84,7 @@ public class CombatFeel : MonoBehaviour
         }
 
         shakeTimer = shakeDuration;
-        shakeStrength = reduceShake ? 0f : shake;
+        shakeStrength = GameSave.Data.reduceFlashes ? 0f : shake;
     }
 
     private void LateUpdate()

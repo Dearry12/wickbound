@@ -32,7 +32,12 @@ public enum TextId
     PassTheFlame, PassTheFlameHow, PerfectPass, PerfectPassHow,
 
     // Melt, Wickline, dan Fuse Ride
-    Melt, MeltHow, StoryMelt, Wickline, WicklineHow, StoryWickline, FuseRide, FuseRideHow, StoryFuseRide
+    Melt, MeltHow, StoryMelt, Wickline, WicklineHow, StoryWickline, FuseRide, FuseRideHow, StoryFuseRide,
+
+    // Menu One Flame
+    ReduceFlashes, Moves, Goal, Practice, StopPractice, Leave, KeepWalking, NotEnoughWick, LearnMore, DefeatLine,
+    MoveHow, JumpHow, DashHow, StrikeHow, UpStrikeHow, HeavyStrikeName, HeavyStrikeHow, PlungeStrikeHow,
+    Burst, BurstHow, FlashDashUse, EmberThrowHow, WildfireHow, All
 }
 
 public static class GameText
@@ -133,7 +138,33 @@ public static class GameText
         { TextId.StoryWickline, "Hold on to any light you can find." },
         { TextId.FuseRide, "FUSE RIDE" },
         { TextId.FuseRideHow, "Dash into a fuse to ride it." },
-        { TextId.StoryFuseRide, "Become only the flame." }
+        { TextId.StoryFuseRide, "Become only the flame." },
+
+        { TextId.ReduceFlashes, "REDUCE FLASHES" },
+        { TextId.Moves, "MOVES" },
+        { TextId.Goal, "Climb the Wickwell. Relight the Spire." },
+        { TextId.Practice, "PRACTICE" },
+        { TextId.StopPractice, "END PRACTICE" },
+        { TextId.Leave, "LEAVE" },
+        { TextId.KeepWalking, "STAY A WHILE" },
+        { TextId.NotEnoughWick, "Not enough Wick" },
+        { TextId.LearnMore, "Learned moves are kept here." },
+        { TextId.DefeatLine, "Wax remembers its shape." },
+
+        { TextId.MoveHow, "Walk through the dark." },
+        { TextId.JumpHow, "Hold longer to rise higher." },
+        { TextId.DashHow, "Pass through blows. Leaves an ember behind." },
+        { TextId.StrikeHow, "Three quick cuts. Each hit feeds your Wick." },
+        { TextId.UpStrikeHow, "Cut what waits above you." },
+        { TextId.HeavyStrikeName, "HEAVY STRIKE" },
+        { TextId.HeavyStrikeHow, "Hold, then release. Breaks crusts." },
+        { TextId.PlungeStrikeHow, "In the air. Fall blade first." },
+        { TextId.Burst, "IGNITION BURST" },
+        { TextId.BurstHow, "Strike an enemy beside an ember." },
+        { TextId.FlashDashUse, "Dash as a blow lands to slow time." },
+        { TextId.EmberThrowHow, "Send an ember ahead of you." },
+        { TextId.WildfireHow, "Burn all your Wick at once." },
+        { TextId.All, "ALL" }
     };
 
     public static string Get(TextId id) => id == TextId.None ? "" : Texts[id];

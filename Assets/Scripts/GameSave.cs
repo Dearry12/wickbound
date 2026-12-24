@@ -87,7 +87,7 @@ public static class GameSave
     // Permainan baru, pengaturan lama.
     private static SaveData KeepSettings(SaveData old)
     {
-        return new SaveData { volume = old.volume, musicVolume = old.musicVolume, vibration = old.vibration, hints = old.hints };
+        return new SaveData { volume = old.volume, musicVolume = old.musicVolume, vibration = old.vibration, hints = old.hints, reduceFlashes = old.reduceFlashes };
     }
 
     // Dipanggil dari Write, jadi membaca simpanan saja tidak pernah membuat file.

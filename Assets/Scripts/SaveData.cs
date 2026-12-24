@@ -25,6 +25,7 @@ public class SaveData
     public float musicVolume = -1f; // -1: belum pernah diatur, jadi mengikuti volume
     public bool vibration = true;
     public bool hints = true;
+    public bool reduceFlashes; // tanpa getaran kamera dan kilatan terang
 
     public float MusicVolume => musicVolume < 0f ? volume : musicVolume;
 }
