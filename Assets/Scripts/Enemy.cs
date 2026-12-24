@@ -101,6 +101,7 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     protected static Color Open => OpenTint;
 
     protected bool IsKnockedBack => knockbackTimer > 0f;
+    protected bool IsHurt => flashTimer > 0f;
 
     protected Vector2 TargetPosition => target.transform.position;
     protected Bounds BodyBounds => box.bounds;

@@ -1,0 +1,65 @@
+{
+ "name": "cinder_spitter",
+ "cellX": 104,
+ "cellY": 68,
+ "footX": 44,
+ "footY": 4,
+ "clips": [
+  {
+   "name": "idle",
+   "frames": 10,
+   "loop": true,
+   "seconds": 1.0,
+   "stride": 0.0,
+   "hands": []
+  },
+  {
+   "name": "alert",
+   "frames": 6,
+   "loop": false,
+   "seconds": 0.3,
+   "stride": 0.0,
+   "hands": []
+  },
+  {
+   "name": "windup",
+   "frames": 12,
+   "loop": false,
+   "seconds": 0.6,
+   "stride": 0.0,
+   "hands": []
+  },
+  {
+   "name": "spit",
+   "frames": 6,
+   "loop": false,
+   "seconds": 0.25,
+   "stride": 0.0,
+   "hands": []
+  },
+  {
+   "name": "recover",
+   "frames": 10,
+   "loop": false,
+   "seconds": 0.8,
+   "stride": 0.0,
+   "hands": []
+  },
+  {
+   "name": "hurt",
+   "frames": 4,
+   "loop": false,
+   "seconds": 0.16,
+   "stride": 0.0,
+   "hands": []
+  },
+  {
+   "name": "death",
+   "frames": 12,
+   "loop": false,
+   "seconds": 0.5,
+   "stride": 0.0,
+   "hands": []
+  }
+ ]
+}

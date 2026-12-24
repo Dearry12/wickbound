@@ -36,6 +36,10 @@ def snuffer(name, frames, loop=False, **more):
     return clip("snuffer", name, frames, loop, **more)
 
 
+def cinder(name, frames, loop=False, **more):
+    return clip("cinder_spitter", name, frames, loop, **more)
+
+
 def moth(name, frames, loop=False, **more):
     return clip("pale_moth", name, frames, loop, **more)
 
@@ -69,6 +73,13 @@ CHARACTERS = {
         "ramp": WING, "range": (0.03, 0.5), "eye": "D9DEE3", "eye_from": 0.9, "glow_from": 0.8,
         "clips": [moth("fly", 8, True), moth("hover", 10, True), moth("perch", 8, True), moth("windup", 12, yaw=(30, 0)),
                   moth("dive", 10, yaw=0), moth("recover", 14, yaw=(0, 30)), moth("death", 12)],
+    },
+    # Badannya batu yang diam. Hanya leher dan rahangnya yang bergerak, tanpa tulang.
+    "cinder_spitter": {
+        "folder": "Cinder Spitter", "yaw": 14, "scale": 1.15, "cell": [104, 68], "foot": [44, 4],
+        "ramp": CHARCOAL, "range": (0.02, 0.34), "rim": "4C5767", "eye": "D9DEE3", "eye_from": 0.7, "glow_from": 0.6,
+        "clips": [cinder("idle", 10, True), cinder("alert", 6), cinder("windup", 12), cinder("spit", 6), cinder("recover", 10),
+                  cinder("hurt", 4), cinder("death", 12)],
     },
     "snuffer": {
         "folder": "Snuffer", "yaw": 40, "scale": 1.0, "cell": [128, 144], "foot": [64, 6],
