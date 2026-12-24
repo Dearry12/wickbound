@@ -46,6 +46,9 @@ public class Snuffer : Enemy
     private Vector2 hoodFrom;
     private Vector2 hoodTo;
 
+    // Dibaca oleh UI: sudah melihat pemain dan belum kalah.
+    public bool IsFighting => awake && Health > 0;
+
     protected override bool CanBeKnockedBack => false;
     protected override bool StaysDefeated => true;
 
@@ -276,25 +279,5 @@ public class Snuffer : Enemy
     private void SetHorizontalSpeed(float speed)
     {
         body.linearVelocity = new Vector2(speed, body.linearVelocity.y);
-    }
-
-    // Tampilan sementara untuk prototipe.
-    private void OnGUI()
-    {
-        if (!awake || Health <= 0) return;
-
-        float width = Screen.width * 0.5f;
-        float height = Screen.height / 50f;
-        float x = (Screen.width - width) * 0.5f;
-        float y = Screen.height * 0.9f;
-
-        var style = new GUIStyle(GUI.skin.label) { fontSize = Screen.height / 30 };
-        GUI.Label(new Rect(x, y - height * 2.2f, width, height * 2f), "The Snuffer", style);
-
-        GUI.color = new Color(0.2f, 0.2f, 0.2f);
-        GUI.DrawTexture(new Rect(x, y, width, height), Texture2D.whiteTexture);
-        GUI.color = new Color(0.96f, 0.60f, 0.14f);
-        GUI.DrawTexture(new Rect(x, y, width * Health / MaxHealth, height), Texture2D.whiteTexture);
-        GUI.color = Color.white;
     }
 }

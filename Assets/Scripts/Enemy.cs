@@ -35,10 +35,12 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     private float flashTimer;
     private Color flashColor;
 
+    // Dibaca oleh UI.
+    public int Health => health;
+    public int MaxHealth => maxHealth;
+
     protected Vector2 TargetPosition => target.transform.position;
     protected Bounds BodyBounds => box.bounds;
-    protected int Health => health;
-    protected int MaxHealth => maxHealth;
 
     // Boss tidak terdorong, dan tidak kembali setelah dikalahkan.
     protected virtual bool CanBeKnockedBack => true;

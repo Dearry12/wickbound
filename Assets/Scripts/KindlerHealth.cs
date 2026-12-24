@@ -20,6 +20,10 @@ public class KindlerHealth : MonoBehaviour
     public event Action Died;
     public event Action Respawned;
 
+    // Dibaca oleh UI.
+    public int Seals => seals;
+    public int MaxSeals => maxSeals;
+
     // Benar sejak Wax Seal terakhir pecah sampai Kindler terbentuk lagi.
     public bool IsDying { get; private set; }
 
@@ -114,12 +118,5 @@ public class KindlerHealth : MonoBehaviour
         seals = maxSeals;
         wick.Model.Refill();
         WorldReset?.Invoke();
-    }
-
-    // Tampilan sementara untuk prototipe.
-    private void OnGUI()
-    {
-        var style = new GUIStyle(GUI.skin.label) { fontSize = Screen.height / 25 };
-        GUI.Label(new Rect(Screen.width * 0.12f, 20f, Screen.width, Screen.height / 10f), $"Wax Seals: {seals}", style);
     }
 }
