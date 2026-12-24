@@ -142,6 +142,7 @@ public class KindlerMovement : MonoBehaviour
         isJumping = false;
         knockbackTimer = 0f;
         body.position = position;
+        transform.position = position; // Langsung, supaya musuh tidak sempat melihat posisi lama.
         body.linearVelocity = Vector2.zero;
     }
 
