@@ -3597,17 +3597,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 133fe6471f03043a3b770c4ec5863e1a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KindlerRig
+  data: {fileID: 11400000, guid: f9bda879c5d7c49639952648d8433e4d, type: 2}
   body: {fileID: 1669935782}
   head: {fileID: 647011193}
-  frames:
-  - bodySprite: {fileID: -1650112086599706706, guid: f5272fd0fbf054f9fb6ee7c2ea240c82, type: 3}
-    headOffset: {x: 0, y: 0.71875}
-  - bodySprite: {fileID: -6919203055708375134, guid: f5272fd0fbf054f9fb6ee7c2ea240c82, type: 3}
-    headOffset: {x: 0, y: 0.6875}
-  - bodySprite: {fileID: 6646363931412510339, guid: f5272fd0fbf054f9fb6ee7c2ea240c82, type: 3}
-    headOffset: {x: 0, y: 0.71875}
-  - bodySprite: {fileID: 1499873020327517583, guid: f5272fd0fbf054f9fb6ee7c2ea240c82, type: 3}
-    headOffset: {x: 0, y: 0.75}
 --- !u!114 &1669935786
 MonoBehaviour:
   m_ObjectHideFlags: 0

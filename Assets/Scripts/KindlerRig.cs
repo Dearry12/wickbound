@@ -1,30 +1,25 @@
 using UnityEngine;
 
+// Dipasang di KindlerVisual. Menempelkan bagian Kindler ke titik anchor frame badan.
+// Berjalan sebelum script tampilan lain, karena mereka membaca Current.
+[DefaultExecutionOrder(-10)]
 public class KindlerRig : MonoBehaviour
 {
-    // Satu baris data: "kalau badan menampilkan sprite ini, kepala ada di sini"
-    [System.Serializable]
-    public class FrameAnchor
-    {
-        public Sprite bodySprite;
-        public Vector2 headOffset;
-    }
+    [SerializeField] private KindlerAnchorData data;
+    [SerializeField] private SpriteRenderer body;  // badan (yang dianimasikan)
+    [SerializeField] private Transform head;       // kepala (anak dari badan)
 
-    public SpriteRenderer body;      // badan (yang dianimasikan)
-    public Transform head;           // kepala (anak dari badan)
-    public FrameAnchor[] frames;     // daftar data per frame
+    // Data untuk frame badan yang sedang tampil.
+    public BodyAnchor Current { get; private set; }
 
     // LateUpdate jalan SETELAH Animator mengganti sprite,
     // jadi kita selalu membaca frame yang benar
-    void LateUpdate()
+    private void LateUpdate()
     {
-        foreach (FrameAnchor f in frames)
-        {
-            if (f.bodySprite == body.sprite)
-            {
-                head.localPosition = f.headOffset;
-                return;
-            }
-        }
+        BodyAnchor anchor = data.FindBody(body.sprite);
+        if (anchor == null) return;
+
+        Current = anchor;
+        head.localPosition = anchor.head;
     }
 }
