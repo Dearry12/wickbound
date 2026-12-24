@@ -394,7 +394,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1df05997cfbaf4c52b2778a2f376b302, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
-  gameScene: SampleScene
+  gameScene: Wickwell
   fade: {fileID: 1302958842}
   startButton: {fileID: 347699502}
   startLabel: {fileID: 2009843413}
