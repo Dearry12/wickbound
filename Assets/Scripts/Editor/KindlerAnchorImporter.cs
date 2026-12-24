@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using Newtonsoft.Json.Linq;
 using UnityEditor;
+using UnityEditor.U2D.Sprites;
 using UnityEngine;
 
 // Mengubah kindler_anchors.json (satuan piksel) menjadi KindlerAnchorData (satuan unit).
@@ -25,6 +26,9 @@ public static class KindlerAnchorImporter
     public static void Import()
     {
         JObject json = JObject.Parse(File.ReadAllText(JsonPath));
+        SetPivots(json, "weapon_", "weapons_", "Grip");
+        SetPivots(json, "scarf_tail_", "scarf_tail_", "Base");
+
         var bodies = new List<BodyAnchor>();
         var heads = new List<HeadAnchor>();
 
@@ -81,6 +85,35 @@ public static class KindlerAnchorImporter
             eyes = new Vector2(eyes.x - 16f, 31.5f - eyes.y) / PixelsPerUnit,
             wickTip = new Vector2(wick.x - 16f, 31f - wick.y) / PixelsPerUnit
         };
+    }
+
+    // Memindahkan pivot ke titik pegangan, supaya sprite menempel dan berputar di titik itu.
+    private static void SetPivots(JObject json, string entryPrefix, string filePrefix, string pointName)
+    {
+        string path = Directory.GetFiles(Folder, filePrefix + "*.png").Single();
+        var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+        var factories = new SpriteDataProviderFactories();
+        factories.Init();
+        ISpriteEditorDataProvider provider = factories.GetSpriteEditorDataProviderFromObject(importer);
+        provider.InitSpriteEditorDataProvider();
+        SpriteRect[] rects = provider.GetSpriteRects();
+
+        foreach (JProperty entry in json.Properties().Where(item => item.Name.StartsWith(entryPrefix)))
+        {
+            float x = (float)entry.Value["cell"][0];
+            SpriteRect rect = rects.Single(item => Mathf.Approximately(item.rect.x, x));
+            Vector2 point = Pixel(entry.Value[pointName]);
+
+            // Tengah piksel (+0,5), dan Y dibalik karena JSON menghitung dari atas.
+            rect.alignment = SpriteAlignment.Custom;
+            rect.pivot = new Vector2(
+                (point.x + 0.5f) / rect.rect.width,
+                (rect.rect.height - point.y - 0.5f) / rect.rect.height);
+        }
+
+        provider.SetSpriteRects(rects);
+        provider.Apply();
+        importer.SaveAndReimport();
     }
 
     // Mencari potongan sprite yang letaknya sama dengan "cell" di JSON.

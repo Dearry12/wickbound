@@ -9,6 +9,11 @@ public class KindlerRig : MonoBehaviour
     [SerializeField] private SpriteRenderer body;  // badan (yang dianimasikan)
     [SerializeField] private Transform head;       // kepala (anak dari badan)
 
+    [Header("Senjata")]
+    [SerializeField] private SpriteRenderer weapon;
+    [SerializeField] private Sprite weaponSprite;
+    [SerializeField] private float restAngle;      // sudut di luar frame Strike
+
     // Data untuk frame badan yang sedang tampil.
     public BodyAnchor Current { get; private set; }
 
@@ -21,5 +26,11 @@ public class KindlerRig : MonoBehaviour
 
         Current = anchor;
         head.localPosition = anchor.head;
+
+        // Pivot sprite senjata ada di gagangnya, jadi ia berputar di dalam genggaman.
+        float angle = anchor.hasWeaponAngle ? anchor.weaponAngle : restAngle;
+        weapon.transform.localPosition = anchor.hand;
+        weapon.transform.localRotation = Quaternion.Euler(0f, 0f, angle);
+        weapon.sprite = anchor.isPuddle ? null : weaponSprite;
     }
 }
