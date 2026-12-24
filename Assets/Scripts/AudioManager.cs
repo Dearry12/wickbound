@@ -31,7 +31,10 @@ public class AudioManager : MonoBehaviour
 
     // Pilihan pemain di Settings. Dibaca juga oleh WickSound.
     public static float EffectsVolume => GameSave.Data.volume;
-    private static float MusicVolume => GameSave.Data.MusicVolume;
+    public static float MusicVolume => GameSave.Data.MusicVolume;
+
+    // Seberapa jauh suara latar sedang mengalah. Dibaca juga oleh musik.
+    public static float Duck => instance != null ? instance.duck : 0f;
     [SerializeField] private int voiceCount = 14;
 
     [Header("Ambience")]

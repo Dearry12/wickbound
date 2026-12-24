@@ -27,7 +27,7 @@ public class StoryGuide : MonoBehaviour
     private void LateUpdate()
     {
         if (current != null) Continue();
-        else if (Time.time >= nextTime) current = FindNext();
+        else if (Time.time >= nextTime && !KindlerInput.IsWatching) current = FindNext();
 
         foreach (StoryHint hint in hints)
         {

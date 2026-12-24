@@ -175,7 +175,10 @@ public class KindlerAnimator : MonoBehaviour
         Play(KindlerPose.Death, "Kindler_Death");
     }
 
-    private void OnRespawned()
+    private void OnRespawned() => PlayForm();
+
+    // Terbentuk dari lilin: setelah kalah, dan di akhir pembuka.
+    public void PlayForm()
     {
         Play(KindlerPose.Form, "Kindler_Form");
         poseTimer = formTime;

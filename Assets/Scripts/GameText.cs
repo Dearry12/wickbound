@@ -42,7 +42,10 @@ public enum TextId
     // Sepuluh ruangan
     Snuffer, FirstTaper, LowFlame, SendLight, SendLightHow, StorySendLight, HoldDark, HoldDarkHow, StoryHoldDark, StoryPass,
     VoiceHigher, VoiceQuick, ComeHome, WarmUp,
-    ScratchListen, ScratchBack, HouseMoss, HouseTallis, HouseWenn, HallNames, InteractRest, ReturnCinderHow, MoveTitle
+    ScratchListen, ScratchBack, HouseMoss, HouseTallis, HouseWenn, HallNames, InteractRest, ReturnCinderHow, MoveTitle,
+
+    // Pembuka
+    Story, HoldToSkip, Intro1, Intro2, Intro3, Intro4, Intro5, GoalClimb, GoalRelight
 }
 
 public static class GameText
@@ -193,7 +196,17 @@ public static class GameText
         { TextId.HallNames, "Moss. Tallis. Wenn.\nAll crossed out." },
         { TextId.InteractRest, "Rest here. Swap weapons. Practice." },
         { TextId.ReturnCinderHow, "Knock it back where it came from." },
-        { TextId.MoveTitle, "MOVE" }
+        { TextId.MoveTitle, "MOVE" },
+
+        { TextId.Story, "STORY" },
+        { TextId.HoldToSkip, "HOLD TO SKIP" },
+        { TextId.Intro1, "When the sun went out, we built a tower around the last fire." },
+        { TextId.Intro2, "Every age, one of us climbed to keep it burning." },
+        { TextId.Intro3, "Then someone closed the furnace." },
+        { TextId.Intro4, "The city froze, still looking up." },
+        { TextId.Intro5, "One drop of wax did not." },
+        { TextId.GoalClimb, "CLIMB THE WICKWELL" },
+        { TextId.GoalRelight, "Relight the Spire." }
     };
 
     public static string Get(TextId id) => id == TextId.None ? "" : Texts[id];

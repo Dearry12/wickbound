@@ -17,6 +17,7 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private Button startButton;
     [SerializeField] private Button continueButton;
     [SerializeField] private Button settingsButton;
+    [SerializeField] private Button storyButton;
     [SerializeField] private Button quitButton;
 
     [Header("Konfirmasi mulai baru")]
@@ -40,6 +41,7 @@ public class MainMenu : MonoBehaviour
         startButton.onClick.AddListener(OnStart);
         continueButton.onClick.AddListener(OnContinue);
         settingsButton.onClick.AddListener(() => mainPanel.OpenNext(settingsPanel));
+        storyButton.onClick.AddListener(OnStory);
         quitButton.onClick.AddListener(OnQuit);
         startOverButton.onClick.AddListener(StartNew);
         cancelButton.onClick.AddListener(startOverPanel.Back);
@@ -57,8 +59,18 @@ public class MainMenu : MonoBehaviour
         if (fade.IsLeaving || isEntering) return;
 
         GameSave.StartNew();
+        Intro.Next = IntroMode.Opening;
         flame.BlowOut();
         StartCoroutine(EnterGame(blowTime));
+    }
+
+    // Memutar pembukanya lagi, tanpa menyentuh progres.
+    private void OnStory()
+    {
+        if (fade.IsLeaving || isEntering) return;
+
+        Intro.Next = IntroMode.Replay;
+        StartCoroutine(EnterGame(0f));
     }
 
     private void OnContinue()

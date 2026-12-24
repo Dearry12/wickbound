@@ -97,6 +97,11 @@ public static class KindlerInput
         return InputDeviceKind.OtherGamepad;
     }
 
+    // Menahan salah satunya melewati pembuka. Tetap terbaca selama kendali pemain diambil.
+    public static bool SkipHeld =>
+        (Keyboard.current != null && (Keyboard.current.spaceKey.isPressed || Keyboard.current.enterKey.isPressed || Keyboard.current.escapeKey.isPressed)) ||
+        (Gamepad.current != null && (Gamepad.current.buttonSouth.isPressed || Gamepad.current.startButton.isPressed));
+
     // -1 ke kiri, 0 diam, 1 ke kanan.
     public static float Move
     {

@@ -1,8 +1,8 @@
 # Asal suara
 
-Semua suara dirakit dari rekaman berlisensi **CC0** (bebas dipakai dan dibagikan, termasuk untuk
+Semua **efek suara** dirakit dari rekaman berlisensi **CC0** (bebas dipakai dan dibagikan, termasuk untuk
 keperluan komersial, tanpa wajib mencantumkan pembuat). Lisensinya dibaca di halaman tiap paket di
-OpenGameArt pada 24 Desember 2026. Tidak ada suara sintetis yang ditambahkan.
+OpenGameArt pada 24 Desember 2026. Tidak ada suara sintetis yang ditambahkan pada efeknya. Musik punya sumber sendiri, lihat bagian Musik.
 
 Rekaman dipotong, diubah kecepatannya, disaring, dan dilapis oleh `Tools/Suara/rakit_suara.py`,
 yang ditulis dengan bantuan AI (Claude). Rekaman aslinya tidak disimpan di repo.
@@ -87,6 +87,27 @@ yang ditulis dengan bantuan AI (Claude). Rekaman aslinya tidak disimpan di repo.
 | `snuffer_aba.wav` | metalwood / metal_sheet_03, rpg / creak2, sfx100 / metal_09 |
 | `snuffer_sapu.wav` | metalwood / metal_sheet_06, pukul / hit37, senjata / sword-thermos-scrape-04, swishes / swish-12, swishes / swish-13, swishes / swish-9 |
 | `snuffer_hantam.wav` | breaking / bfh1_rock_falling_01, breaking / bfh1_rock_falling_09, golok / golok_8, metal / bong1, pukul / hit35, rpg / doorClose_3, rpg / metalPot3, sfx100 / slam_02 |
+
+## Musik (`Assets/Music`)
+
+Tiga belas lagu disusun oleh kode di `Tools/Music/buat_musik.py`, yang ditulis dengan bantuan AI
+(Claude): nadanya ditulis di sana, lalu dimainkan dengan sampel instrumen **FluidR3 GM** karya
+Frank Wen, berlisensi **MIT**. Tidak ada rekaman lagu orang lain yang dipakai.
+
+| File | Dipakai di |
+|---|---|
+| `title.ogg` | layar judul, berulang |
+| `intro.ogg` | pembuka, sekali; bagiannya berganti di detik 0, 9, 18, 27, 36 |
+| `lower_explore.ogg`, `lower_combat.ogg` | ruangan 1 sampai 4 |
+| `middle_explore.ogg`, `middle_combat.ogg` | ruangan 5 dan 6 |
+| `upper_explore.ogg`, `upper_combat.ogg` | ruangan 7, dan saat melawan The First Taper |
+| `chase.ogg` | ruangan 8 |
+| `hall.ogg` | ruangan 9 |
+| `boss_fase1.ogg`, `boss_fase2.ogg` | The Snuffer, sebelum dan sesudah gelap |
+| `ending.ogg` | sejak Dash ke dalam tungku, sekali |
+
+Pasangan `explore` dan `combat`, juga dua fase boss, panjangnya sama persis dan berjalan bersamaan.
+`MusicDeck.cs` hanya mengubah volumenya.
 
 ## Catatan
 

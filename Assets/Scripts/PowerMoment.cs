@@ -103,12 +103,12 @@ public class PowerMoment : MonoBehaviour
     }
 
     // Hanya nama dan kalimatnya, tanpa menghentikan apa pun.
-    public void ShowName(TextId newTitle, TextId newStory)
+    public void ShowName(TextId newTitle, TextId newStory, float duration = 0f)
     {
         if (isPlaying) return;
 
         PrepareText(newTitle, newStory, -1);
-        textTimer = nameTime;
+        textTimer = duration > 0f ? duration : nameTime;
         IsShowing = true;
     }
 

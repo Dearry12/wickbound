@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffc12eb486a78462bb9d208107b58a84, type: 3}
+  m_Name: track_hall
+  m_EditorClassIdentifier: Assembly-CSharp::MusicTrack
+  main: {fileID: 8300000, guid: 782e10dd604d84c3ebfbc387e909ba88, type: 3}
+  top: {fileID: 0}
+  topReplacesMain: 0
+  loop: 1
+  volume: 1
+  fadeIn: 2.5
+  topIn: 0.6
+  topOut: 3

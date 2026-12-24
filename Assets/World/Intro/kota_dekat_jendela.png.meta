@@ -1,0 +1,835 @@
+fileFormatVersion: 2
+guid: 4c45263e7d5ee4895920710b50a5cceb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5228499988110999626
+    second: kota_dekat_jendela_0
+  - first:
+      213: 8408935333097958534
+    second: kota_dekat_jendela_1
+  - first:
+      213: -2736855128322160450
+    second: kota_dekat_jendela_2
+  - first:
+      213: 2139646443230408829
+    second: kota_dekat_jendela_3
+  - first:
+      213: 29011659803171370
+    second: kota_dekat_jendela_4
+  - first:
+      213: 5724832159824803040
+    second: kota_dekat_jendela_5
+  - first:
+      213: -3224098963747580590
+    second: kota_dekat_jendela_6
+  - first:
+      213: -7410733882328628844
+    second: kota_dekat_jendela_7
+  - first:
+      213: -6190016866661379637
+    second: kota_dekat_jendela_8
+  - first:
+      213: -2604531142316130082
+    second: kota_dekat_jendela_9
+  - first:
+      213: -4855331705163041943
+    second: kota_dekat_jendela_10
+  - first:
+      213: -8077170440955486685
+    second: kota_dekat_jendela_11
+  - first:
+      213: -266837685195992822
+    second: kota_dekat_jendela_12
+  - first:
+      213: 6194354042225114716
+    second: kota_dekat_jendela_13
+  - first:
+      213: 7778620104267262766
+    second: kota_dekat_jendela_14
+  - first:
+      213: 1543780576050096800
+    second: kota_dekat_jendela_15
+  - first:
+      213: -9126091249548997644
+    second: kota_dekat_jendela_16
+  - first:
+      213: -5208133380020938682
+    second: kota_dekat_jendela_17
+  - first:
+      213: -4762515793721202919
+    second: kota_dekat_jendela_18
+  - first:
+      213: -4281471768562178095
+    second: kota_dekat_jendela_19
+  - first:
+      213: 3373645864408548688
+    second: kota_dekat_jendela_20
+  - first:
+      213: 5803659800151322383
+    second: kota_dekat_jendela_21
+  - first:
+      213: 1572351800092909691
+    second: kota_dekat_jendela_22
+  - first:
+      213: -558200018253803392
+    second: kota_dekat_jendela_23
+  - first:
+      213: -6642347637399029232
+    second: kota_dekat_jendela_24
+  - first:
+      213: 4183130742393909989
+    second: kota_dekat_jendela_25
+  - first:
+      213: -7744540901306316156
+    second: kota_dekat_jendela_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: kota_dekat_jendela_0
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 43
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bf728c66f2a077b0800000000000000
+      internalID: -5228499988110999626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kota_dekat_jendela_1
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 34
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68ce88c022a82b470800000000000000
+      internalID: 8408935333097958534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kota_dekat_jendela_2
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 41
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb8c6a2e2ccb40ad0800000000000000
+      internalID: -2736855128322160450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kota_dekat_jendela_3
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 24
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d703da19a1d81bd10800000000000000
+      internalID: 2139646443230408829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kota_dekat_jendela_4
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 29
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2a99ec63f1176000800000000000000
+      internalID: 29011659803171370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kota_dekat_jendela_5
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 32
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e4f6159480b27f40800000000000000
+      internalID: 5724832159824803040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kota_dekat_jendela_6
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 32
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 255de111313b143d0800000000000000
+      internalID: -3224098963747580590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kota_dekat_jendela_7
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 30
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 491c9da3cc8c72990800000000000000
+      internalID: -7410733882328628844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kota_dekat_jendela_8
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 28
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc1d8f4b474a81aa0800000000000000
+      internalID: -6190016866661379637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kota_dekat_jendela_9
+      rect:
+        serializedVersion: 2
+        x: 634
+        y: 30
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed00ec7b9b8dadbd0800000000000000
+      internalID: -2604531142316130082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kota_dekat_jendela_10
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 14
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 963b01fe9856e9cb0800000000000000
+      internalID: -4855331705163041943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kota_dekat_jendela_11
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 13
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32e1094574028ef80800000000000000
+      internalID: -8077170440955486685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kota_dekat_jendela_12
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 12
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0194310a800c4cf0800000000000000
+      internalID: -266837685195992822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kota_dekat_jendela_13
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 9
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5e35dbae24c6f550800000000000000
+      internalID: 6194354042225114716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kota_dekat_jendela_14
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 12
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2bef8d95c533fb60800000000000000
+      internalID: 7778620104267262766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kota_dekat_jendela_15
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 10
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aa2d9e214c9c6510800000000000000
+      internalID: 1543780576050096800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kota_dekat_jendela_16
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 14
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fbc4d25c5c995180800000000000000
+      internalID: -9126091249548997644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kota_dekat_jendela_17
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 14
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6485ff4e84ef8b7b0800000000000000
+      internalID: -5208133380020938682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kota_dekat_jendela_18
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 14
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9176f065e1528edb0800000000000000
+      internalID: -4762515793721202919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kota_dekat_jendela_19
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 16
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d7ecf65c182594c0800000000000000
+      internalID: -4281471768562178095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kota_dekat_jendela_20
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 10
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05589021a0991de20800000000000000
+      internalID: 3373645864408548688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kota_dekat_jendela_21
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 18
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0feb31d6ddba8050800000000000000
+      internalID: 5803659800151322383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kota_dekat_jendela_22
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 9
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b70eb7aa1ad12d510800000000000000
+      internalID: 1572351800092909691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kota_dekat_jendela_23
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 13
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0809d567a00e048f0800000000000000
+      internalID: -558200018253803392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kota_dekat_jendela_24
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 10
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01afc263404a1d3a0800000000000000
+      internalID: -6642347637399029232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kota_dekat_jendela_25
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 8
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e2b76d3f377d0a30800000000000000
+      internalID: 4183130742393909989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kota_dekat_jendela_26
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 8
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48a4725251dd58490800000000000000
+      internalID: -7744540901306316156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      kota_dekat_jendela_0: -5228499988110999626
+      kota_dekat_jendela_1: 8408935333097958534
+      kota_dekat_jendela_10: -4855331705163041943
+      kota_dekat_jendela_11: -8077170440955486685
+      kota_dekat_jendela_12: -266837685195992822
+      kota_dekat_jendela_13: 6194354042225114716
+      kota_dekat_jendela_14: 7778620104267262766
+      kota_dekat_jendela_15: 1543780576050096800
+      kota_dekat_jendela_16: -9126091249548997644
+      kota_dekat_jendela_17: -5208133380020938682
+      kota_dekat_jendela_18: -4762515793721202919
+      kota_dekat_jendela_19: -4281471768562178095
+      kota_dekat_jendela_2: -2736855128322160450
+      kota_dekat_jendela_20: 3373645864408548688
+      kota_dekat_jendela_21: 5803659800151322383
+      kota_dekat_jendela_22: 1572351800092909691
+      kota_dekat_jendela_23: -558200018253803392
+      kota_dekat_jendela_24: -6642347637399029232
+      kota_dekat_jendela_25: 4183130742393909989
+      kota_dekat_jendela_26: -7744540901306316156
+      kota_dekat_jendela_3: 2139646443230408829
+      kota_dekat_jendela_4: 29011659803171370
+      kota_dekat_jendela_5: 5724832159824803040
+      kota_dekat_jendela_6: -3224098963747580590
+      kota_dekat_jendela_7: -7410733882328628844
+      kota_dekat_jendela_8: -6190016866661379637
+      kota_dekat_jendela_9: -2604531142316130082
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}
