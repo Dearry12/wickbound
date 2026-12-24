@@ -1,0 +1,559 @@
+fileFormatVersion: 2
+guid: 0f1d7ab39496f46bdbd95cedbda8081b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6947552428663491336
+    second: fx_crust_break_0
+  - first:
+      213: 4334915053437376415
+    second: fx_crust_break_1
+  - first:
+      213: -2970795528986003158
+    second: fx_crust_break_2
+  - first:
+      213: -3886934458837344369
+    second: fx_crust_break_3
+  - first:
+      213: 1992733819158347901
+    second: fx_crust_break_4
+  - first:
+      213: 4495872074131220027
+    second: fx_crust_break_5
+  - first:
+      213: -9167729628557676088
+    second: fx_crust_break_6
+  - first:
+      213: 4563620301893661498
+    second: fx_crust_break_7
+  - first:
+      213: -978214672379621189
+    second: fx_crust_break_8
+  - first:
+      213: 4019436516033376060
+    second: fx_crust_break_9
+  - first:
+      213: 2132124007984856133
+    second: fx_crust_break_10
+  - first:
+      213: -7266497143056919714
+    second: fx_crust_break_11
+  - first:
+      213: -7088758299334962573
+    second: fx_crust_break_12
+  - first:
+      213: 6653635991417813306
+    second: fx_crust_break_13
+  - first:
+      213: -2441584402517062541
+    second: fx_crust_break_14
+  - first:
+      213: -5610678688069359560
+    second: fx_crust_break_15
+  - first:
+      213: -1138920654051311834
+    second: fx_crust_break_16
+  - first:
+      213: 9184940077524065832
+    second: fx_crust_break_17
+  - first:
+      213: 53441250951210067
+    second: fx_crust_break_18
+  - first:
+      213: -3951053484498687478
+    second: fx_crust_break_19
+  - first:
+      213: 2595015991824955296
+    second: fx_crust_break_20
+  - first:
+      213: 2632590708479333643
+    second: fx_crust_break_21
+  - first:
+      213: -1857706468654501312
+    second: fx_crust_break_22
+  - first:
+      213: -752027778042759479
+    second: fx_crust_break_23
+  - first:
+      213: 2394569575792536355
+    second: fx_crust_break_24
+  - first:
+      213: 7793579461235969997
+    second: fx_crust_break_25
+  - first:
+      213: -1786709894780494166
+    second: fx_crust_break_26
+  - first:
+      213: -6392281791342734570
+    second: fx_crust_break_27
+  - first:
+      213: -8386626623902333882
+    second: fx_crust_break_28
+  - first:
+      213: -367909505278149539
+    second: fx_crust_break_29
+  - first:
+      213: -6159519880498758319
+    second: fx_crust_break_30
+  - first:
+      213: -2641787807719862065
+    second: fx_crust_break_31
+  - first:
+      213: 3827844748782494618
+    second: fx_crust_break_32
+  - first:
+      213: 7813395389311422053
+    second: fx_crust_break_33
+  - first:
+      213: -8314836388484590800
+    second: fx_crust_break_34
+  - first:
+      213: -5720574002734929460
+    second: fx_crust_break_35
+  - first:
+      213: 7560348578327727289
+    second: fx_crust_break_36
+  - first:
+      213: 450663194856552629
+    second: fx_crust_break_37
+  - first:
+      213: 6977583449561091196
+    second: fx_crust_break_38
+  - first:
+      213: 7991550194616633342
+    second: fx_crust_break_39
+  - first:
+      213: -6587189635817628008
+    second: fx_crust_break_40
+  - first:
+      213: -5371546191800734948
+    second: fx_crust_break_41
+  - first:
+      213: -939910632516920951
+    second: fx_crust_break_42
+  - first:
+      213: 1670491276353154993
+    second: fx_crust_break_43
+  - first:
+      213: -7053832941228130600
+    second: fx_crust_break_44
+  - first:
+      213: -2603896602197685664
+    second: fx_crust_break_45
+  - first:
+      213: -4976445529813390737
+    second: fx_crust_break_46
+  - first:
+      213: -7555978831901057119
+    second: fx_crust_break_47
+  - first:
+      213: 6626819533939152940
+    second: fx_crust_break_48
+  - first:
+      213: -5370295573633473497
+    second: fx_crust_break_49
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fx_crust_break_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 112
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c24b1f1658d684ea98461ea31ab8e8b4
+      internalID: -6947552428663491336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_crust_break_1
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 0
+        width: 112
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c979fc5ec69fe4390937612f4213650d
+      internalID: 4334915053437376415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_crust_break_2
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 0
+        width: 112
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e54cb209fedc34508b87160600a310f1
+      internalID: -2970795528986003158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_crust_break_3
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 112
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91e7e77e83df1493084ba9e184964807
+      internalID: -3886934458837344369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_crust_break_4
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 112
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 396e2fca8773643639f74e0a42978935
+      internalID: 1992733819158347901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_crust_break_5
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 0
+        width: 112
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c22491078589140f0a85fd27920ae93d
+      internalID: 4495872074131220027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_crust_break_6
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 0
+        width: 112
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d52d5107940c4410e99d0296830f70df
+      internalID: -9167729628557676088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_crust_break_7
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 0
+        width: 112
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 023a30b0221fc411f8761e738ff4f7d5
+      internalID: 4563620301893661498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_crust_break_8
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 112
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a92a90ace5d647cfa23542022048589
+      internalID: -978214672379621189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_crust_break_9
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 0
+        width: 112
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c69955d9c683e4823b49d560e5014ef3
+      internalID: 4019436516033376060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_crust_break_10
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 0
+        width: 112
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 275e328c08c2640cd9afb841322f4057
+      internalID: 2132124007984856133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_crust_break_11
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 0
+        width: 112
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65ad756d78bb1402ca9fd1bdfdb5954a
+      internalID: -7266497143056919714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 832d998c1841d4cd3bee1f3e4f0fbdc5
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      fx_crust_break_0: -6947552428663491336
+      fx_crust_break_1: 4334915053437376415
+      fx_crust_break_10: 2132124007984856133
+      fx_crust_break_11: -7266497143056919714
+      fx_crust_break_2: -2970795528986003158
+      fx_crust_break_3: -3886934458837344369
+      fx_crust_break_4: 1992733819158347901
+      fx_crust_break_5: 4495872074131220027
+      fx_crust_break_6: -9167729628557676088
+      fx_crust_break_7: 4563620301893661498
+      fx_crust_break_8: -978214672379621189
+      fx_crust_break_9: 4019436516033376060
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

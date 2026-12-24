@@ -76,6 +76,7 @@ public class SootKnot : MonoBehaviour, IStrikeTarget
         }
 
         Break(false);
+        EffectPlayer.Play("crust_break", transform.position);
         shards.transform.position = transform.position;
         shards.Emit(shardCount);
         Broken?.Invoke();

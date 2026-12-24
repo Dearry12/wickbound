@@ -17,12 +17,6 @@ public class KindlerStrike : MonoBehaviour
     // Strike yang berjarak lebih lama dari ini mulai lagi dari tebasan pertama.
     [SerializeField] private float comboReset = 0.6f;
 
-    [Header("Gambar tebasan")]
-    [SerializeField] private float slashDuration = 0.08f;
-    [SerializeField] private Sprite strikeSlash;
-    [SerializeField] private Sprite burstSlash;
-    [SerializeField] private Material slashMaterial;
-
     // Diumumkan setiap Strike, untuk animasi. true kalau mengenai sesuatu.
     public event Action<bool> Struck;
 
@@ -36,7 +30,8 @@ public class KindlerStrike : MonoBehaviour
     public const int ComboLength = 3;
     public int ComboStep { get; private set; }
 
-    // Dibaca oleh animasi.
+    // Dibaca oleh animasi dan efek.
+    public bool IsHeavy { get; private set; }
     public bool IsUpward { get; private set; }
     public float ChargeTime { get; private set; }
 
@@ -48,8 +43,6 @@ public class KindlerStrike : MonoBehaviour
     private bool isHolding;
     private float nextStrikeTime;
     private float lastStrikeTime = float.NegativeInfinity;
-    private SpriteRenderer slash;
-    private float slashTimer;
 
     private void Awake()
     {
@@ -58,14 +51,10 @@ public class KindlerStrike : MonoBehaviour
         wick = GetComponent<KindlerWick>();
         ignition = GetComponent<Ignition>();
         plunge = GetComponent<KindlerPlunge>();
-        slash = CreateSlash();
     }
 
     private void Update()
     {
-        slashTimer -= Time.deltaTime;
-        slash.enabled = slashTimer > 0f;
-
         // Dash, terluka parah, dan menu jeda membatalkan pengisian.
         if (health.IsDying || movement.IsDashing || movement.IsPlunging || KindlerInput.IsBlocked)
         {
@@ -92,6 +81,7 @@ public class KindlerStrike : MonoBehaviour
 
         ComboStep = Time.time - lastStrikeTime < comboReset ? (ComboStep + 1) % ComboLength : 0;
         bool isThird = ComboStep == ComboLength - 1;
+        IsHeavy = false;
         Strike(tuning.strikeDamage, isThird ? tuning.thirdStrikeKnockback : tuning.strikeKnockback);
     }
 
@@ -112,6 +102,7 @@ public class KindlerStrike : MonoBehaviour
         if (!wasReady) return;
 
         ComboStep = ComboLength - 1; // Memakai tebasan paling berat.
+        IsHeavy = true;
         Strike(tuning.heavyDamage, tuning.heavyKnockback);
     }
 
@@ -153,7 +144,6 @@ public class KindlerStrike : MonoBehaviour
         if (burning != null) ignition.Explode(ember, burning.GetComponent<IStrikeTarget>(), movement.Facing);
         else if (targets.Count > 0) wick.Model.GainStrike(); // Sekali per pukulan, berapa pun musuhnya.
 
-        ShowSlash(burning != null);
         PlayFeel(targets.Count > 0, burning != null);
         Struck?.Invoke(targets.Count > 0);
     }
@@ -189,30 +179,6 @@ public class KindlerStrike : MonoBehaviour
 
         if (burst) CombatFeel.Instance.PlayBurst();
         else CombatFeel.Instance.PlayStrike();
-    }
-
-    // Gambar tebasan selalu seukuran hitbox, jadi yang terlihat sama dengan yang kena.
-    private void ShowSlash(bool burst)
-    {
-        slash.transform.position = HitboxCenter();
-        slash.transform.rotation = Quaternion.Euler(0f, 0f, IsUpward ? 90f * movement.Facing : 0f);
-        slash.sprite = burst ? burstSlash : strikeSlash;
-        slash.flipX = movement.Facing < 0f;
-
-        Vector2 size = slash.sprite.bounds.size;
-        slash.transform.localScale = new Vector3(hitboxSize.x / size.x, hitboxSize.y / size.y, 1f);
-
-        slash.enabled = true;
-        slashTimer = slashDuration;
-    }
-
-    private SpriteRenderer CreateSlash()
-    {
-        var renderer = new GameObject("Slash").AddComponent<SpriteRenderer>();
-        renderer.sharedMaterial = slashMaterial;
-        renderer.sortingOrder = 8; // di depan musuh, di belakang Kindler
-        renderer.enabled = false;
-        return renderer;
     }
 
     private Vector2 HitboxCenter()

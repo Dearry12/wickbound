@@ -10,6 +10,9 @@ public class Ignition : MonoBehaviour
     [SerializeField] private CombatTuning tuning;
     [SerializeField] private LayerMask enemyLayer;
 
+    // Ledakan utama: titik tengah, dan true kalau baranya putih panas. Didengarkan oleh efek.
+    public event Action<Vector2, bool> Exploded;
+
     // Ledakan susulan. Didengarkan oleh efek dan suara.
     public event Action<Vector2> ChainExploded;
 
@@ -33,6 +36,7 @@ public class Ignition : MonoBehaviour
         main.TakeHit(damage, direction, tuning.burstKnockback, true);
         HitAround(center, tuning.splashDamage, direction, main);
         wick.Model.GainBurst();
+        Exploded?.Invoke(center, ember.IsHot);
 
         if (tuning.airBurstRestoresDash && !movement.IsGrounded) movement.RestoreDash();
 

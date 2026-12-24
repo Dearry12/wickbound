@@ -1,0 +1,406 @@
+{
+ "pixelsPerUnit": 32,
+ "facing": "right",
+ "effects": {
+  "slash_1": {
+   "file": "fx_slash_1.png",
+   "cell": [
+    96,
+    96
+   ],
+   "frames": 6,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    34,
+    46
+   ],
+   "pivot": [
+    0.35417,
+    0.47917
+   ],
+   "seconds": 0.2,
+   "note": "Strike 1, turun ke depan"
+  },
+  "slash_2": {
+   "file": "fx_slash_2.png",
+   "cell": [
+    96,
+    96
+   ],
+   "frames": 6,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    34,
+    46
+   ],
+   "pivot": [
+    0.35417,
+    0.47917
+   ],
+   "seconds": 0.2,
+   "note": "Strike 2, naik dari bawah"
+  },
+  "slash_3": {
+   "file": "fx_slash_3.png",
+   "cell": [
+    144,
+    128
+   ],
+   "frames": 9,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    52,
+    60
+   ],
+   "pivot": [
+    0.36111,
+    0.46875
+   ],
+   "seconds": 0.3,
+   "note": "Strike 3, mendorong musuh"
+  },
+  "slash_up": {
+   "file": "fx_slash_up.png",
+   "cell": [
+    112,
+    96
+   ],
+   "frames": 6,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    56,
+    30
+   ],
+   "pivot": [
+    0.5,
+    0.3125
+   ],
+   "seconds": 0.2,
+   "note": "Strike ke atas"
+  },
+  "slash_heavy": {
+   "file": "fx_slash_heavy.png",
+   "cell": [
+    192,
+    176
+   ],
+   "frames": 10,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    76,
+    82
+   ],
+   "pivot": [
+    0.39583,
+    0.46591
+   ],
+   "seconds": 0.333,
+   "note": "Heavy Strike, setelah tombol dilepas"
+  },
+  "charge": {
+   "file": "fx_charge.png",
+   "cell": [
+    80,
+    80
+   ],
+   "frames": 15,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    40,
+    40
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "seconds": 0.5,
+   "note": "Heavy Strike ditahan 0,5 detik, lalu ulangi 3 frame terakhir"
+  },
+  "plunge": {
+   "file": "fx_plunge.png",
+   "cell": [
+    80,
+    128
+   ],
+   "frames": 6,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    40,
+    44
+   ],
+   "pivot": [
+    0.5,
+    0.34375
+   ],
+   "seconds": 0.2,
+   "note": "Plunge Strike saat turun. Ujung tombak di bawah, ekor di atas"
+  },
+  "plunge_hit": {
+   "file": "fx_plunge_hit.png",
+   "cell": [
+    128,
+    96
+   ],
+   "frames": 9,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    64,
+    24
+   ],
+   "pivot": [
+    0.5,
+    0.25
+   ],
+   "seconds": 0.3,
+   "note": "Plunge Strike mengenai musuh, memantul ke atas"
+  },
+  "hit": {
+   "file": "fx_hit.png",
+   "cell": [
+    80,
+    64
+   ],
+   "frames": 6,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    34,
+    32
+   ],
+   "pivot": [
+    0.425,
+    0.5
+   ],
+   "seconds": 0.2,
+   "note": "Strike biasa kena musuh. Semburan searah pukulan"
+  },
+  "crust_break": {
+   "file": "fx_crust_break.png",
+   "cell": [
+    112,
+    96
+   ],
+   "frames": 12,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    56,
+    42
+   ],
+   "pivot": [
+    0.5,
+    0.4375
+   ],
+   "seconds": 0.4,
+   "note": "Kerak jelaga atau Soot Knot pecah"
+  },
+  "burst": {
+   "file": "fx_burst.png",
+   "cell": [
+    192,
+    192
+   ],
+   "frames": 13,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    96,
+    96
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "seconds": 0.433,
+   "note": "Ignition Burst"
+  },
+  "burst_hot": {
+   "file": "fx_burst_hot.png",
+   "cell": [
+    256,
+    256
+   ],
+   "frames": 14,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    128,
+    128
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "seconds": 0.467,
+   "note": "Burst dari bara putih panas (Flash Dash)"
+  },
+  "burst_chain": {
+   "file": "fx_burst_chain.png",
+   "cell": [
+    128,
+    128
+   ],
+   "frames": 11,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    64,
+    64
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "seconds": 0.367,
+   "note": "Ledakan lanjutan Chain Burst"
+  },
+  "flash_dash": {
+   "file": "fx_flash_dash.png",
+   "cell": [
+    208,
+    96
+   ],
+   "frames": 8,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    128,
+    48
+   ],
+   "pivot": [
+    0.61538,
+    0.5
+   ],
+   "seconds": 0.267,
+   "note": "Dash tepat waktu ke kanan. Pivot di titik awal Dash, jejak tertinggal di kiri"
+  },
+  "ember_hop": {
+   "file": "fx_ember_hop.png",
+   "cell": [
+    80,
+    176
+   ],
+   "frames": 11,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    40,
+    12
+   ],
+   "pivot": [
+    0.5,
+    0.06818
+   ],
+   "seconds": 0.367,
+   "note": "Plunge Strike ke bara, pivot di lantai"
+  },
+  "ember_hot": {
+   "file": "fx_ember_hot.png",
+   "cell": [
+    32,
+    40
+   ],
+   "frames": 6,
+   "fps": 12,
+   "loop": true,
+   "pivotPixels": [
+    16,
+    8
+   ],
+   "pivot": [
+    0.5,
+    0.2
+   ],
+   "seconds": 0.5,
+   "note": "Bara putih panas di lantai"
+  },
+  "ember_throw": {
+   "file": "fx_ember_throw.png",
+   "cell": [
+    48,
+    32
+   ],
+   "frames": 6,
+   "fps": 20,
+   "loop": true,
+   "pivotPixels": [
+    34,
+    16
+   ],
+   "pivot": [
+    0.70833,
+    0.5
+   ],
+   "seconds": 0.3,
+   "note": "Bara yang dilempar, ekor di kiri"
+  },
+  "ember_land": {
+   "file": "fx_ember_land.png",
+   "cell": [
+    80,
+    56
+   ],
+   "frames": 9,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    40,
+    14
+   ],
+   "pivot": [
+    0.5,
+    0.25
+   ],
+   "seconds": 0.3,
+   "note": "Bara lemparan mendarat, lalu menjadi bara biasa"
+  },
+  "wildfire": {
+   "file": "fx_wildfire.png",
+   "cell": [
+    416,
+    176
+   ],
+   "frames": 16,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    208,
+    24
+   ],
+   "pivot": [
+    0.5,
+    0.13636
+   ],
+   "seconds": 0.533,
+   "note": "Wildfire, gelombang api ke dua arah. Pivot di lantai"
+  },
+  "snuffer_slam": {
+   "file": "fx_snuffer_slam.png",
+   "cell": [
+    256,
+    104
+   ],
+   "frames": 11,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    128,
+    16
+   ],
+   "pivot": [
+    0.5,
+    0.15385
+   ],
+   "seconds": 0.367,
+   "note": "Tudung menghantam lantai. Putih pucat karena ini serangan musuh"
+  }
+ }
+}

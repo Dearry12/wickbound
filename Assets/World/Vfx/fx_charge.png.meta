@@ -1,0 +1,676 @@
+fileFormatVersion: 2
+guid: da73502844f824913a29362c5708ceb0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3303378279079393278
+    second: fx_charge_0
+  - first:
+      213: -897984563950803048
+    second: fx_charge_1
+  - first:
+      213: -201655932270603768
+    second: fx_charge_2
+  - first:
+      213: 7999042419869150135
+    second: fx_charge_3
+  - first:
+      213: -2966645142537199270
+    second: fx_charge_4
+  - first:
+      213: -4959136731596523411
+    second: fx_charge_5
+  - first:
+      213: 2197866324013603559
+    second: fx_charge_6
+  - first:
+      213: 2852224344685457584
+    second: fx_charge_7
+  - first:
+      213: 3444971279332018696
+    second: fx_charge_8
+  - first:
+      213: -8767371432068488239
+    second: fx_charge_9
+  - first:
+      213: 3321581182663837298
+    second: fx_charge_10
+  - first:
+      213: 2084242573929118955
+    second: fx_charge_11
+  - first:
+      213: 8612847904024911847
+    second: fx_charge_12
+  - first:
+      213: 7808840638395514818
+    second: fx_charge_13
+  - first:
+      213: -5531691627424005476
+    second: fx_charge_14
+  - first:
+      213: -3819092935042942260
+    second: fx_charge_15
+  - first:
+      213: 4958525411576620023
+    second: fx_charge_16
+  - first:
+      213: -1358186823088590827
+    second: fx_charge_17
+  - first:
+      213: 5260517034253614257
+    second: fx_charge_18
+  - first:
+      213: -1010985467995857697
+    second: fx_charge_19
+  - first:
+      213: 4795344716836108929
+    second: fx_charge_20
+  - first:
+      213: -1703831956662475091
+    second: fx_charge_21
+  - first:
+      213: 7031805832076463553
+    second: fx_charge_22
+  - first:
+      213: 8976363610468899680
+    second: fx_charge_23
+  - first:
+      213: 9183578686427112430
+    second: fx_charge_24
+  - first:
+      213: -5034127286598316675
+    second: fx_charge_25
+  - first:
+      213: -4176643632498400290
+    second: fx_charge_26
+  - first:
+      213: -3119589507266834490
+    second: fx_charge_27
+  - first:
+      213: 6988800171194566739
+    second: fx_charge_28
+  - first:
+      213: -5611087315138141740
+    second: fx_charge_29
+  - first:
+      213: 8987131543835789360
+    second: fx_charge_30
+  - first:
+      213: 5218964671656951709
+    second: fx_charge_31
+  - first:
+      213: -8770506721395264445
+    second: fx_charge_32
+  - first:
+      213: -7961571544499117742
+    second: fx_charge_33
+  - first:
+      213: 9039803556390652648
+    second: fx_charge_34
+  - first:
+      213: -6599235397970604988
+    second: fx_charge_35
+  - first:
+      213: -9074790722749179423
+    second: fx_charge_36
+  - first:
+      213: -2124687522749857854
+    second: fx_charge_37
+  - first:
+      213: 4755907148224497839
+    second: fx_charge_38
+  - first:
+      213: -7215003715234646259
+    second: fx_charge_39
+  - first:
+      213: -4700025077171379679
+    second: fx_charge_40
+  - first:
+      213: 6128288358873337895
+    second: fx_charge_41
+  - first:
+      213: -553842027679026048
+    second: fx_charge_42
+  - first:
+      213: 1773342616264813234
+    second: fx_charge_43
+  - first:
+      213: -8855826591041904642
+    second: fx_charge_44
+  - first:
+      213: -3157606954986089981
+    second: fx_charge_45
+  - first:
+      213: 4668408066676250373
+    second: fx_charge_46
+  - first:
+      213: -394919887300896906
+    second: fx_charge_47
+  - first:
+      213: 8742495465087144466
+    second: fx_charge_48
+  - first:
+      213: 9039604114903832201
+    second: fx_charge_49
+  - first:
+      213: 3350968548280114604
+    second: fx_charge_50
+  - first:
+      213: 1147052384568303158
+    second: fx_charge_51
+  - first:
+      213: -6507535030494828665
+    second: fx_charge_52
+  - first:
+      213: 8969921852819654360
+    second: fx_charge_53
+  - first:
+      213: -8220515490987396451
+    second: fx_charge_54
+  - first:
+      213: -3511766877879657478
+    second: fx_charge_55
+  - first:
+      213: -809930405479866993
+    second: fx_charge_56
+  - first:
+      213: 705131034749245536
+    second: fx_charge_57
+  - first:
+      213: 6229433197140827113
+    second: fx_charge_58
+  - first:
+      213: -2964002542085123474
+    second: fx_charge_59
+  - first:
+      213: -6634442883861214525
+    second: fx_charge_60
+  - first:
+      213: 5459800269707894340
+    second: fx_charge_61
+  - first:
+      213: 4762941023474042464
+    second: fx_charge_62
+  - first:
+      213: 7624955588760170497
+    second: fx_charge_63
+  - first:
+      213: 1239290108750126053
+    second: fx_charge_64
+  - first:
+      213: -2090734840846181773
+    second: fx_charge_65
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fx_charge_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afda3062bae36486083de76e18eba079
+      internalID: -3303378279079393278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_charge_1
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0a74a8b6fc8b42d3a70688076a7b211
+      internalID: -897984563950803048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_charge_2
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87f45618f974f438daacf720fcfe476a
+      internalID: -201655932270603768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_charge_3
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: affd0bfa6baf94d04bdaebaf5052a0aa
+      internalID: 7999042419869150135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_charge_4
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b01772401b494febbee4d6eebee9ea1
+      internalID: -2966645142537199270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_charge_5
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 0
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abd39800834804e479737a512fa7b531
+      internalID: -4959136731596523411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_charge_6
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b17d5f84830f41eda599fa3383f86a2
+      internalID: 2197866324013603559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_charge_7
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 0
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3ae52a6d28bc4e16a9381a75a1d1287
+      internalID: 2852224344685457584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_charge_8
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87bdceb43e0b74fcc9859d1eb338a251
+      internalID: 3444971279332018696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_charge_9
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 0
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de7d30caf7b9b4960ab5dc3d6f810ee4
+      internalID: -8767371432068488239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_charge_10
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75108e22ac158496bb5c0401cacdc883
+      internalID: 3321581182663837298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_charge_11
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 0
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 084e6c693ccf64ce5b53b36c94e7fbaf
+      internalID: 2084242573929118955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_charge_12
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6235391bb7d31476aa45eafbe3e2d12d
+      internalID: 8612847904024911847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_charge_13
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 0
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47d299e17d2724bf99aecd074cf4daae
+      internalID: 7808840638395514818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_charge_14
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 0
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e34a267debda4dfea268fb883b80ed3
+      internalID: -5531691627424005476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1b1638c5756f74ecdb6dbaabeb2dc85f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      fx_charge_0: -3303378279079393278
+      fx_charge_1: -897984563950803048
+      fx_charge_10: 3321581182663837298
+      fx_charge_11: 2084242573929118955
+      fx_charge_12: 8612847904024911847
+      fx_charge_13: 7808840638395514818
+      fx_charge_14: -5531691627424005476
+      fx_charge_2: -201655932270603768
+      fx_charge_3: 7999042419869150135
+      fx_charge_4: -2966645142537199270
+      fx_charge_5: -4959136731596523411
+      fx_charge_6: 2197866324013603559
+      fx_charge_7: 2852224344685457584
+      fx_charge_8: 3444971279332018696
+      fx_charge_9: -8767371432068488239
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

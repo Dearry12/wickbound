@@ -11,13 +11,19 @@ public class Ember : MonoBehaviour
 
     [SerializeField] private float lifetime = 2f;
 
-    // Bara putih panas dari Flash Dash: Wick Core, lebih besar, dan meledak lebih kuat.
-    private static readonly Color HotColor = new Color(1f, 0.95f, 0.77f);
-    private const float HotScale = 1.4f;
+    [Header("Gambar api, dari besar ke kecil")]
+    [SerializeField] private SpriteRenderer flame;
+    [SerializeField] private Sprite[] large;
+    [SerializeField] private Sprite[] medium;
+    [SerializeField] private Sprite[] small;
+    [SerializeField] private Sprite[] hot;
+    [SerializeField] private float frameTime = 0.09f;
+    [SerializeField] private float groundReach = 1f;
+    [SerializeField] private LayerMask groundLayer;
 
+    // Bara putih panas dari Flash Dash: meledak lebih kuat dan bertahan lebih lama.
     public bool IsHot { get; private set; }
 
-    private Vector3 startScale;
     private float age;
 
     // Sisa umur bara yang paling baru: 1 baru muncul, 0 tidak ada bara. Didengarkan oleh suara.
@@ -31,9 +37,12 @@ public class Ember : MonoBehaviour
         }
     }
 
-    private void Awake()
+    // Bara lahir setinggi badan Kindler. Apinya digambar di lantai kalau lantainya dekat.
+    private void Start()
     {
-        startScale = transform.localScale;
+        RaycastHit2D ground = Physics2D.Raycast(transform.position, Vector2.down, groundReach, groundLayer);
+        if (ground) flame.transform.position = ground.point;
+        ShowFlame();
     }
 
     private void OnEnable()
@@ -57,16 +66,23 @@ public class Ember : MonoBehaviour
             return;
         }
 
-        // Ukuran memberi tahu pemain sisa umur bara tanpa UI.
-        transform.localScale = startScale * Mathf.Lerp(1f, 0.3f, age / lifetime);
+        ShowFlame();
+    }
+
+    // Ukuran api memberi tahu pemain sisa umur bara tanpa UI.
+    private void ShowFlame()
+    {
+        float left = 1f - age / lifetime;
+        Sprite[] frames = left > 0.6f ? large : left > 0.3f ? medium : small;
+        if (IsHot && left > 0.3f) frames = hot;
+
+        flame.sprite = frames[(int)(age / frameTime) % frames.Length];
     }
 
     public void MakeHot(float hotLifetime)
     {
         IsHot = true;
         lifetime = hotLifetime;
-        startScale *= HotScale;
-        GetComponent<SpriteRenderer>().color = HotColor;
     }
 
     public void Extinguish()

@@ -70,6 +70,7 @@ public class KindlerMovement : MonoBehaviour
     public bool IsGrounded { get; private set; }
     public bool IsPlunging { get; private set; }
     public Vector2 Velocity => body.linearVelocity;
+    public Vector2 DashDirection => dashVelocity.normalized;
 
     private void Awake()
     {

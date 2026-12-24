@@ -1,0 +1,440 @@
+fileFormatVersion: 2
+guid: 122cdf190ed98419497f63272cf57bc4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6930839590583625644
+    second: fx_snuffer_slam_0
+  - first:
+      213: 1590674790258005777
+    second: fx_snuffer_slam_1
+  - first:
+      213: -4460707883037561257
+    second: fx_snuffer_slam_2
+  - first:
+      213: -7809912787463888091
+    second: fx_snuffer_slam_3
+  - first:
+      213: -2865175520704476803
+    second: fx_snuffer_slam_4
+  - first:
+      213: 6691325582892204958
+    second: fx_snuffer_slam_5
+  - first:
+      213: -4897004450393863258
+    second: fx_snuffer_slam_6
+  - first:
+      213: 6759599752285999563
+    second: fx_snuffer_slam_7
+  - first:
+      213: -6816108499162049658
+    second: fx_snuffer_slam_8
+  - first:
+      213: -2400334812822117048
+    second: fx_snuffer_slam_9
+  - first:
+      213: 8709620071247201999
+    second: fx_snuffer_slam_10
+  - first:
+      213: -4226108144528418378
+    second: fx_snuffer_slam_11
+  - first:
+      213: -7684499041412844146
+    second: fx_snuffer_slam_12
+  - first:
+      213: -8934428887173696289
+    second: fx_snuffer_slam_13
+  - first:
+      213: 6069138154517167310
+    second: fx_snuffer_slam_14
+  - first:
+      213: -2659156904561076793
+    second: fx_snuffer_slam_15
+  - first:
+      213: -2628998234210232138
+    second: fx_snuffer_slam_16
+  - first:
+      213: 3640625922681195244
+    second: fx_snuffer_slam_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fx_snuffer_slam_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a24a64b8ea5b4a8ea8c8f3a33273586
+      internalID: -6930839590583625644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_snuffer_slam_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 256
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca3bf0b8794e84c29a41716a8ee07676
+      internalID: 1590674790258005777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_snuffer_slam_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 256
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d35afa8f15774e40880297a87587b37
+      internalID: -4460707883037561257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_snuffer_slam_3
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 256
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7db2c9c14b14a4ed7a9d7a99fcb7f575
+      internalID: -7809912787463888091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_snuffer_slam_4
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 256
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2906dcfde8fb945c18fc728e5cc97096
+      internalID: -2865175520704476803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_snuffer_slam_5
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 256
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba82739de5813471bb77edb07f7081bf
+      internalID: 6691325582892204958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_snuffer_slam_6
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 256
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32ee5890a76ff4748b65da450910bf1a
+      internalID: -4897004450393863258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_snuffer_slam_7
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 0
+        width: 256
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fa7c4e956cca4cb890c18bc1cae4f91
+      internalID: 6759599752285999563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_snuffer_slam_8
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 0
+        width: 256
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff8daa61e54084ea4a4bf52a19214cb7
+      internalID: -6816108499162049658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_snuffer_slam_9
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 0
+        width: 256
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1300e42ba5b0a4719b11e04f2280ae23
+      internalID: -2400334812822117048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_snuffer_slam_10
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 0
+        width: 256
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63757055cd6c2429fb0f0d1438be1d66
+      internalID: 8709620071247201999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: aea67166bb4004ea688e83044ec36696
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      fx_snuffer_slam_0: -6930839590583625644
+      fx_snuffer_slam_1: 1590674790258005777
+      fx_snuffer_slam_10: 8709620071247201999
+      fx_snuffer_slam_2: -4460707883037561257
+      fx_snuffer_slam_3: -7809912787463888091
+      fx_snuffer_slam_4: -2865175520704476803
+      fx_snuffer_slam_5: 6691325582892204958
+      fx_snuffer_slam_6: -4897004450393863258
+      fx_snuffer_slam_7: 6759599752285999563
+      fx_snuffer_slam_8: -6816108499162049658
+      fx_snuffer_slam_9: -2400334812822117048
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

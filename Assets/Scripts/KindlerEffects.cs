@@ -1,36 +1,38 @@
 using UnityEngine;
 
-// Dipasang di objek Effects. Mendengarkan Kindler, lalu melepas partikel di tempat kejadian.
-// Tampilan saja. Bentuk, warna, dan batas jumlahnya diatur di tiap Particle System.
+// Dipasang di objek Effects. Mendengarkan Kindler, lalu memutar efek di tempat kejadian.
+// Tampilan saja: gambar lewat EffectPlayer, debu dan asap lewat Particle System.
 public class KindlerEffects : MonoBehaviour
 {
     [SerializeField] private KindlerMovement player;
 
-    [Header("Strike dan Burst")]
-    [SerializeField] private ParticleSystem hitSparks;
-    [SerializeField] private ParticleSystem burstSparks;
-    [SerializeField] private ParticleSystem burstRing;
+    [Header("Partikel")]
     [SerializeField] private ParticleSystem burstAsh;
-
-    [Header("Gerak dan Wick")]
     [SerializeField] private ParticleSystem landingDust;
     [SerializeField] private ParticleSystem dashDust;
     [SerializeField] private ParticleSystem headSmoke;
 
     [Header("Jumlah partikel sekali lepas")]
-    [SerializeField] private int hitSparkCount = 6;
-    [SerializeField] private int burstSparkCount = 16;
     [SerializeField] private int burstAshCount = 8;
     [SerializeField] private int landingDustCount = 6;
     [SerializeField] private int dashDustCount = 4;
     [SerializeField] private int smokeCount = 3;
-    [SerializeField] private int chargeSparkCount = 5;
+
+    [Header("Heavy Strike")]
+    // Ketukan biasa tidak pernah selama ini, jadi pusaran api tidak muncul di setiap Strike.
+    [SerializeField] private float chargeEffectDelay = 0.12f;
+    [SerializeField] private float groundReach = 1f;
+    [SerializeField] private LayerMask groundLayer;
 
     private KindlerStrike strike;
     private Ignition ignition;
     private KindlerPlunge plunge;
     private KindlerWickVisual wickVisual;
     private Collider2D playerBody;
+
+    // Dua efek ini terus berputar sampai gerakannya selesai.
+    private EffectSprite chargeEffect;
+    private EffectSprite plungeEffect;
 
     private Vector2 Feet => new Vector2(playerBody.bounds.center.x, playerBody.bounds.min.y);
 
@@ -46,10 +48,11 @@ public class KindlerEffects : MonoBehaviour
     private void OnEnable()
     {
         strike.Hit += OnHit;
-        strike.Charged += OnCharged;
-        ignition.ChainExploded += OnExploded;
+        strike.Struck += OnStruck;
+        ignition.Exploded += OnExploded;
+        ignition.ChainExploded += OnChainExploded;
         plunge.Bounced += OnBounced;
-        plunge.EmberHopped += OnExploded;
+        plunge.EmberHopped += OnEmberHopped;
         player.FlashDashed += OnFlashDashed;
         player.Landed += OnLanded;
         player.Dashed += OnDashed;
@@ -59,48 +62,83 @@ public class KindlerEffects : MonoBehaviour
     private void OnDisable()
     {
         strike.Hit -= OnHit;
-        strike.Charged -= OnCharged;
-        ignition.ChainExploded -= OnExploded;
+        strike.Struck -= OnStruck;
+        ignition.Exploded -= OnExploded;
+        ignition.ChainExploded -= OnChainExploded;
         plunge.Bounced -= OnBounced;
-        plunge.EmberHopped -= OnExploded;
+        plunge.EmberHopped -= OnEmberHopped;
         player.FlashDashed -= OnFlashDashed;
         player.Landed -= OnLanded;
         player.Dashed -= OnDashed;
         wickVisual.HeadChanged -= OnHeadChanged;
     }
 
-    private void OnHit(Vector2 position, bool isBurst)
+    private void Update()
     {
-        if (!isBurst)
+        if (strike.ChargeTime > chargeEffectDelay && chargeEffect == null)
         {
-            Release(hitSparks, position, hitSparkCount, player.Facing);
-            return;
+            chargeEffect = EffectPlayer.Play("charge", player.transform.position, player.Facing, player.transform, 0f, strike.ChargeTime);
+        }
+        else if (strike.ChargeTime <= 0f)
+        {
+            StopEffect(ref chargeEffect);
         }
 
-        OnExploded(position);
+        if (player.IsPlunging && plungeEffect == null)
+        {
+            plungeEffect = EffectPlayer.Play("plunge", player.transform.position, player.Facing, player.transform);
+        }
+        else if (!player.IsPlunging)
+        {
+            StopEffect(ref plungeEffect);
+        }
+    }
+
+    private static void StopEffect(ref EffectSprite effect)
+    {
+        if (effect != null) effect.Stop();
+        effect = null;
+    }
+
+    private void OnStruck(bool hitSomething)
+    {
+        string slash = strike.IsUpward ? "slash_up" : strike.IsHeavy ? "slash_heavy" : "slash_" + (strike.ComboStep + 1);
+        EffectPlayer.Play(slash, player.transform.position, player.Facing, player.transform);
+    }
+
+    // Burst punya gambar ledakannya sendiri.
+    private void OnHit(Vector2 position, bool isBurst)
+    {
+        if (!isBurst) EffectPlayer.Play("hit", position, player.Facing);
+    }
+
+    private void OnExploded(Vector2 position, bool isHot)
+    {
+        EffectPlayer.Play(isHot ? "burst_hot" : "burst", position);
         Release(burstAsh, position, burstAshCount);
     }
 
-    private void OnExploded(Vector2 position)
+    private void OnChainExploded(Vector2 position)
     {
-        Release(burstRing, position, 1);
-        Release(burstSparks, position, burstSparkCount, player.Facing);
+        EffectPlayer.Play("burst_chain", position);
     }
 
     private void OnBounced(Vector2 position)
     {
-        Release(hitSparks, position, hitSparkCount, player.Facing);
-        Release(landingDust, position, landingDustCount);
+        EffectPlayer.Play("plunge_hit", position);
     }
 
-    private void OnCharged()
+    private void OnEmberHopped(Vector2 position)
     {
-        Release(hitSparks, playerBody.bounds.center, chargeSparkCount, player.Facing);
+        RaycastHit2D ground = Physics2D.Raycast(position, Vector2.down, groundReach, groundLayer);
+        EffectPlayer.Play("ember_hop", ground ? ground.point : position);
     }
 
+    // Dash ke atas memutar gambar yang sama.
     private void OnFlashDashed()
     {
-        Release(burstRing, playerBody.bounds.center, 1);
+        bool isUpward = player.DashDirection.y > 0f;
+        EffectPlayer.Play("flash_dash", player.transform.position, isUpward ? 1f : player.Facing, null, isUpward ? 90f : 0f);
     }
 
     private void OnLanded()

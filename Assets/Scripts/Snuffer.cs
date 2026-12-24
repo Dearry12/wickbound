@@ -203,6 +203,7 @@ public class Snuffer : Enemy
         Ember.ExtinguishWithin(hoodTo, emberSnuffRadius);
 
         if (CombatFeel.Instance != null) CombatFeel.Instance.PlayImpact();
+        EffectPlayer.Play("snuffer_slam", new Vector2(hoodTo.x, GroundY));
         Slammed?.Invoke();
         Begin(State.Stuck, stuckTime);
     }

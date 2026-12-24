@@ -1,0 +1,639 @@
+fileFormatVersion: 2
+guid: 00ede49b06b37495d80ecc95c55c3218
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8360371855830923055
+    second: fx_burst_0
+  - first:
+      213: 2012557090837570913
+    second: fx_burst_1
+  - first:
+      213: -7710495677269881472
+    second: fx_burst_2
+  - first:
+      213: 4949008478927434247
+    second: fx_burst_3
+  - first:
+      213: -8293624824676637061
+    second: fx_burst_4
+  - first:
+      213: 7337526647834718049
+    second: fx_burst_5
+  - first:
+      213: -2750360721001780280
+    second: fx_burst_6
+  - first:
+      213: -7303574343228749231
+    second: fx_burst_7
+  - first:
+      213: 8710597542824909771
+    second: fx_burst_8
+  - first:
+      213: 4697177706669200459
+    second: fx_burst_9
+  - first:
+      213: -5143947739901575514
+    second: fx_burst_10
+  - first:
+      213: -521685583179680519
+    second: fx_burst_11
+  - first:
+      213: -2101907979050609511
+    second: fx_burst_12
+  - first:
+      213: 2401744680326148748
+    second: fx_burst_13
+  - first:
+      213: -2169132363711657276
+    second: fx_burst_14
+  - first:
+      213: -3255815913065696783
+    second: fx_burst_15
+  - first:
+      213: -1312277282146769950
+    second: fx_burst_16
+  - first:
+      213: -4960406425449271728
+    second: fx_burst_17
+  - first:
+      213: -3368618487767822698
+    second: fx_burst_18
+  - first:
+      213: -3516277005529082828
+    second: fx_burst_19
+  - first:
+      213: 3394448307490011406
+    second: fx_burst_20
+  - first:
+      213: 1839163887987130129
+    second: fx_burst_21
+  - first:
+      213: -1714686937353102426
+    second: fx_burst_22
+  - first:
+      213: -7487833984116656270
+    second: fx_burst_23
+  - first:
+      213: -2280845017138677571
+    second: fx_burst_24
+  - first:
+      213: 3349677183001064256
+    second: fx_burst_25
+  - first:
+      213: 1682855317870220921
+    second: fx_burst_26
+  - first:
+      213: 6082909834626987604
+    second: fx_burst_27
+  - first:
+      213: 3141014596142277518
+    second: fx_burst_28
+  - first:
+      213: -1621928570049049865
+    second: fx_burst_29
+  - first:
+      213: -222030857562073438
+    second: fx_burst_30
+  - first:
+      213: -4256589186912032038
+    second: fx_burst_31
+  - first:
+      213: 5817758275491525343
+    second: fx_burst_32
+  - first:
+      213: -227364410472618271
+    second: fx_burst_33
+  - first:
+      213: -479627697031264588
+    second: fx_burst_34
+  - first:
+      213: -5797464512585602166
+    second: fx_burst_35
+  - first:
+      213: -3406373030501748785
+    second: fx_burst_36
+  - first:
+      213: -2993652736305673374
+    second: fx_burst_37
+  - first:
+      213: -2832751063762680928
+    second: fx_burst_38
+  - first:
+      213: -9175451166702523499
+    second: fx_burst_39
+  - first:
+      213: -3091565432039978262
+    second: fx_burst_40
+  - first:
+      213: 3278346932117846548
+    second: fx_burst_41
+  - first:
+      213: 246206813737751101
+    second: fx_burst_42
+  - first:
+      213: -6050310408196076830
+    second: fx_burst_43
+  - first:
+      213: -6296342546692131102
+    second: fx_burst_44
+  - first:
+      213: -1667764052414214756
+    second: fx_burst_45
+  - first:
+      213: -7610107525683655862
+    second: fx_burst_46
+  - first:
+      213: 5298625537365672486
+    second: fx_burst_47
+  - first:
+      213: 3164794425820061627
+    second: fx_burst_48
+  - first:
+      213: 3241507348208914134
+    second: fx_burst_49
+  - first:
+      213: -7009104850876273649
+    second: fx_burst_50
+  - first:
+      213: -4039616904061851289
+    second: fx_burst_51
+  - first:
+      213: -5179945102278844884
+    second: fx_burst_52
+  - first:
+      213: -4291779833660734693
+    second: fx_burst_53
+  - first:
+      213: -4027700476096796170
+    second: fx_burst_54
+  - first:
+      213: 6459162616690187458
+    second: fx_burst_55
+  - first:
+      213: -9029073686550266309
+    second: fx_burst_56
+  - first:
+      213: -4432939363022598979
+    second: fx_burst_57
+  - first:
+      213: -6306390112361853505
+    second: fx_burst_58
+  - first:
+      213: 7490622222812220457
+    second: fx_burst_59
+  - first:
+      213: 1705024635903062116
+    second: fx_burst_60
+  - first:
+      213: -2439041215507202212
+    second: fx_burst_61
+  - first:
+      213: 8176363183717212450
+    second: fx_burst_62
+  - first:
+      213: -7043907301632507771
+    second: fx_burst_63
+  - first:
+      213: -3945558977564954626
+    second: fx_burst_64
+  - first:
+      213: -8800607483225951079
+    second: fx_burst_65
+  - first:
+      213: 1566636868262306852
+    second: fx_burst_66
+  - first:
+      213: 885580603814731838
+    second: fx_burst_67
+  - first:
+      213: -8417972932606888586
+    second: fx_burst_68
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fx_burst_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4659062eb869e433293373a7528146f1
+      internalID: -8360371855830923055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_burst_1
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54db9e9481b6b4662b7c6605edd3549c
+      internalID: 2012557090837570913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_burst_2
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 354dd6a2f6e9b458d9938c01e803d4fc
+      internalID: -7710495677269881472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_burst_3
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42ea45a1e8ae5492da6f86bd7d9f78ad
+      internalID: 4949008478927434247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_burst_4
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7ca3928b9e7e43bdacbe8e6bad88fb2
+      internalID: -8293624824676637061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_burst_5
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33c9713a81ed54af684a385c78f9aa38
+      internalID: 7337526647834718049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_burst_6
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4ec3309b44c94c89a4a834007edf6bd
+      internalID: -2750360721001780280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_burst_7
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8bcbaf2448634f85a6489dbf9401352
+      internalID: -7303574343228749231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_burst_8
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6d5f211b4c3c4fc9873c1dfefcf8456
+      internalID: 8710597542824909771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_burst_9
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f766c324c40864efd8226dffbd1bd4d6
+      internalID: 4697177706669200459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_burst_10
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1dbc2ddfb48f242c1a5046a41e0868d4
+      internalID: -5143947739901575514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_burst_11
+      rect:
+        serializedVersion: 2
+        x: 2112
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97624145dd34b488e8925d35cb324c4f
+      internalID: -521685583179680519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_burst_12
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f830c3c53f5344e0b01fbe23ed3f84e
+      internalID: -2101907979050609511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f727d9802418a4eefbac31d1442c52f8
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      fx_burst_0: -8360371855830923055
+      fx_burst_1: 2012557090837570913
+      fx_burst_10: -5143947739901575514
+      fx_burst_11: -521685583179680519
+      fx_burst_12: -2101907979050609511
+      fx_burst_2: -7710495677269881472
+      fx_burst_3: 4949008478927434247
+      fx_burst_4: -8293624824676637061
+      fx_burst_5: 7337526647834718049
+      fx_burst_6: -2750360721001780280
+      fx_burst_7: -7303574343228749231
+      fx_burst_8: 8710597542824909771
+      fx_burst_9: 4697177706669200459
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

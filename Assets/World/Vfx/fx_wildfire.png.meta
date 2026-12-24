@@ -1,0 +1,792 @@
+fileFormatVersion: 2
+guid: c02edbed369a749cbbfb2773502cbf0e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5599913375674910487
+    second: fx_wildfire_0
+  - first:
+      213: 8491675785741415949
+    second: fx_wildfire_1
+  - first:
+      213: -2947079899487669513
+    second: fx_wildfire_2
+  - first:
+      213: -2968748790149531358
+    second: fx_wildfire_3
+  - first:
+      213: -939643859189285443
+    second: fx_wildfire_4
+  - first:
+      213: 9157099084492668260
+    second: fx_wildfire_5
+  - first:
+      213: 4715825932204234401
+    second: fx_wildfire_6
+  - first:
+      213: 1544854145481965921
+    second: fx_wildfire_7
+  - first:
+      213: 3163876596403871222
+    second: fx_wildfire_8
+  - first:
+      213: 5529969771169690979
+    second: fx_wildfire_9
+  - first:
+      213: 106904474975674245
+    second: fx_wildfire_10
+  - first:
+      213: -2244804895672449568
+    second: fx_wildfire_11
+  - first:
+      213: -4749883625280737982
+    second: fx_wildfire_12
+  - first:
+      213: 2673779110415715338
+    second: fx_wildfire_13
+  - first:
+      213: -1439825282971971376
+    second: fx_wildfire_14
+  - first:
+      213: -4714916447763813262
+    second: fx_wildfire_15
+  - first:
+      213: -5787484793443159840
+    second: fx_wildfire_16
+  - first:
+      213: 5903050933747244111
+    second: fx_wildfire_17
+  - first:
+      213: 3984679270915521728
+    second: fx_wildfire_18
+  - first:
+      213: -4763015850184748500
+    second: fx_wildfire_19
+  - first:
+      213: -3566126059836037752
+    second: fx_wildfire_20
+  - first:
+      213: 6574354674406173710
+    second: fx_wildfire_21
+  - first:
+      213: -7094207830271776451
+    second: fx_wildfire_22
+  - first:
+      213: -7500806774533420598
+    second: fx_wildfire_23
+  - first:
+      213: 6637939091428235890
+    second: fx_wildfire_24
+  - first:
+      213: 4037578653194482928
+    second: fx_wildfire_25
+  - first:
+      213: 6628939186129901831
+    second: fx_wildfire_26
+  - first:
+      213: 2169740894052776572
+    second: fx_wildfire_27
+  - first:
+      213: -3742600249414195988
+    second: fx_wildfire_28
+  - first:
+      213: -7504924784678569750
+    second: fx_wildfire_29
+  - first:
+      213: 7995828694180211069
+    second: fx_wildfire_30
+  - first:
+      213: -5870088621244563566
+    second: fx_wildfire_31
+  - first:
+      213: -299885647922841407
+    second: fx_wildfire_32
+  - first:
+      213: -7302118281371341621
+    second: fx_wildfire_33
+  - first:
+      213: 6811052991014300507
+    second: fx_wildfire_34
+  - first:
+      213: 7222946896625724673
+    second: fx_wildfire_35
+  - first:
+      213: -2084149405748562078
+    second: fx_wildfire_36
+  - first:
+      213: -5675459485273648292
+    second: fx_wildfire_37
+  - first:
+      213: 5475908906001012720
+    second: fx_wildfire_38
+  - first:
+      213: 758244120008327599
+    second: fx_wildfire_39
+  - first:
+      213: 1410770297046990342
+    second: fx_wildfire_40
+  - first:
+      213: 7619365429459098946
+    second: fx_wildfire_41
+  - first:
+      213: -8295053577933506515
+    second: fx_wildfire_42
+  - first:
+      213: 4164768105420571801
+    second: fx_wildfire_43
+  - first:
+      213: -5514170569326564061
+    second: fx_wildfire_44
+  - first:
+      213: 4621592234875419793
+    second: fx_wildfire_45
+  - first:
+      213: -1123990509671595204
+    second: fx_wildfire_46
+  - first:
+      213: 776763630420421516
+    second: fx_wildfire_47
+  - first:
+      213: 1168133246824968679
+    second: fx_wildfire_48
+  - first:
+      213: -2022973253363777003
+    second: fx_wildfire_49
+  - first:
+      213: 8478236389624484693
+    second: fx_wildfire_50
+  - first:
+      213: 6060794468881943847
+    second: fx_wildfire_51
+  - first:
+      213: 4501251452232362788
+    second: fx_wildfire_52
+  - first:
+      213: -4385445770324355619
+    second: fx_wildfire_53
+  - first:
+      213: -95416491071991947
+    second: fx_wildfire_54
+  - first:
+      213: -2102087384706227028
+    second: fx_wildfire_55
+  - first:
+      213: 968173226283614165
+    second: fx_wildfire_56
+  - first:
+      213: 7152105939429219183
+    second: fx_wildfire_57
+  - first:
+      213: -4256704415534970452
+    second: fx_wildfire_58
+  - first:
+      213: 3016919817796229819
+    second: fx_wildfire_59
+  - first:
+      213: -3286402448164432850
+    second: fx_wildfire_60
+  - first:
+      213: -3662095917061047988
+    second: fx_wildfire_61
+  - first:
+      213: 1224252181924630686
+    second: fx_wildfire_62
+  - first:
+      213: 1991263862094862364
+    second: fx_wildfire_63
+  - first:
+      213: 5984482342627732332
+    second: fx_wildfire_64
+  - first:
+      213: -8810712575603211335
+    second: fx_wildfire_65
+  - first:
+      213: 5907900989449248544
+    second: fx_wildfire_66
+  - first:
+      213: -2976675006567066193
+    second: fx_wildfire_67
+  - first:
+      213: -3371230981075804734
+    second: fx_wildfire_68
+  - first:
+      213: 8737755687182459097
+    second: fx_wildfire_69
+  - first:
+      213: -7318581661928299580
+    second: fx_wildfire_70
+  - first:
+      213: -9014502574087069187
+    second: fx_wildfire_71
+  - first:
+      213: 2080957494174464173
+    second: fx_wildfire_72
+  - first:
+      213: 8605489616162439066
+    second: fx_wildfire_73
+  - first:
+      213: 2866564200680971628
+    second: fx_wildfire_74
+  - first:
+      213: 4355851878675478202
+    second: fx_wildfire_75
+  - first:
+      213: 7831069721093386702
+    second: fx_wildfire_76
+  - first:
+      213: -9052184138892266996
+    second: fx_wildfire_77
+  - first:
+      213: -5363489449262585194
+    second: fx_wildfire_78
+  - first:
+      213: 6563034588384521485
+    second: fx_wildfire_79
+  - first:
+      213: -436659057935077286
+    second: fx_wildfire_80
+  - first:
+      213: 3733516479546439325
+    second: fx_wildfire_81
+  - first:
+      213: -2148189317582221850
+    second: fx_wildfire_82
+  - first:
+      213: 8874743378833324439
+    second: fx_wildfire_83
+  - first:
+      213: -2108402775670207017
+    second: fx_wildfire_84
+  - first:
+      213: 3316286763460013219
+    second: fx_wildfire_85
+  - first:
+      213: 232646142497752508
+    second: fx_wildfire_86
+  - first:
+      213: 7495394142501977750
+    second: fx_wildfire_87
+  - first:
+      213: -4647209419573812355
+    second: fx_wildfire_88
+  - first:
+      213: -3306350085273230478
+    second: fx_wildfire_89
+  - first:
+      213: -2529338703655865389
+    second: fx_wildfire_90
+  - first:
+      213: -1753355478873069478
+    second: fx_wildfire_91
+  - first:
+      213: 5711271872336339171
+    second: fx_wildfire_92
+  - first:
+      213: 1328138327722819157
+    second: fx_wildfire_93
+  - first:
+      213: -6141153965959362680
+    second: fx_wildfire_94
+  - first:
+      213: 3064407120906170921
+    second: fx_wildfire_95
+  - first:
+      213: -4807289637042200674
+    second: fx_wildfire_96
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fx_wildfire_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 416
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5064eb6bb68fa4818982316aa419d94c
+      internalID: -5599913375674910487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_wildfire_1
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 0
+        width: 416
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba4ffa35ad4d74cf2a0a264443760e10
+      internalID: 8491675785741415949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_wildfire_2
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 0
+        width: 416
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fec71729a8e864a16903194912f84721
+      internalID: -2947079899487669513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_wildfire_3
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 0
+        width: 416
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f59aa88ef0ba46678bc27e09e4ab2f2
+      internalID: -2968748790149531358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_wildfire_4
+      rect:
+        serializedVersion: 2
+        x: 1664
+        y: 0
+        width: 416
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 005d09ef68db54c0cac042d2ee8183dd
+      internalID: -939643859189285443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_wildfire_5
+      rect:
+        serializedVersion: 2
+        x: 2080
+        y: 0
+        width: 416
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 490f8f63487044410b4c5e307999c218
+      internalID: 9157099084492668260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_wildfire_6
+      rect:
+        serializedVersion: 2
+        x: 2496
+        y: 0
+        width: 416
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b9c664143f4b44a1920da4e630a1389
+      internalID: 4715825932204234401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_wildfire_7
+      rect:
+        serializedVersion: 2
+        x: 2912
+        y: 0
+        width: 416
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2ea70fcd4c694a42a412bd7596154ee
+      internalID: 1544854145481965921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_wildfire_8
+      rect:
+        serializedVersion: 2
+        x: 3328
+        y: 0
+        width: 416
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 112c32c6b84a4401394b508f19801aa9
+      internalID: 3163876596403871222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_wildfire_9
+      rect:
+        serializedVersion: 2
+        x: 3744
+        y: 0
+        width: 416
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4732f06b69534a4f96ee97ab93e4d36
+      internalID: 5529969771169690979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_wildfire_10
+      rect:
+        serializedVersion: 2
+        x: 4160
+        y: 0
+        width: 416
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b68eb20683be448eaa7852d7bd565cc7
+      internalID: 106904474975674245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_wildfire_11
+      rect:
+        serializedVersion: 2
+        x: 4576
+        y: 0
+        width: 416
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 379a64e0bce8b496091d9574a92db0e7
+      internalID: -2244804895672449568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_wildfire_12
+      rect:
+        serializedVersion: 2
+        x: 4992
+        y: 0
+        width: 416
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7b007e8ba0104faa9b890a79cffb353
+      internalID: -4749883625280737982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_wildfire_13
+      rect:
+        serializedVersion: 2
+        x: 5408
+        y: 0
+        width: 416
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf49409215277430aa24aa0fa63496ee
+      internalID: 2673779110415715338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_wildfire_14
+      rect:
+        serializedVersion: 2
+        x: 5824
+        y: 0
+        width: 416
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eaed1c55d228346d3988712a9d691842
+      internalID: -1439825282971971376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_wildfire_15
+      rect:
+        serializedVersion: 2
+        x: 6240
+        y: 0
+        width: 416
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 447399530ea304fe1a902045a9703e1e
+      internalID: -4714916447763813262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: beaa44477483246de9dc01894a32964e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      fx_wildfire_0: -5599913375674910487
+      fx_wildfire_1: 8491675785741415949
+      fx_wildfire_10: 106904474975674245
+      fx_wildfire_11: -2244804895672449568
+      fx_wildfire_12: -4749883625280737982
+      fx_wildfire_13: 2673779110415715338
+      fx_wildfire_14: -1439825282971971376
+      fx_wildfire_15: -4714916447763813262
+      fx_wildfire_2: -2947079899487669513
+      fx_wildfire_3: -2968748790149531358
+      fx_wildfire_4: -939643859189285443
+      fx_wildfire_5: 9157099084492668260
+      fx_wildfire_6: 4715825932204234401
+      fx_wildfire_7: 1544854145481965921
+      fx_wildfire_8: 3163876596403871222
+      fx_wildfire_9: 5529969771169690979
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}
