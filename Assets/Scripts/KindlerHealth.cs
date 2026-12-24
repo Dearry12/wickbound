@@ -10,9 +10,18 @@ public class KindlerHealth : MonoBehaviour
     [SerializeField] private Vector2 knockbackVelocity = new Vector2(8f, 7f);
     [SerializeField] private float knockbackDuration = 0.18f;
     [SerializeField] private float fallLimit = -15f;
+    [SerializeField] private float deathDuration = 0.5f;
 
     // Diumumkan saat Kindler beristirahat atau terbentuk lagi. Musuh mendengarkannya.
     public event Action WorldReset;
+
+    // Didengarkan oleh animasi.
+    public event Action Hurt;
+    public event Action Died;
+    public event Action Respawned;
+
+    // Benar sejak Wax Seal terakhir pecah sampai Kindler terbentuk lagi.
+    public bool IsDying { get; private set; }
 
     private KindlerMovement movement;
     private KindlerWick wick;
@@ -20,6 +29,7 @@ public class KindlerHealth : MonoBehaviour
     private Vector2 checkpoint;
     private int seals;
     private float invulnerableTimer;
+    private float deathTimer;
 
     private void Awake()
     {
@@ -35,8 +45,8 @@ public class KindlerHealth : MonoBehaviour
     {
         invulnerableTimer -= Time.deltaTime;
 
-        // Berkedip selama kebal.
-        bool dim = invulnerableTimer > 0f && Mathf.Repeat(Time.time, 0.16f) < 0.08f;
+        // Berkedip selama kebal, tapi tidak saat padam.
+        bool dim = !IsDying && invulnerableTimer > 0f && Mathf.Repeat(Time.time, 0.16f) < 0.08f;
         foreach (SpriteRenderer part in sprites)
         {
             Color color = part.color;
@@ -44,40 +54,59 @@ public class KindlerHealth : MonoBehaviour
             part.color = color;
         }
 
-        if (transform.position.y < fallLimit) Respawn();
+        deathTimer -= Time.deltaTime;
+        bool deathFinished = IsDying && deathTimer <= 0f;
+        if (deathFinished || transform.position.y < fallLimit) Respawn();
     }
 
     // direction: 1 kalau terdorong ke kanan, -1 ke kiri.
     public bool TryTakeHit(float direction)
     {
         // Dash menembus serangan. Inilah yang membuat "tembus" berani dilakukan.
-        if (movement.IsDashing || invulnerableTimer > 0f) return false;
+        if (IsDying || movement.IsDashing || invulnerableTimer > 0f) return false;
 
         seals--;
         invulnerableTimer = invulnerableTime;
 
         if (seals <= 0)
         {
-            Respawn();
+            Die();
             return true;
         }
 
         movement.Knockback(new Vector2(direction * knockbackVelocity.x, knockbackVelocity.y), knockbackDuration);
+        Hurt?.Invoke();
         return true;
     }
 
     // Dipanggil Rest Brazier: pulih penuh dan mengingat tempat ini.
     public void Rest(Vector2 position)
     {
+        if (IsDying) return;
+
         checkpoint = position;
         Restore();
     }
 
+    // Wax Seals habis: api padam dulu, baru Kindler terbentuk lagi di checkpoint.
+    private void Die()
+    {
+        IsDying = true;
+        deathTimer = deathDuration;
+
+        // Dorongan nol = pemain tidak bisa mengendalikan Kindler. Dilebihkan sedikit
+        // supaya kendali tidak kembali sebelum Respawn, yang menghapusnya lewat Teleport.
+        movement.Knockback(Vector2.zero, deathDuration + 0.1f);
+        Died?.Invoke();
+    }
+
     private void Respawn()
     {
+        IsDying = false;
         invulnerableTimer = invulnerableTime;
         movement.Teleport(checkpoint);
         Restore();
+        Respawned?.Invoke();
     }
 
     private void Restore()

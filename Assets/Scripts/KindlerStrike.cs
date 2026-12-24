@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 // Serangan Kindler. Strike di dekat bara berubah menjadi Ignition Burst.
@@ -22,7 +23,11 @@ public class KindlerStrike : MonoBehaviour
     [SerializeField] private int burstDamage = 4;
     [SerializeField] private float burstKnockback = 3f;
 
+    // Diumumkan setiap Strike, untuk animasi. true kalau mengenai sesuatu.
+    public event Action<bool> Struck;
+
     private KindlerMovement movement;
+    private KindlerHealth health;
     private KindlerWick wick;
     private float nextStrikeTime;
     private SpriteRenderer slash;
@@ -31,6 +36,7 @@ public class KindlerStrike : MonoBehaviour
     private void Awake()
     {
         movement = GetComponent<KindlerMovement>();
+        health = GetComponent<KindlerHealth>();
         wick = GetComponent<KindlerWick>();
         slash = CreateSlash();
     }
@@ -41,7 +47,7 @@ public class KindlerStrike : MonoBehaviour
         slash.enabled = slashTimer > 0f;
 
         if (!KindlerInput.StrikePressed) return;
-        if (movement.IsDashing || Time.time < nextStrikeTime) return;
+        if (health.IsDying || movement.IsDashing || Time.time < nextStrikeTime) return;
 
         nextStrikeTime = Time.time + cooldown;
         Strike();
@@ -79,6 +85,7 @@ public class KindlerStrike : MonoBehaviour
 
         ShowSlash(burst);
         PlayFeel(hitSomething, burst);
+        Struck?.Invoke(hitSomething);
     }
 
     private static void PlayFeel(bool hitSomething, bool burst)

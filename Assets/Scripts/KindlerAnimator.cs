@@ -1,0 +1,130 @@
+using UnityEngine;
+
+public enum KindlerPose { Idle, Walk, Run, Jump, Fall, Dash, Strike, Hurt, Form, Death }
+
+// Dipasang di KindlerVisual. Memilih animasi badan dari keadaan Kindler.
+// Hanya membaca: hitbox, kerusakan, dan gerak tetap ditentukan script lain.
+[RequireComponent(typeof(Animator))]
+public class KindlerAnimator : MonoBehaviour
+{
+    private const int StrikeCount = 3;
+    private const float MovingSpeed = 0.1f;
+
+    [SerializeField] private float walkBelowSpeed = 4f;
+
+    // Sama dengan panjang clip-nya, supaya pose tidak terpotong.
+    [Header("Durasi pose sekali main (detik)")]
+    [SerializeField] private float strikeTime = 0.25f;
+    [SerializeField] private float hurtTime = 0.16f;
+    [SerializeField] private float formTime = 0.48f;
+
+    [Header("Rangkaian Strike")]
+    [SerializeField] private float strikeWindup = 0.03f;
+    [SerializeField] private float comboReset = 0.6f;
+
+    private Animator animator;
+    private KindlerMovement movement;
+    private KindlerHealth health;
+    private KindlerStrike strike;
+    private float poseTimer;
+    private float lastStrikeTime = float.NegativeInfinity;
+    private int strikeIndex;
+
+    // Dibaca kepala, mata, api, dan syal.
+    public KindlerPose Pose { get; private set; } = KindlerPose.Idle;
+
+    private void Awake()
+    {
+        animator = GetComponent<Animator>();
+        movement = GetComponentInParent<KindlerMovement>();
+        health = GetComponentInParent<KindlerHealth>();
+        strike = GetComponentInParent<KindlerStrike>();
+    }
+
+    private void OnEnable()
+    {
+        health.Hurt += OnHurt;
+        health.Died += OnDied;
+        health.Respawned += OnRespawned;
+        strike.Struck += OnStruck;
+    }
+
+    private void OnDisable()
+    {
+        health.Hurt -= OnHurt;
+        health.Died -= OnDied;
+        health.Respawned -= OnRespawned;
+        strike.Struck -= OnStruck;
+    }
+
+    private void Update()
+    {
+        if (health.IsDying) return; // Death bertahan sampai Kindler terbentuk lagi.
+
+        poseTimer -= Time.deltaTime;
+        if (poseTimer > 0f && !IsInterrupted()) return;
+
+        poseTimer = 0f;
+        KindlerPose next = ChoosePose();
+        if (next != Pose) Play(next, "Kindler_" + next);
+    }
+
+    // Diperiksa dari yang paling penting.
+    private KindlerPose ChoosePose()
+    {
+        Vector2 velocity = movement.Velocity;
+        float speed = Mathf.Abs(velocity.x);
+
+        if (movement.IsDashing) return KindlerPose.Dash;
+        if (velocity.y > MovingSpeed) return KindlerPose.Jump;
+        if (!movement.IsGrounded) return KindlerPose.Fall;
+        if (speed < MovingSpeed) return KindlerPose.Idle;
+        return speed < walkBelowSpeed ? KindlerPose.Walk : KindlerPose.Run;
+    }
+
+    // Pemain tidak pernah menunggu animasi selesai.
+    private bool IsInterrupted()
+    {
+        if (movement.IsDashing) return true;
+
+        Vector2 velocity = movement.Velocity;
+        bool moving = Mathf.Abs(velocity.x) > MovingSpeed || velocity.y > MovingSpeed;
+        return Pose == KindlerPose.Form && moving;
+    }
+
+    private void OnStruck(bool hitSomething)
+    {
+        bool continues = Time.time - lastStrikeTime < comboReset;
+        strikeIndex = continues ? (strikeIndex + 1) % StrikeCount : 0;
+        lastStrikeTime = Time.time;
+
+        // Pukulan yang kena langsung mulai dari tebasan. Kalau tidak,
+        // hit stop akan membekukan Kindler di pose ancang-ancang.
+        float start = hitSomething ? strikeWindup : 0f;
+        Play(KindlerPose.Strike, "Kindler_Strike" + (strikeIndex + 1), start);
+        poseTimer = strikeTime - start;
+    }
+
+    private void OnHurt()
+    {
+        Play(KindlerPose.Hurt, "Kindler_Hurt");
+        poseTimer = hurtTime;
+    }
+
+    private void OnDied()
+    {
+        Play(KindlerPose.Death, "Kindler_Death");
+    }
+
+    private void OnRespawned()
+    {
+        Play(KindlerPose.Form, "Kindler_Form");
+        poseTimer = formTime;
+    }
+
+    private void Play(KindlerPose pose, string stateName, float startTime = 0f)
+    {
+        Pose = pose;
+        animator.PlayInFixedTime(stateName, 0, startTime);
+    }
+}

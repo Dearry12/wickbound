@@ -1613,6 +1613,7 @@ MonoBehaviour:
   knockbackVelocity: {x: 8, y: 7}
   knockbackDuration: 0.18
   fallLimit: -15
+  deathDuration: 0.5
 --- !u!114 &563684430
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3480,6 +3481,7 @@ GameObject:
   - component: {fileID: 1669935784}
   - component: {fileID: 1669935785}
   - component: {fileID: 1669935786}
+  - component: {fileID: 1669935787}
   m_Layer: 0
   m_Name: KindlerVisual
   m_TagString: Untagged
@@ -3612,6 +3614,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99d7a4036ae714ee4b64960ba46fd0c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KindlerFacing
+--- !u!114 &1669935787
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1669935781}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f72ba4bcf4fd3471193b09c914b4bfd2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KindlerAnimator
+  walkBelowSpeed: 4
+  strikeTime: 0.25
+  hurtTime: 0.16
+  formTime: 0.48
+  strikeWindup: 0.03
+  comboReset: 0.6
 --- !u!1 &1690314325
 GameObject:
   m_ObjectHideFlags: 0

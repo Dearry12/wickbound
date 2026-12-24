@@ -53,6 +53,8 @@ public class KindlerMovement : MonoBehaviour
     // Dibaca oleh script lain, hanya bisa diubah dari sini.
     public float Facing => facing;
     public bool IsDashing => isDashing;
+    public bool IsGrounded { get; private set; }
+    public Vector2 Velocity => body.linearVelocity;
 
     private void Awake()
     {
@@ -80,6 +82,7 @@ public class KindlerMovement : MonoBehaviour
     private void FixedUpdate()
     {
         Vector2 velocity = body.linearVelocity;
+        IsGrounded = TouchesGround();
 
         if (moveInput != 0f) facing = Mathf.Sign(moveInput);
 
@@ -93,7 +96,7 @@ public class KindlerMovement : MonoBehaviour
             return; // Terdorong: pemain belum bisa mengendalikan Kindler.
         }
 
-        if (IsGrounded() && velocity.y <= 0.01f)
+        if (IsGrounded && velocity.y <= 0.01f)
         {
             coyoteTimer = Mathf.Max(coyoteTime, Time.fixedDeltaTime);
             canDash = true;
@@ -188,7 +191,7 @@ public class KindlerMovement : MonoBehaviour
         return velocityY;
     }
 
-    private bool IsGrounded()
+    private bool TouchesGround()
     {
         Bounds bounds = box.bounds;
         var feet = new Vector2(bounds.center.x, bounds.min.y);
