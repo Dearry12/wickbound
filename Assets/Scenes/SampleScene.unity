@@ -5661,6 +5661,7 @@ GameObject:
   - component: {fileID: 371507106}
   - component: {fileID: 371507105}
   - component: {fileID: 371507104}
+  - component: {fileID: 371507109}
   m_Layer: 8
   m_Name: Ashling
   m_TagString: Untagged
@@ -5843,6 +5844,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &371507109
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 371507103}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e176d5b28edb64734810d28f84a37434, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySounds
+  telegraph:
+    clip: {fileID: 8300000, guid: 582cfe1e5a8ae4635b9e30acb1e023da, type: 3}
+    volume: 0.55
+    pitchVariation: 0.04
+    minInterval: 0.1
+  attack:
+    clip: {fileID: 8300000, guid: 4022db0c3b8354faca682a3cdb5fafbe, type: 3}
+    volume: 0.55
+    pitchVariation: 0.06
+    minInterval: 0.1
+  slam:
+    clip: {fileID: 0}
+    volume: 0.6
+    pitchVariation: 0.06
+    minInterval: 0.05
 --- !u!1 &384595252
 GameObject:
   m_ObjectHideFlags: 0
@@ -8901,6 +8929,7 @@ GameObject:
   - component: {fileID: 563684428}
   - component: {fileID: 563684429}
   - component: {fileID: 563684430}
+  - component: {fileID: 563684431}
   m_Layer: 7
   m_Name: Kindler
   m_TagString: Untagged
@@ -9153,6 +9182,68 @@ MonoBehaviour:
     burstGain: 35
     drainPerSecond: 2
     drainFloor: 40
+--- !u!114 &563684431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 563684422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d7ee51759b8c41a78fb11d57fd38404, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KindlerSounds
+  jump:
+    clip: {fileID: 8300000, guid: bdf9cf86b8aaf4118a0c403a30bbbf26, type: 3}
+    volume: 0.45
+    pitchVariation: 0.06
+    minInterval: 0.05
+  land:
+    clip: {fileID: 8300000, guid: 1a0cf81363f574c1eacb64530227c57f, type: 3}
+    volume: 0.45
+    pitchVariation: 0.08
+    minInterval: 0.08
+  dash:
+    clip: {fileID: 8300000, guid: 6fe873cee4b6c4d64ac70338479d54b7, type: 3}
+    volume: 0.55
+    pitchVariation: 0.05
+    minInterval: 0.05
+  strike:
+    clip: {fileID: 8300000, guid: 98fe6e520c79244daa25889610a81891, type: 3}
+    volume: 0.35
+    pitchVariation: 0.08
+    minInterval: 0.05
+  strikeHit:
+    clip: {fileID: 8300000, guid: 70e2d98b76a5c4d11b6fc3c23dcb07ca, type: 3}
+    volume: 0.6
+    pitchVariation: 0.08
+    minInterval: 0.05
+  burst:
+    clip: {fileID: 8300000, guid: 837f5fc0b8108455a924c5ece68eac1c, type: 3}
+    volume: 0.8
+    pitchVariation: 0.03
+    minInterval: 0.1
+  hurt:
+    clip: {fileID: 8300000, guid: 02505a2e474de48ffb88102dd1714e26, type: 3}
+    volume: 0.65
+    pitchVariation: 0.05
+    minInterval: 0.1
+  death:
+    clip: {fileID: 8300000, guid: d10a0b229465e41b5b9a2df68e579879, type: 3}
+    volume: 0.75
+    pitchVariation: 0.02
+    minInterval: 0.2
+  form:
+    clip: {fileID: 8300000, guid: df030561ce2ee4b50ae32b6dd90b9a3d, type: 3}
+    volume: 0.6
+    pitchVariation: 0.02
+    minInterval: 0.2
+  rest:
+    clip: {fileID: 8300000, guid: e13ec5cf5e0f046c2aeb1baa1557c16c, type: 3}
+    volume: 0.6
+    pitchVariation: 0
+    minInterval: 1
 --- !u!1 &616091848
 GameObject:
   m_ObjectHideFlags: 0
@@ -12418,6 +12509,80 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &975133020
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 975133023}
+  - component: {fileID: 975133022}
+  - component: {fileID: 975133021}
+  m_Layer: 0
+  m_Name: Audio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &975133021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 975133020}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d25150a2d2544f7fa3e01b19b281183, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorldSounds
+  knots:
+  - {fileID: 261161932}
+  furnace: {fileID: 1259512404}
+  knotBroken:
+    clip: {fileID: 8300000, guid: b60a2c7801ce948a9ad8123e20a6c361, type: 3}
+    volume: 0.7
+    pitchVariation: 0.02
+    minInterval: 0.1
+  furnaceLit:
+    clip: {fileID: 8300000, guid: aa8a9bbd1b9e4486a9ccf7dc9f73ff18, type: 3}
+    volume: 0.8
+    pitchVariation: 0
+    minInterval: 1
+--- !u!114 &975133022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 975133020}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c7fe013d0df94150b1f25cc2cd196d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  masterVolume: 0.8
+  voiceCount: 10
+  ambienceClip: {fileID: 8300000, guid: f1f31933c10f647f2b377b7933633c76, type: 3}
+  ambienceVolume: 0.25
+--- !u!4 &975133023
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 975133020}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &979869957
 GameObject:
   m_ObjectHideFlags: 0
@@ -20892,6 +21057,7 @@ GameObject:
   - component: {fileID: 1633362881}
   - component: {fileID: 1633362880}
   - component: {fileID: 1633362879}
+  - component: {fileID: 1633362884}
   m_Layer: 8
   m_Name: Snuffer
   m_TagString: Untagged
@@ -21084,6 +21250,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1633362884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1633362878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e176d5b28edb64734810d28f84a37434, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySounds
+  telegraph:
+    clip: {fileID: 8300000, guid: e018883afaf0041fc857460f00fa341a, type: 3}
+    volume: 0.65
+    pitchVariation: 0.04
+    minInterval: 0.1
+  attack:
+    clip: {fileID: 8300000, guid: c285ffaa2c8ff4441a7d62382ac8ffe3, type: 3}
+    volume: 0.55
+    pitchVariation: 0.06
+    minInterval: 0.1
+  slam:
+    clip: {fileID: 8300000, guid: 6711bf1e60d1d439aabf2483dff580c1, type: 3}
+    volume: 0.75
+    pitchVariation: 0.04
+    minInterval: 0.1
 --- !u!1 &1669935781
 GameObject:
   m_ObjectHideFlags: 0
@@ -21559,6 +21752,7 @@ GameObject:
   - component: {fileID: 1701887184}
   - component: {fileID: 1701887183}
   - component: {fileID: 1701887182}
+  - component: {fileID: 1701887187}
   m_Layer: 8
   m_Name: PaleMoth
   m_TagString: Untagged
@@ -21744,6 +21938,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1701887187
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1701887181}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e176d5b28edb64734810d28f84a37434, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySounds
+  telegraph:
+    clip: {fileID: 8300000, guid: 67027164c96584818a781de54fc6e02b, type: 3}
+    volume: 0.55
+    pitchVariation: 0.04
+    minInterval: 0.1
+  attack:
+    clip: {fileID: 8300000, guid: f3138d5d179ff4a719686475d33cafeb, type: 3}
+    volume: 0.55
+    pitchVariation: 0.06
+    minInterval: 0.1
+  slam:
+    clip: {fileID: 0}
+    volume: 0.6
+    pitchVariation: 0.06
+    minInterval: 0.05
 --- !u!1 &1751984584
 GameObject:
   m_ObjectHideFlags: 0
@@ -22224,3 +22445,4 @@ SceneRoots:
   - {fileID: 126055529}
   - {fileID: 1540682886}
   - {fileID: 384595254}
+  - {fileID: 975133023}
