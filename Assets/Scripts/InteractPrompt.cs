@@ -11,9 +11,8 @@ public class InteractPrompt : MonoBehaviour
         line = GetComponent<HintLine>();
     }
 
-    public void Show(bool visible, bool isLit)
+    public void Show(bool visible)
     {
-        line.SetLabel(isLit ? TextId.Rest : TextId.Ignite);
         line.SetAlpha(visible ? 1f : 0f);
     }
 }

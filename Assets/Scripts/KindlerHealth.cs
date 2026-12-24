@@ -28,6 +28,9 @@ public class KindlerHealth : MonoBehaviour
     // Benar sejak Wax Seal terakhir pecah sampai Kindler terbentuk lagi.
     public bool IsDying { get; private set; }
 
+    // Kebal tanpa berkedip, selama momen mendapat kemampuan baru.
+    public bool IsProtected { get; set; }
+
     // Diatur oleh ruangan tempat Kindler berada.
     public float FallLimit { get => fallLimit; set => fallLimit = value; }
 
@@ -71,7 +74,7 @@ public class KindlerHealth : MonoBehaviour
     public bool TryTakeHit(float direction)
     {
         // Dash menembus serangan. Inilah yang membuat "tembus" berani dilakukan.
-        if (IsDying || movement.IsDashing || invulnerableTimer > 0f) return false;
+        if (IsDying || IsProtected || movement.IsDashing || invulnerableTimer > 0f) return false;
 
         seals--;
         invulnerableTimer = invulnerableTime;

@@ -8,6 +8,8 @@ public class SettingsMenu : MonoBehaviour
     [SerializeField] private Button vibrationButton;
     [SerializeField] private Text vibrationLabel;
     [SerializeField] private Rumble vibrationSample = new Rumble { heavy = 0.3f, light = 0.5f, duration = 0.2f };
+    [SerializeField] private Button hintsButton;
+    [SerializeField] private Text hintsLabel;
     [SerializeField] private Button controlsButton;
     [SerializeField] private Button backButton;
 
@@ -19,6 +21,7 @@ public class SettingsMenu : MonoBehaviour
     {
         var panel = GetComponent<MenuPanel>();
         vibrationButton.onClick.AddListener(ToggleVibration);
+        hintsButton.onClick.AddListener(ToggleHints);
         controlsButton.onClick.AddListener(() => panel.OpenNext(controlsPanel));
         backButton.onClick.AddListener(panel.Back);
         controlsBackButton.onClick.AddListener(controlsPanel.Back);
@@ -26,19 +29,32 @@ public class SettingsMenu : MonoBehaviour
 
     private void OnEnable()
     {
-        ShowVibration();
+        ShowSwitches();
+    }
+
+    private void ToggleHints()
+    {
+        GameSave.Data.hints = !GameSave.Data.hints;
+        GameSave.Write();
+        ShowSwitches();
     }
 
     private void ToggleVibration()
     {
         GameSave.Data.vibration = !GameSave.Data.vibration;
         GameSave.Write();
-        ShowVibration();
+        ShowSwitches();
         GamepadRumble.Play(vibrationSample); // langsung terasa kalau baru dinyalakan
     }
 
-    private void ShowVibration()
+    private void ShowSwitches()
     {
-        vibrationLabel.text = GameText.Get(TextId.Vibration) + ": " + GameText.Get(GameSave.Data.vibration ? TextId.On : TextId.Off);
+        vibrationLabel.text = Describe(TextId.Vibration, GameSave.Data.vibration);
+        hintsLabel.text = Describe(TextId.TutorialHints, GameSave.Data.hints);
+    }
+
+    private static string Describe(TextId setting, bool isOn)
+    {
+        return GameText.Get(setting) + ": " + GameText.Get(isOn ? TextId.On : TextId.Off);
     }
 }

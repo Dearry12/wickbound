@@ -16,7 +16,11 @@ public enum TextId
     Move, Jump, Dash, Strike, UpStrike, PlungeStrike, HeavyStrike, Interact, EmberThrow, Wildfire, Pause,
 
     // Petunjuk di dalam level
-    Rest, Ignite, DashFromSoot, StrikeWhileEmberBurns,
+    Rest, Ignite, StrikeNearEmber, StrikeCinder, FlashDash, FlashDashHow, LightTheLamps, TutorialHints,
+
+    // Suara menara
+    StoryMove, StoryJump, StoryDash, StoryStrike, StoryEmber, StoryRest, StoryKnot, StoryEmberThrow, StoryUpStrike,
+    StoryCinder, StoryPlunge, StoryHeavy, StoryFlashDash, StoryWildfire, StoryLightsOut,
 
     // Ukiran dan akhir cerita
     Carving1, Carving2, Carving3, Carving4, Ending
@@ -65,8 +69,28 @@ public static class GameText
 
         { TextId.Rest, "REST" },
         { TextId.Ignite, "IGNITE" },
-        { TextId.DashFromSoot, "DASH FROM THE SOOT" },
-        { TextId.StrikeWhileEmberBurns, "STRIKE WHILE THE EMBER BURNS" },
+        { TextId.StrikeNearEmber, "DASH, THEN STRIKE NEAR THE EMBER" },
+        { TextId.StrikeCinder, "STRIKE THE CINDER" },
+        { TextId.FlashDash, "FLASH DASH" },
+        { TextId.FlashDashHow, "DASH JUST BEFORE THE BLOW" },
+        { TextId.LightTheLamps, "LIGHT THE LAMPS" },
+        { TextId.TutorialHints, "TUTORIAL HINTS" },
+
+        { TextId.StoryMove, "A drop of wax refuses to stay down." },
+        { TextId.StoryJump, "The way out is up." },
+        { TextId.StoryDash, "Leave a little of yourself behind." },
+        { TextId.StoryStrike, "They were people once. Now they hunger for light." },
+        { TextId.StoryEmber, "What you left behind still burns." },
+        { TextId.StoryRest, "Even a flame must rest." },
+        { TextId.StoryKnot, "Soot remembers. Make it forget." },
+        { TextId.StoryEmberThrow, "Some lights must be sent ahead." },
+        { TextId.StoryUpStrike, "They do not hate you. They only want the flame." },
+        { TextId.StoryCinder, "Give the ash back." },
+        { TextId.StoryPlunge, "Fall like wax. Rise like flame." },
+        { TextId.StoryHeavy, "Some shells open only to patience." },
+        { TextId.StoryFlashDash, "Between the blow and the dark, a spark." },
+        { TextId.StoryWildfire, "All of it. At once." },
+        { TextId.StoryLightsOut, "He put out every light but one." },
 
         { TextId.Carving1, "Those who climb carry the light." },
         { TextId.Carving2, "Those who climb need nothing for the way back." },

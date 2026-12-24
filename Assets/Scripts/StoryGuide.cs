@@ -1,0 +1,79 @@
+using UnityEngine;
+
+// Memilih satu petunjuk pada satu waktu: dekat, belum pernah dilakukan, dan tidak sedang bertarung.
+// Yang belum aman ditampilkan menunggu gilirannya. Permainan tidak pernah berhenti.
+public class StoryGuide : MonoBehaviour
+{
+    [SerializeField] private LessonLog log;
+    [SerializeField] private KindlerHealth player;
+    [SerializeField] private StoryHint[] hints; // yang lebih atas didahulukan
+
+    [SerializeField] private float gap = 3f;       // jeda antara dua petunjuk
+    [SerializeField] private float readTime = 2.5f; // cukup untuk membaca satu kalimat
+    [SerializeField] private float heightAbovePlayer = 2.5f;
+
+    // Musuh sedekat ini berarti sedang bertarung.
+    [SerializeField] private Vector2 fightRange = new Vector2(8f, 5f);
+
+    private StoryHint current;
+    private float shownTime;
+    private float nextTime;
+
+    // Dibaca oleh uji.
+    public StoryHint Current => current;
+
+    // LateUpdate: setelah semua gerakan dan serangan di frame ini terjadi.
+    private void LateUpdate()
+    {
+        if (current != null) Continue();
+        else if (Time.time >= nextTime) current = FindNext();
+
+        foreach (StoryHint hint in hints)
+        {
+            if (PowerMoment.IsShowing) hint.Hide(); // nama kemampuan baru tidak ditumpuk tulisan lain
+            bool isShown = hint == current;
+            hint.Show(isShown, isShown && !log.IsDone(hint.Lesson)); // tombolnya hilang begitu gerakannya dilakukan
+        }
+    }
+
+    private void Continue()
+    {
+        shownTime += Time.deltaTime;
+        bool isRead = shownTime >= readTime;
+        bool isDone = log.IsDone(current.Lesson);
+
+        // Gerakannya sudah dilakukan: kalimatnya tetap ada sampai sempat terbaca.
+        bool isWanted = isDone ? !isRead : current.Contains(player.transform.position);
+        if (!current.HasAction && isRead) isWanted = false;
+        if (isWanted && !IsInterrupted(current, isRead)) return;
+
+        // Yang sudah sempat terbaca tidak diulang.
+        if (isRead) log.Finish(current.Lesson);
+        current = null;
+        nextTime = Time.time + gap;
+    }
+
+    private StoryHint FindNext()
+    {
+        foreach (StoryHint hint in hints)
+        {
+            if (log.IsDone(hint.Lesson) || !log.IsReady(hint.Lesson)) continue;
+            if (!hint.Contains(player.transform.position) || IsInterrupted(hint, true)) continue;
+
+            shownTime = 0f;
+            hint.Place((Vector2)player.transform.position + Vector2.up * heightAbovePlayer);
+            return hint;
+        }
+
+        return null;
+    }
+
+    private bool IsInterrupted(StoryHint hint, bool isRead)
+    {
+        if (!GameSave.Data.hints || player.IsDying || CarvingText.AnyVisible || PowerMoment.IsShowing) return true;
+
+        // Melawan boss selalu berarti bertarung, jadi cukup menunggu sampai ia tidak menyerang.
+        if (hint.IsDuringBossFight) return isRead && Enemy.AnyStriking;
+        return Enemy.AnyStriking || Enemy.AnyNear(player.transform.position, fightRange);
+    }
+}

@@ -16,11 +16,13 @@ public class SaveData
     public List<string> litBraziers = new List<string>();
     public List<string> brokenKnots = new List<string>();
     public bool bossDefeated;
+    public List<string> lessons = new List<string>(); // yang sudah pernah diajarkan, lihat LessonLog
 
     // Pengaturan, bukan progres: tetap sama saat memulai permainan baru.
     public float volume = 0.8f; // efek suara. Namanya tetap, supaya simpanan lama terbaca.
     public float musicVolume = -1f; // -1: belum pernah diatur, jadi mengikuti volume
     public bool vibration = true;
+    public bool hints = true;
 
     public float MusicVolume => musicVolume < 0f ? volume : musicVolume;
 }

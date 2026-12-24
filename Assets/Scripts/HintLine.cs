@@ -17,7 +17,6 @@ public class HintLine : MonoBehaviour
     private SpriteRenderer[] icons;
     private SpriteRenderer text;
     private InputDeviceKind shownDevice;
-    private TextId shownLabel;
     private float alpha;
 
     private void Awake()
@@ -27,11 +26,6 @@ public class HintLine : MonoBehaviour
         text = CreatePart("Label");
         Arrange();
         SetAlpha(0f);
-    }
-
-    public void SetLabel(TextId newLabel)
-    {
-        label = newLabel;
     }
 
     public void SetAlpha(float value)
@@ -46,7 +40,7 @@ public class HintLine : MonoBehaviour
 
         text.enabled = alpha > 0f;
         text.color = color;
-        if (alpha > 0f && (shownDevice != KindlerInput.Device || shownLabel != label)) Arrange();
+        if (alpha > 0f && shownDevice != KindlerInput.Device) Arrange();
     }
 
     private SpriteRenderer CreatePart(string partName)
@@ -62,7 +56,6 @@ public class HintLine : MonoBehaviour
     private void Arrange()
     {
         shownDevice = KindlerInput.Device;
-        shownLabel = label;
         text.sprite = PixelText.Get(GameText.Get(label), TextLook.Label);
 
         float width = text.sprite.rect.width;

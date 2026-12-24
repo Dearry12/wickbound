@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 // Gumpal abu dari Cinder Spitter. Strike memantulkannya kembali ke arah peludahnya.
@@ -12,6 +13,9 @@ public class CinderBlob : MonoBehaviour, IStrikeTarget
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private LayerMask playerLayer;
     [SerializeField] private LayerMask enemyLayer;
+
+    // Dipantulkan oleh Strike. Milik semua gumpalan, karena masing-masing hanya hidup sebentar.
+    public static event Action Returned;
 
     // Ash White selama berbahaya, oranye setelah menjadi milik Kindler.
     [SerializeField] private Color returnedColor = new Color(0.96f, 0.60f, 0.14f);
@@ -87,6 +91,7 @@ public class CinderBlob : MonoBehaviour, IStrikeTarget
         age = 0f;
         GetComponent<SpriteRenderer>().color = returnedColor;
         body.linearVelocity = ((Vector2)owner.transform.position - body.position).normalized * returnSpeed;
+        Returned?.Invoke();
         return true;
     }
 

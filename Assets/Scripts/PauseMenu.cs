@@ -23,7 +23,7 @@ public class PauseMenu : MonoBehaviour
 
     private void Awake()
     {
-        KindlerInput.IsBlocked = false;
+        KindlerInput.IsPaused = false;
         panel.SetActive(false);
         resumeButton.onClick.AddListener(Resume);
         settingsButton.onClick.AddListener(() => mainPanel.OpenNext(settingsPanel));
@@ -34,7 +34,7 @@ public class PauseMenu : MonoBehaviour
     private void OnDestroy()
     {
         InputSystem.onDeviceChange -= OnDeviceChange;
-        KindlerInput.IsBlocked = false;
+        KindlerInput.IsPaused = false;
         Time.timeScale = 1f;
     }
 
@@ -44,7 +44,7 @@ public class PauseMenu : MonoBehaviour
 
         if (!isPaused)
         {
-            if (KindlerInput.PausePressed) Pause();
+            if (KindlerInput.PausePressed && !KindlerInput.IsWatching) Pause();
             return;
         }
 
@@ -64,7 +64,7 @@ public class PauseMenu : MonoBehaviour
     {
         isPaused = true;
         Time.timeScale = 0f;
-        KindlerInput.IsBlocked = true;
+        KindlerInput.IsPaused = true;
         GamepadRumble.Stop();
         panel.SetActive(true);
         settingsPanel.Close();
@@ -96,7 +96,7 @@ public class PauseMenu : MonoBehaviour
     private IEnumerator UnblockInput()
     {
         yield return null;
-        if (!isPaused) KindlerInput.IsBlocked = false;
+        if (!isPaused) KindlerInput.IsPaused = false;
     }
 
     private void OpenMenu()

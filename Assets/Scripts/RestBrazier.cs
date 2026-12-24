@@ -13,6 +13,9 @@ public class RestBrazier : MonoBehaviour
     [SerializeField] private bool teachesSkill;
     [SerializeField] private Skill skill;
     [SerializeField] private KindlerSkills skills;
+    [SerializeField] private PowerMoment moment;
+    [SerializeField] private PowerIntro intro;
+    [SerializeField] private int introLine; // petunjuk tombol di PowerMoment
 
     [Header("Cahaya")]
     [SerializeField] private float litRadius = 6f;
@@ -43,13 +46,15 @@ public class RestBrazier : MonoBehaviour
             SetFire(Mathf.Clamp(lightTimer / lightUpTime, 0f, 1f));
         }
 
-        prompt.Show(PlayerIsNear, isLit);
+        prompt.Show(PlayerIsNear && !PowerMoment.IsShowing);
 
         if (!PlayerIsNear || !KindlerInput.InteractPressed) return;
 
+        bool isNew = teachesSkill && !skills.Has(skill);
         isLit = true;
         Teach();
         target.Rest(target.transform.position);
+        if (isNew && moment != null) moment.Play(intro, transform.position, introLine);
     }
 
     // Sudah dinyalakan di permainan sebelumnya. Kemampuannya ikut kembali, jadi simpanan

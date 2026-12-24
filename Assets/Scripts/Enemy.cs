@@ -148,6 +148,34 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
         return false;
     }
 
+    // Ada musuh hidup di sekitar titik ini.
+    public static bool AnyNear(Vector2 point, Vector2 range)
+    {
+        foreach (Enemy enemy in all)
+        {
+            Vector2 offset = (Vector2)enemy.transform.position - point;
+            if (!enemy.isDead && Mathf.Abs(offset.x) < range.x && Mathf.Abs(offset.y) < range.y) return true;
+        }
+
+        return false;
+    }
+
+    // Ada musuh yang sedang ancang-ancang atau menyerang.
+    public static bool AnyStriking
+    {
+        get
+        {
+            foreach (Enemy enemy in all)
+            {
+                if (!enemy.isDead && enemy.IsStriking) return true;
+            }
+
+            return false;
+        }
+    }
+
+    protected virtual bool IsStriking => attacker == this || IsAttacking;
+
     protected virtual bool Threatens(Bounds player, float seconds) => false;
 
     // Apakah kotak serangan menyentuh pemain kalau bergerak sejauh ini?

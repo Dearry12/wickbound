@@ -77,6 +77,12 @@ public class Snuffer : Enemy
     // Isi bar boss. Di fase 2 yang tersisa bukan nyawa, tetapi pelita yang masih padam.
     public float Remaining => isDark ? arena.UnlitPart : (float)Health / MaxHealth;
 
+    // Fase 2: arenanya sudah ia padamkan.
+    public bool IsDark => isDark;
+
+    protected override bool IsStriking =>
+        state == State.SlamWindup || state == State.Slam || state == State.SweepWindup || state == State.Sweep;
+
     protected override bool CanBeKnockedBack => false;
     protected override bool StaysDefeated => true;
 

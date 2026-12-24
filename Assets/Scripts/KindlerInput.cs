@@ -17,8 +17,11 @@ public static class KindlerInput
     // Alat lama harus diam selama ini sebelum ikonnya berganti, jadi ikon tidak berkedip.
     private const float DeviceSwitchDelay = 0.3f;
 
-    // Benar selama menu pause terbuka: Kindler tidak menerima tombol apa pun.
-    public static bool IsBlocked { get; set; }
+    public static bool IsPaused { get; set; }   // diatur oleh PauseMenu
+    public static bool IsWatching { get; set; } // diatur oleh PowerMoment
+
+    // Kindler tidak menerima tombol apa pun.
+    public static bool IsBlocked => IsPaused || IsWatching;
 
     // Alat yang terakhir dipakai pemain, untuk memilih ikon tombol yang benar.
     public static bool UsingGamepad { get; private set; }
@@ -37,7 +40,8 @@ public static class KindlerInput
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Begin()
     {
-        IsBlocked = false;
+        IsPaused = false;
+        IsWatching = false;
         UsingGamepad = false;
         GamepadKind = Gamepad.current != null ? KindOf(Gamepad.current) : InputDeviceKind.OtherGamepad;
         keyboardUsedAt = gamepadUsedAt = float.NegativeInfinity;
@@ -161,6 +165,23 @@ public static class KindlerInput
     public static bool PausePressed =>
         (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) ||
         (Gamepad.current != null && Gamepad.current.startButton.wasPressedThisFrame);
+
+    // Tombol apa pun, untuk melewati momen singkat.
+    public static bool AnyPressed
+    {
+        get
+        {
+            if (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame) return true;
+            if (Gamepad.current == null) return false;
+
+            foreach (InputControl control in Gamepad.current.allControls)
+            {
+                if (control is ButtonControl button && !button.synthetic && button.wasPressedThisFrame) return true;
+            }
+
+            return false;
+        }
+    }
 
     public static bool BackPressed =>
         (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) ||

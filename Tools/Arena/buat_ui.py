@@ -250,6 +250,11 @@ for name, rows in ICONS.items():
     c.art(0, 0, rows, SKILL)
     c.save(UI / f"ikon_{name}.png")
 
+    # Dua kali lebih besar, untuk momen saat kemampuannya didapat.
+    big = Canvas(32, 28)
+    big.art(0, 0, [ch for row in rows for ch in ["".join(x * 2 for x in row)] * 2], SKILL)
+    big.save(UI / f"momen_{name}.png")
+
 # ---------- Font untuk teks menu: kotak 8 x 10, dua baris terbawah untuk ekor g j p q y ----------
 c = Canvas(8 * len(FONT), 10)
 for i, rows in enumerate(FONT.values()):

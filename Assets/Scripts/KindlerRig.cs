@@ -17,6 +17,8 @@ public class KindlerRig : MonoBehaviour
     // Data untuk frame badan yang sedang tampil.
     public BodyAnchor Current { get; private set; }
 
+    public Vector2 HandPosition => weapon.transform.position;
+
     // LateUpdate jalan SETELAH Animator mengganti sprite,
     // jadi kita selalu membaca frame yang benar
     private void LateUpdate()
