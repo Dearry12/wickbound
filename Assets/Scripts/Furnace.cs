@@ -8,6 +8,7 @@ public class Furnace : MonoBehaviour
 {
     [SerializeField] private KindlerMovement player;
     [SerializeField] private GameObject seal;
+    [SerializeField] private GameObject fire;
 
     [Header("Dunia menyala")]
     [SerializeField] private Light2D worldLight;
@@ -24,6 +25,9 @@ public class Furnace : MonoBehaviour
     // Didengarkan oleh suara.
     public event Action Lit;
 
+    // Cahaya sudah memenuhi dunia. Dibaca oleh kalimat penutup.
+    public bool IsWorldLit => isLit && timer >= riseTime;
+
     private SpriteRenderer sprite;
     private Collider2D playerBody;
     private bool isLit;
@@ -39,6 +43,7 @@ public class Furnace : MonoBehaviour
         sprite = GetComponent<SpriteRenderer>();
         if (player != null) playerBody = player.GetComponent<Collider2D>();
         if (lastEmber != null) lastEmber.SetActive(false);
+        if (fire != null) fire.SetActive(false);
         if (effigy != null) effigyColor = effigy.color;
     }
 
@@ -69,6 +74,7 @@ public class Furnace : MonoBehaviour
         isLit = true;
         Lit?.Invoke();
         sprite.color = litColor;
+        if (fire != null) fire.SetActive(true);
         if (worldLight != null) darkIntensity = worldLight.intensity;
 
         // Kindler masuk ke tungku dan tidak keluar lagi.
@@ -93,15 +99,5 @@ public class Furnace : MonoBehaviour
         Bounds kindler = playerBody.bounds;
         return kindler.max.x >= furnace.min.x && kindler.min.x <= furnace.max.x
             && kindler.max.y >= furnace.min.y && kindler.min.y <= furnace.max.y;
-    }
-
-    // Tampilan sementara untuk prototipe.
-    private void OnGUI()
-    {
-        if (!isLit || timer < riseTime) return;
-
-        var style = new GUIStyle(GUI.skin.label) { fontSize = Screen.height / 22 };
-        var area = new Rect(Screen.width * 0.3f, Screen.height * 0.4f, Screen.width * 0.6f, Screen.height / 8f);
-        GUI.Label(area, "The Wickwell menyala kembali.", style);
     }
 }

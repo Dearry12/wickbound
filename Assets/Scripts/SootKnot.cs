@@ -13,9 +13,16 @@ public class SootKnot : MonoBehaviour, IStrikeTarget
     [SerializeField] private float beaconIntensity = 1f;
     [SerializeField] private float lightUpTime = 0.8f;
 
+    // Setelah menyala, warna di sekitarnya perlahan menghangat. Tampilan saja.
+    [SerializeField] private float warmUpTime = 3f;
+    [SerializeField] private Color firstColor = new Color(0.80f, 0.86f, 1f);
+    [SerializeField] private Color warmColor = new Color(1f, 0.62f, 0.32f);
+
     [Header("Tampilan")]
     [SerializeField] private float flashDuration = 0.12f;
-    [SerializeField] private Color hitColor = new Color(0.71f, 0.27f, 0.11f);
+    [SerializeField] private Sprite hitSprite;
+    [SerializeField] private ParticleSystem shards;
+    [SerializeField] private int shardCount = 14;
 
     // Didengarkan oleh suara.
     public event Action Broken;
@@ -26,7 +33,7 @@ public class SootKnot : MonoBehaviour, IStrikeTarget
 
     private SpriteRenderer sprite;
     private Collider2D knotCollider;
-    private Color normalColor;
+    private Sprite normalSprite;
     private float flashTimer;
     private float lightTimer;
     private bool isBroken;
@@ -35,7 +42,7 @@ public class SootKnot : MonoBehaviour, IStrikeTarget
     {
         sprite = GetComponent<SpriteRenderer>();
         knotCollider = GetComponent<Collider2D>();
-        normalColor = sprite.color;
+        normalSprite = sprite.sprite;
         SetBeacon(0f);
     }
 
@@ -43,15 +50,16 @@ public class SootKnot : MonoBehaviour, IStrikeTarget
     {
         if (isBroken)
         {
-            if (lightTimer >= lightUpTime) return;
+            if (lightTimer >= Mathf.Max(lightUpTime, warmUpTime)) return;
 
             lightTimer += Time.deltaTime;
             SetBeacon(Mathf.Clamp(lightTimer / lightUpTime, 0f, 1f));
+            if (beacon != null) beacon.color = Color.Lerp(firstColor, warmColor, lightTimer / warmUpTime);
             return;
         }
 
         flashTimer -= Time.deltaTime;
-        sprite.color = flashTimer > 0f ? hitColor : normalColor;
+        sprite.sprite = flashTimer > 0f ? hitSprite : normalSprite;
     }
 
     // Strike biasa hanya membuatnya membara sesaat: petunjuk bahwa ia butuh api yang lebih besar.
@@ -67,6 +75,8 @@ public class SootKnot : MonoBehaviour, IStrikeTarget
         }
 
         Break();
+        shards.transform.position = transform.position;
+        shards.Emit(shardCount);
         Broken?.Invoke();
     }
 

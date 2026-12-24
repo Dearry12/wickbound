@@ -11,6 +11,24 @@ public static class KindlerInput
     // Benar selama menu pause terbuka: Kindler tidak menerima tombol apa pun.
     public static bool IsBlocked { get; set; }
 
+    private static bool usingGamepad;
+
+    // Alat yang terakhir dipakai pemain, untuk memilih ikon tombol yang benar.
+    public static bool UsingGamepad
+    {
+        get
+        {
+            if (Keyboard.current != null && Keyboard.current.anyKey.isPressed) usingGamepad = false;
+
+            var gamepad = Gamepad.current;
+            if (gamepad == null) usingGamepad = false;
+            else if (gamepad.leftStick.ReadValue().magnitude > StickDeadZone || gamepad.dpad.IsPressed() ||
+                gamepad.buttonSouth.isPressed || gamepad.buttonEast.isPressed || gamepad.buttonWest.isPressed || gamepad.buttonNorth.isPressed) usingGamepad = true;
+
+            return usingGamepad;
+        }
+    }
+
     // -1 ke kiri, 0 diam, 1 ke kanan.
     public static float Move
     {

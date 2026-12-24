@@ -7,6 +7,7 @@ public class RestBrazier : MonoBehaviour
 {
     [SerializeField] private KindlerHealth target;
     [SerializeField] private float interactRange = 1.8f;
+    [SerializeField] private InteractPrompt prompt;
 
     [Header("Cahaya")]
     [SerializeField] private float litRadius = 6f;
@@ -37,6 +38,8 @@ public class RestBrazier : MonoBehaviour
             SetFire(Mathf.Clamp(lightTimer / lightUpTime, 0f, 1f));
         }
 
+        prompt.Show(PlayerIsNear, isLit);
+
         if (!PlayerIsNear || !KindlerInput.InteractPressed) return;
 
         isLit = true;
@@ -53,15 +56,5 @@ public class RestBrazier : MonoBehaviour
     {
         fire.intensity = litIntensity * progress;
         fire.pointLightOuterRadius = litRadius * progress;
-    }
-
-    // Petunjuk sementara untuk prototipe.
-    private void OnGUI()
-    {
-        if (!PlayerIsNear) return;
-
-        var style = new GUIStyle(GUI.skin.label) { fontSize = Screen.height / 25 };
-        var area = new Rect(Screen.width * 0.12f, Screen.height * 0.85f, Screen.width, Screen.height / 10f);
-        GUI.Label(area, isLit ? "E: Beristirahat" : "E: Nyalakan", style);
     }
 }
