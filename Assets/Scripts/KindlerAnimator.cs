@@ -23,6 +23,7 @@ public class KindlerAnimator : MonoBehaviour
 
     [Header("Pose yang ditahan")]
     [SerializeField] private float chargePoseDelay = 0.2f; // ketukan biasa tidak pernah sampai ke sini
+    [SerializeField] private float plantTime = 0.12f;
     [SerializeField] private float plungeFrame = 0.1f;     // detik ke berapa di tebasan ketiga
 
     private Animator animator;
@@ -30,6 +31,7 @@ public class KindlerAnimator : MonoBehaviour
     private KindlerHealth health;
     private KindlerStrike strike;
     private KindlerSkills skills;
+    private KindlerPass passer;
     private float poseTimer;
     private bool wasAirborne;
     private bool isLanding;
@@ -44,6 +46,7 @@ public class KindlerAnimator : MonoBehaviour
         health = GetComponentInParent<KindlerHealth>();
         strike = GetComponentInParent<KindlerStrike>();
         skills = GetComponentInParent<KindlerSkills>();
+        passer = GetComponentInParent<KindlerPass>();
     }
 
     private void OnEnable()
@@ -53,6 +56,7 @@ public class KindlerAnimator : MonoBehaviour
         health.Respawned += OnRespawned;
         strike.Struck += OnStruck;
         skills.Used += OnSkillUsed;
+        passer.Passed += OnPassed;
     }
 
     private void OnDisable()
@@ -62,6 +66,7 @@ public class KindlerAnimator : MonoBehaviour
         health.Respawned -= OnRespawned;
         strike.Struck -= OnStruck;
         skills.Used -= OnSkillUsed;
+        passer.Passed -= OnPassed;
     }
 
     private void Update()
@@ -139,6 +144,15 @@ public class KindlerAnimator : MonoBehaviour
     {
         Play(KindlerPose.Strike, skill == Skill.EmberThrow ? "Kindler_Strike2" : "Kindler_Strike3", strikeWindup);
         poseTimer = strikeTime - strikeWindup;
+    }
+
+    // Menancapkan senjata lama: potongan pendek dari tebasan ke bawah. Perfect Pass sudah punya tebasannya sendiri.
+    private void OnPassed(Vector2 from, bool isPerfect)
+    {
+        if (isPerfect || movement.IsDashing || movement.IsPlunging) return;
+
+        Play(KindlerPose.Strike, "Kindler_Strike1", strikeTime - plantTime);
+        poseTimer = plantTime;
     }
 
     // Diputar ulang di titik yang sama setiap frame, jadi terlihat diam.

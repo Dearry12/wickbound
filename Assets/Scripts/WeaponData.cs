@@ -15,6 +15,8 @@ public class WeaponData : ScriptableObject
     [Header("Gambar")]
     public Sprite inHand;  // pivot-nya di gagang
     public Sprite inOffHand; // hanya Twin Sparks, di tangan satunya
+    public float tipReach = 0.8f; // dari gagang ke ujungnya, dalam unit
+    public float buttReach = 0.2f; // dari gagang ke pangkalnya
     public float carryAngle; // cara membawanya saat tidak menebas, dalam derajat
     public float offHandAngle;
     public bool carriedBehind; // dipanggul: digambar di belakang badan
@@ -27,6 +29,10 @@ public class WeaponData : ScriptableObject
     public float cooldown = 0.26f;
     public int[] comboDamage = { 1, 1, 1 }; // satu angka untuk setiap tebasan dalam rangkaian
     public int heavyDamage = 3;
+
+    [Header("Pukulan pembuka saat Perfect Pass")]
+    public int openingDamage = 2;
+    public float openingReach = 0.8f; // tambahan jangkauan ke depan
 
     [Header("Bara")]
     public bool leavesTwoEmbers;  // Dash meninggalkan dua bara kecil

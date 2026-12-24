@@ -191,7 +191,8 @@ def key(c, x, w, text):
 
 # Tombol berhuruf: lebarnya mengikuti tulisannya.
 KEYS = {"e": "E", "j": "J", "k": "K", "l": "L", "i": "I", "w": "W", "s": "S", "spasi": "SPACE", "esc": "ESC", "r1": "R1", "r2": "R2",
-        "rb": "RB", "rt": "RT", "r": "R", "zr": "ZR", "menu": "MENU", "options": "OPTIONS", "plus": "+", "start": "START"}
+        "rb": "RB", "rt": "RT", "r": "R", "zr": "ZR",
+        "q": "Q", "u": "U", "l1": "L1", "l2": "L2", "lb": "LB", "lt": "LT", "zl": "ZL", "menu": "MENU", "options": "OPTIONS", "plus": "+", "start": "START"}
 for name, text in KEYS.items():
     w = max(15, write(Canvas(1, 1), 0, 0, text, INK) - 1 + 8)
     c = Canvas(w, 16)
@@ -264,7 +265,7 @@ for i, rows in enumerate(FONT.values()):
                 c.dot(8 * i + x, j, "FFFFFF")
 c.save(UI / "font_wickbound_8x10.png")
 
-# ---------- Senjata: digambar ulang dua kali lebih besar dari gambar yang dipegang Kindler ----------
+# ---------- Senjata: potongan dari lembar senjata yang dipegang Kindler, untuk menu dan momen ----------
 def read_png(path):
     """Membaca PNG RGBA 8-bit menjadi baris piksel."""
     data, at, packed = path.read_bytes(), 8, b""
@@ -291,10 +292,33 @@ def read_png(path):
 
 sheet = read_png(Path("Assets/Kindler/weapons_4x32.png"))
 for i, name in enumerate(["taper", "long_match", "twin_sparks", "wax_ladle"]):
-    cell = [row[i * 32:(i + 1) * 32] for row in sheet]
+    cell = [row[i * 128:(i + 1) * 128] for row in sheet]
     ys = [y for y, row in enumerate(cell) if any(p[3] for p in row)]
-    xs = [x for x in range(32) if any(row[x][3] for row in cell)]
+    xs = [x for x in range(128) if any(row[x][3] for row in cell)]
     cell = [row[min(xs):max(xs) + 1] for row in cell[min(ys):max(ys) + 1]]
-    big = Canvas(len(cell[0]) * 2, len(cell) * 2)
-    big.px = [[p for p in row for _ in (0, 1)] for row in cell for _ in (0, 1)]
+    big = Canvas(len(cell[0]), len(cell))
+    big.px = [[p for p in row] for row in cell]
     big.save(UI / f"momen_{name}.png")
+
+# ---------- Pass the Flame: lilin yang belum menyala di sekitar Kindler, dan genangan dari Wax Ladle (64 PPU) ----------
+WAX, SHADE, DARK = "8A8791", "625F6C", "3F3D49"
+c = Canvas(24, 30)
+c.box(6, 6, 12, 22, INK)
+c.box(7, 5, 10, 22, WAX)
+c.box(14, 5, 3, 22, SHADE)
+c.box(7, 5, 10, 2, TEXT)
+for x, length in ((4, 13), (5, 15), (18, 9), (19, 7)):  # lelehan di kedua sisi
+    c.box(x, 8, 1, length, WAX if x < 10 else SHADE)
+c.box(2, 26, 20, 3, INK)
+c.box(3, 25, 18, 3, DARK)
+c.box(11, 0, 2, 6, INK)
+c.save(UI / "lilin_pilihan.png")
+
+c = Canvas(224, 14)
+for x in range(224):
+    edge = min(x, 223 - x)
+    top = 14 - min(9, 2 + edge // 5) + [0, 1, 1, 0, 0, 1, 0, 1][(x // 9) % 8]  # tepi menipis, permukaan bergelombang
+    c.box(x, max(top, 0), 1, 14 - max(top, 0), "B8763A")
+    c.box(x, max(top, 0), 1, 2, "F2C069")
+    c.box(x, 12, 1, 2, "7C4526")
+c.save(WORLD / "genangan_lilin.png")

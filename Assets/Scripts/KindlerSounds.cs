@@ -29,6 +29,8 @@ public class KindlerSounds : MonoBehaviour
     [SerializeField] private Sound emberLand;
     [SerializeField] private Sound wildfire;
     [SerializeField] private Sound skillFailed;
+    [SerializeField] private Sound pass;
+    [SerializeField] private Sound perfectPass;
 
     [Header("Nyawa")]
     [SerializeField] private Sound hurt;
@@ -42,6 +44,7 @@ public class KindlerSounds : MonoBehaviour
     private Ignition ignition;
     private KindlerPlunge plunge;
     private KindlerSkills skills;
+    private KindlerPass passer;
 
     private void Awake()
     {
@@ -51,6 +54,7 @@ public class KindlerSounds : MonoBehaviour
         ignition = GetComponent<Ignition>();
         plunge = GetComponent<KindlerPlunge>();
         skills = GetComponent<KindlerSkills>();
+        passer = GetComponent<KindlerPass>();
     }
 
     private void OnEnable()
@@ -69,6 +73,7 @@ public class KindlerSounds : MonoBehaviour
         skills.Used += OnSkillUsed;
         skills.Failed += OnSkillFailed;
         skills.EmberLanded += OnEmberLanded;
+        passer.Passed += OnPassed;
         health.Hurt += OnHurt;
         health.Died += OnDied;
         health.Respawned += OnRespawned;
@@ -91,6 +96,7 @@ public class KindlerSounds : MonoBehaviour
         skills.Used -= OnSkillUsed;
         skills.Failed -= OnSkillFailed;
         skills.EmberLanded -= OnEmberLanded;
+        passer.Passed -= OnPassed;
         health.Hurt -= OnHurt;
         health.Died -= OnDied;
         health.Respawned -= OnRespawned;
@@ -118,6 +124,8 @@ public class KindlerSounds : MonoBehaviour
     private void OnSkillUsed(Skill skill) => AudioManager.Play(skill == Skill.EmberThrow ? emberThrow : wildfire);
     private void OnSkillFailed(Skill skill) => AudioManager.Play(skillFailed);
     private void OnEmberLanded() => AudioManager.Play(emberLand);
+
+    private void OnPassed(Vector2 from, bool isPerfect) => AudioManager.Play(isPerfect ? perfectPass : pass);
 
     private void OnHurt() => AudioManager.Play(hurt);
     private void OnDied() => AudioManager.Play(death);

@@ -12,6 +12,9 @@ public class KindlerWeapons : MonoBehaviour
     // Mendapat atau berganti senjata. Didengarkan oleh simpanan.
     public event Action Changed;
 
+    // Berganti di tengah permainan. Tidak langsung disimpan, supaya pertarungan tidak menunggu disk.
+    public event Action Passed;
+
     private readonly List<WeaponData> owned = new List<WeaponData>();
 
     public WeaponData Current { get; private set; }
@@ -37,6 +40,15 @@ public class KindlerWeapons : MonoBehaviour
         Current = Find(kind);
         Changed?.Invoke();
     }
+
+    public void PassTo(WeaponData weapon)
+    {
+        Current = weapon;
+        Passed?.Invoke();
+    }
+
+    // Senjata berikutnya menurut urutan ditemukan.
+    public WeaponData Next => owned[(owned.IndexOf(Current) + 1) % owned.Count];
 
     // Dari simpanan. Nama yang tidak dikenal dilewati.
     public void Restore(List<string> names, string equipped)

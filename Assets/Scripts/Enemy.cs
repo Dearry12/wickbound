@@ -54,6 +54,9 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     private float flashTimer;
     private Color flashColor;
     private float coatTimer;
+    private float slowTimer;
+    private float slowScale = 1f;
+    private float slowedSpeed;
 
     // Didengarkan oleh suara: mulai aba-aba, lalu mulai menyerang.
     public event Action Telegraphed;
@@ -92,7 +95,7 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     public Color FlashTint(float strength)
     {
         // Aba-aba serangan lebih penting daripada lapisan lilin.
-        if (flashTimer <= 0f) return coatTimer > 0f && PoseTint.a <= 0f ? WaxTint : PoseTint;
+        if (flashTimer <= 0f) return (coatTimer > 0f || slowTimer > 0f) && PoseTint.a <= 0f ? WaxTint : PoseTint;
         return new Color(flashColor.r, flashColor.g, flashColor.b, strength);
     }
 
@@ -109,6 +112,7 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     // Boss tidak terdorong, dan tidak kembali setelah dikalahkan.
     protected virtual bool CanBeKnockedBack => true;
     protected virtual bool StaysDefeated => false;
+    protected virtual bool CanBeSlowed => CanBeKnockedBack;
 
     // Boss bisa menolak pukulan tertentu, dan bisa punya fase berikutnya saat nyawanya habis.
     protected virtual bool CanBeHurtBy(bool isBurst, HitKind kind) => true;
@@ -166,9 +170,49 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
         return false;
     }
 
+    // Berdiri di genangan lilin: langkahnya berat. Serangannya tetap sama cepat, supaya aba-abanya bisa dipercaya.
+    public void Slow(float scale, float seconds)
+    {
+        if (!CanBeSlowed) return;
+
+        slowScale = scale;
+        slowTimer = seconds;
+    }
+
+    private void DragFeet()
+    {
+        float speed = body.linearVelocity.x;
+        bool isNew = !Mathf.Approximately(speed, slowedSpeed); // tidak diperlambat dua kali
+        if (slowTimer <= 0f || IsStriking || !isNew) return;
+
+        slowedSpeed = speed * slowScale;
+        body.linearVelocity = new Vector2(slowedSpeed, body.linearVelocity.y);
+    }
+
     public void Coat(float seconds)
     {
         coatTimer = seconds;
+    }
+
+    // Musuh hidup yang paling dekat. Yang ada di daftar pengecualian hanya dipilih kalau tidak ada yang lain.
+    public static Enemy FindNearest(Vector2 point, float radius, List<Enemy> except)
+    {
+        Enemy nearest = null;
+        float nearestDistance = float.PositiveInfinity;
+
+        foreach (Enemy enemy in all)
+        {
+            float distance = Vector2.Distance(enemy.transform.position, point);
+            if (enemy.isDead || distance > radius) continue;
+
+            if (except.Contains(enemy)) distance += radius;
+            if (distance >= nearestDistance) continue;
+
+            nearest = enemy;
+            nearestDistance = distance;
+        }
+
+        return nearest;
     }
 
     // Musuh berlapis lilin yang badannya paling dekat dengan titik ini, atau null.
@@ -253,6 +297,7 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     {
         flashTimer -= Time.deltaTime;
         coatTimer -= Time.deltaTime;
+        slowTimer -= Time.deltaTime;
         if (isDead) return;
 
         if (!hasVisual) sprite.color = flashTimer > 0f ? flashColor : StateColor();
@@ -271,6 +316,7 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
 
         stateTimer -= Time.fixedDeltaTime;
         Think();
+        DragFeet();
     }
 
     public bool TakeHit(int damage, float direction, float knockbackDistance, bool isBurst, HitKind kind = HitKind.Strike)
@@ -403,6 +449,7 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
         health = maxHealth;
         flashTimer = 0f;
         coatTimer = 0f;
+        slowTimer = 0f;
         knockbackTimer = 0f;
         transform.position = startPosition;
         body.simulated = true;

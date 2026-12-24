@@ -19,6 +19,7 @@ public static class KindlerInput
 
     public static bool IsPaused { get; set; }   // diatur oleh PauseMenu
     public static bool IsWatching { get; set; } // diatur oleh PowerMoment
+    public static bool IsChoosing { get; set; } // diatur oleh KindlerPass: arah dipakai untuk memilih senjata
 
     // Kindler tidak menerima tombol apa pun.
     public static bool IsBlocked => IsPaused || IsWatching;
@@ -42,6 +43,7 @@ public static class KindlerInput
     {
         IsPaused = false;
         IsWatching = false;
+        IsChoosing = false;
         UsingGamepad = false;
         GamepadKind = Gamepad.current != null ? KindOf(Gamepad.current) : InputDeviceKind.OtherGamepad;
         keyboardUsedAt = gamepadUsedAt = float.NegativeInfinity;
@@ -101,7 +103,7 @@ public static class KindlerInput
         get
         {
             float move = 0f;
-            if (IsBlocked) return move;
+            if (IsBlocked || IsChoosing) return move;
 
             var keyboard = Keyboard.current;
             if (keyboard != null)
@@ -121,11 +123,11 @@ public static class KindlerInput
         }
     }
 
-    public static bool UpHeld => !IsBlocked && (
+    public static bool UpHeld => !IsBlocked && !IsChoosing && (
         (Keyboard.current != null && Keyboard.current.wKey.isPressed) ||
         (Gamepad.current != null && (Stick(Gamepad.current).y > VerticalThreshold || Gamepad.current.dpad.up.isPressed)));
 
-    public static bool DownHeld => !IsBlocked && (
+    public static bool DownHeld => !IsBlocked && !IsChoosing && (
         (Keyboard.current != null && Keyboard.current.sKey.isPressed) ||
         (Gamepad.current != null && (Stick(Gamepad.current).y < -VerticalThreshold || Gamepad.current.dpad.down.isPressed)));
 
@@ -160,6 +162,36 @@ public static class KindlerInput
     public static bool WildfirePressed => !IsBlocked && (
         (Keyboard.current != null && Keyboard.current.iKey.wasPressedThisFrame) ||
         (Gamepad.current != null && Gamepad.current.rightTrigger.wasPressedThisFrame));
+
+    // Pass the Flame: ketuk untuk senjata berikutnya, tahan untuk memilih.
+    public static bool PassPressed => !IsBlocked && (
+        (Keyboard.current != null && Keyboard.current.qKey.wasPressedThisFrame) ||
+        (Gamepad.current != null && Gamepad.current.leftShoulder.wasPressedThisFrame));
+
+    public static bool PassHeld => !IsBlocked && (
+        (Keyboard.current != null && Keyboard.current.qKey.isPressed) ||
+        (Gamepad.current != null && Gamepad.current.leftShoulder.isPressed));
+
+    // Arah yang ditunjuk pemain, atau nol. Dipakai saat memilih senjata.
+    public static Vector2 Aim
+    {
+        get
+        {
+            Vector2 aim = Vector2.zero;
+            var keyboard = Keyboard.current;
+            if (keyboard != null)
+            {
+                if (keyboard.aKey.isPressed) aim.x -= 1f;
+                if (keyboard.dKey.isPressed) aim.x += 1f;
+                if (keyboard.sKey.isPressed) aim.y -= 1f;
+                if (keyboard.wKey.isPressed) aim.y += 1f;
+            }
+
+            var gamepad = Gamepad.current;
+            if (gamepad != null && aim == Vector2.zero) aim = Stick(gamepad) + gamepad.dpad.ReadValue();
+            return aim.magnitude > VerticalThreshold ? aim.normalized : Vector2.zero;
+        }
+    }
 
     // Dua tombol menu ini tidak ikut diblokir, karena dipakai saat menu terbuka.
     public static bool PausePressed =>

@@ -33,6 +33,7 @@ public class KindlerStrike : MonoBehaviour
     // Dibaca oleh animasi dan efek.
     public bool IsHeavy { get; private set; }
     public bool IsUpward { get; private set; }
+    public bool IsOpening { get; private set; } // pukulan pembuka dari Perfect Pass
     public float ChargeTime { get; private set; }
 
     private KindlerWeapons weapons;
@@ -44,6 +45,9 @@ public class KindlerStrike : MonoBehaviour
     private bool isHolding;
     private float nextStrikeTime;
     private float lastStrikeTime = float.NegativeInfinity;
+
+    // Kapan terakhir sebuah pukulan kena. Dibaca oleh KindlerPass.
+    public float LastHitTime { get; private set; } = float.NegativeInfinity;
 
     private void Awake()
     {
@@ -87,6 +91,16 @@ public class KindlerStrike : MonoBehaviour
         int damage = weapons.Current.comboDamage[ComboStep];
         if (isThird) Strike(damage, tuning.thirdStrikeKnockback, tuning.thirdStrikeReach);
         else Strike(damage, tuning.strikeKnockback, 0f);
+    }
+
+    // Senjata baru langsung menyerang, tanpa menunggu jeda senjata lama.
+    public void StrikeOpening()
+    {
+        ComboStep = ComboLength - 1; // Strike berikutnya mulai lagi dari tebasan pertama.
+        IsHeavy = false;
+        IsOpening = true;
+        Strike(weapons.Current.openingDamage, tuning.openingKnockback, weapons.Current.openingReach);
+        IsOpening = false;
     }
 
     private void UpdateCharge()
@@ -155,6 +169,7 @@ public class KindlerStrike : MonoBehaviour
             Vector2 contact = hit.ClosestPoint(transform.position);
             bool worked = isBurst || hit.GetComponent<IStrikeTarget>().TakeHit(damage, movement.Facing, knockback, false, kind);
             anyWorked |= worked;
+            if (worked) LastHitTime = Time.time;
             if (weapon.coatTime > 0f && hit.TryGetComponent(out Enemy enemy)) enemy.Coat(weapon.coatTime);
 
             if (worked) Hit?.Invoke(contact, isBurst);

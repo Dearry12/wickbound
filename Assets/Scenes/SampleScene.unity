@@ -119,6 +119,68 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &8677082
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8677084}
+  - component: {fileID: 8677083}
+  m_Layer: 0
+  m_Name: Pass Visual
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &8677083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8677082}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0efe3a1c1ff414abea393dedd9c0d567, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PassVisual
+  pass: {fileID: 563684437}
+  rig: {fileID: 1669935785}
+  material: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  candle: {fileID: 21300000, guid: 9f47ff1393c70463fb71f2b8b9186a5f, type: 3}
+  flame:
+  - {fileID: 6502484345632706405, guid: a7d8e44eb7b15495aa73989c2b441cbe, type: 3}
+  - {fileID: -7201614825096872571, guid: a7d8e44eb7b15495aa73989c2b441cbe, type: 3}
+  - {fileID: -4477882546018102999, guid: a7d8e44eb7b15495aa73989c2b441cbe, type: 3}
+  - {fileID: 2653641755380094211, guid: a7d8e44eb7b15495aa73989c2b441cbe, type: 3}
+  - {fileID: -8377354816484592288, guid: a7d8e44eb7b15495aa73989c2b441cbe, type: 3}
+  - {fileID: -8713141890999713270, guid: a7d8e44eb7b15495aa73989c2b441cbe, type: 3}
+  - {fileID: 7452845478720300740, guid: a7d8e44eb7b15495aa73989c2b441cbe, type: 3}
+  - {fileID: 9115691630856012286, guid: a7d8e44eb7b15495aa73989c2b441cbe, type: 3}
+  radius: 2.4
+  openTime: 0.12
+  dimStrength: 0.65
+  leapTime: 0.12
+  leapHeight: 0.9
+--- !u!4 &8677084
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8677082}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &45784086
 GameObject:
   m_ObjectHideFlags: 0
@@ -7730,6 +7792,7 @@ GameObject:
   - component: {fileID: 563684434}
   - component: {fileID: 563684435}
   - component: {fileID: 563684436}
+  - component: {fileID: 563684437}
   m_Layer: 7
   m_Name: Kindler
   m_TagString: Untagged
@@ -8157,6 +8220,24 @@ MonoBehaviour:
     minInterval: 0.2
     duck: 0
     staysClear: 0
+  pass:
+    clips:
+    - {fileID: 8300000, guid: 24ce659b3e69d4e3198f424ff627bf72, type: 3}
+    - {fileID: 8300000, guid: 48b8ec31edf0e47759e796a357a69ab8, type: 3}
+    - {fileID: 8300000, guid: 0e2cac99de2ef4a2eb1bab8dade050c5, type: 3}
+    volume: 0.45
+    pitchVariation: 0.08
+    minInterval: 0.05
+    duck: 0
+    staysClear: 0
+  perfectPass:
+    clips:
+    - {fileID: 8300000, guid: e13ec5cf5e0f046c2aeb1baa1557c16c, type: 3}
+    volume: 0.7
+    pitchVariation: 0.05
+    minInterval: 0.05
+    duck: 0
+    staysClear: 0
   hurt:
     clips:
     - {fileID: 8300000, guid: 4cb5d670ae4624e6f967a3a8d5c06520, type: 3}
@@ -8293,6 +8374,26 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 24499562ba3e3444c934a2f84f35157f, type: 2}
   - {fileID: 11400000, guid: aa0ebc144263b4b0f843328897eb96b7, type: 2}
   - {fileID: 11400000, guid: 4957ac22ee010454da014804ddf31073, type: 2}
+--- !u!114 &563684437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 563684422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c65b856c2a6e044ebbad6102e7f1a5d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KindlerPass
+  tuning: {fileID: 11400000, guid: b5ef43bfad73c46c5a694382514df234, type: 2}
+  emberPrefab: {fileID: 4958769764181337324, guid: 6cc747da667df403fad9f3b6c868691f, type: 3}
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!1 &616091848
 GameObject:
   m_ObjectHideFlags: 0
@@ -24248,6 +24349,7 @@ MonoBehaviour:
   landTime: 0.14
   strikeWindup: 0.03
   chargePoseDelay: 0.2
+  plantTime: 0.12
   plungeFrame: 0.1
 --- !u!114 &1669935788
 MonoBehaviour:
@@ -26989,3 +27091,4 @@ SceneRoots:
   - {fileID: 548228585}
   - {fileID: 887322246}
   - {fileID: 2071122408}
+  - {fileID: 8677084}

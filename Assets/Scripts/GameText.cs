@@ -26,7 +26,10 @@ public enum TextId
     StoryCinder, StoryPlunge, StoryHeavy, StoryFlashDash, StoryWildfire, StoryLightsOut,
 
     // Ukiran dan akhir cerita
-    Carving1, Carving2, Carving3, Carving4, Ending
+    Carving1, Carving2, Carving3, Carving4, Ending,
+
+    // Pass the Flame
+    PassTheFlame, PassTheFlameHow, PerfectPass, PerfectPassHow
 }
 
 public static class GameText
@@ -112,7 +115,12 @@ public static class GameText
         { TextId.Carving2, "Those who climb need nothing for the way back." },
         { TextId.Carving3, "The wax is melted down again.\nNothing is wasted." },
         { TextId.Carving4, "I won't." },
-        { TextId.Ending, "THE WICKWELL BURNS AGAIN" }
+        { TextId.Ending, "THE WICKWELL BURNS AGAIN" },
+
+        { TextId.PassTheFlame, "PASS THE FLAME" },
+        { TextId.PassTheFlameHow, "Swap weapons. The old one keeps burning." },
+        { TextId.PerfectPass, "PERFECT PASS" },
+        { TextId.PerfectPassHow, "Swap right as your strike lands." }
     };
 
     public static string Get(TextId id) => id == TextId.None ? "" : Texts[id];

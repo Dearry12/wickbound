@@ -29,6 +29,7 @@ public class Ember : MonoBehaviour
     public bool IsSmall { get; private set; }
 
     private float age;
+    private bool isPlanted; // Left Flame: apinya di ujung senjata yang tertancap
 
     // Musuh tempat bara ini menempel, atau null.
     private Enemy carrier;
@@ -48,9 +49,27 @@ public class Ember : MonoBehaviour
     // Bara lahir setinggi badan Kindler. Apinya digambar di lantai kalau lantainya dekat.
     private void Start()
     {
-        if (carrier == null) DropFlame();
+        if (carrier == null && !isPlanted) DropFlame();
         ShowFlame();
     }
+
+    // Left Flame. Apinya tetap di titik ini, tidak dijatuhkan ke lantai dan tidak ditarik lilin.
+    public void Plant(float newLifetime, Vector2 flamePoint)
+    {
+        lifetime = newLifetime;
+        isPlanted = true;
+        flame.transform.position = flamePoint;
+    }
+
+    // Percikan yang melompat: apinya ikut di titik baranya sendiri.
+    public void Carry(Vector2 position)
+    {
+        transform.position = position;
+        flame.transform.localPosition = Vector3.zero;
+    }
+
+    // Gambar api kecil pada detik ini, untuk garis api Long Match.
+    public Sprite SmallFlame(float time) => small[(int)(time / frameTime) % small.Length];
 
     private void DropFlame()
     {
@@ -109,7 +128,7 @@ public class Ember : MonoBehaviour
         }
 
         if (carrier != null) FollowCarrier();
-        else StickToWax();
+        else if (!isPlanted) StickToWax();
         ShowFlame();
     }
 

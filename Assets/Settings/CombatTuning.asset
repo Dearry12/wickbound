@@ -56,3 +56,21 @@ MonoBehaviour:
   wildfireKnockback: 3
   wildfireReach: 6
   wildfireHeight: 2.2
+  passHoldTime: 0.18
+  passSlowScale: 0.25
+  passCooldown: 0.2
+  leftFlameCooldown: 4
+  leftFlameLifetime: 3
+  leftTaperLifetime: 4.5
+  sparkDelay: 0.25
+  sparkReach: 5
+  sparkTime: 0.25
+  flameLineLength: 3
+  flameLineDamage: 1
+  waxPool: {fileID: 21300000, guid: ca47b9be0a518421e81f68e1b5472087, type: 3}
+  waxPoolWidth: 3.5
+  waxPoolSlow: 0.45
+  perfectPassWindow: 0.15
+  perfectPassCooldown: 2
+  perfectPassWick: 10
+  openingKnockback: 1

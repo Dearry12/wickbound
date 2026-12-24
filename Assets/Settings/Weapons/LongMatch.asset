@@ -17,6 +17,8 @@ MonoBehaviour:
   trait: 49
   inHand: {fileID: -482727982996026918, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
   inOffHand: {fileID: 0}
+  tipReach: 1.0546875
+  buttReach: 0.4453125
   carryAngle: -9
   offHandAngle: 0
   carriedBehind: 0
@@ -27,6 +29,8 @@ MonoBehaviour:
   cooldown: 0.38
   comboDamage: 010000000100000002000000i
   heavyDamage: 3
+  openingDamage: 3
+  openingReach: 1.2
   leavesTwoEmbers: 0
   burstLine: 4
   coatTime: 0

@@ -5,7 +5,7 @@ using UnityEngine;
 public enum Lesson
 {
     Move, Jump, Dash, Strike, EmberBurst, Rest, BreakKnot, EmberThrow, UpStrike, ReturnCinder,
-    PlungeStrike, HeavyStrike, Wildfire, FlashDash, LightsOut, LightLamps
+    PlungeStrike, HeavyStrike, Wildfire, FlashDash, LightsOut, LightLamps, PassFlame
 }
 
 // Mencatat gerakan yang sudah pernah dilakukan pemain, dengan sengaja ataupun tidak.
@@ -29,6 +29,7 @@ public class LessonLog : MonoBehaviour
     private KindlerSkills skills;
     private KindlerHealth health;
     private Ignition ignition;
+    private KindlerWeapons weapons;
     private bool firstEnemyFell;
     private int hitsTaken;
     private float darkTime;
@@ -40,6 +41,7 @@ public class LessonLog : MonoBehaviour
         skills = player.GetComponent<KindlerSkills>();
         health = player.GetComponent<KindlerHealth>();
         ignition = player.GetComponent<Ignition>();
+        weapons = player.GetComponent<KindlerWeapons>();
     }
 
     private void Start()
@@ -61,6 +63,7 @@ public class LessonLog : MonoBehaviour
         skills.Used += OnSkillUsed;
         health.Hurt += OnHurt;
         health.Rested += OnRested;
+        weapons.Passed += OnPassed;
         knot.Broken += OnKnotBroken;
         firstEnemy.Defeated += OnFirstEnemyFell;
         CinderBlob.Returned += OnCinderReturned;
@@ -78,6 +81,7 @@ public class LessonLog : MonoBehaviour
         skills.Used -= OnSkillUsed;
         health.Hurt -= OnHurt;
         health.Rested -= OnRested;
+        weapons.Passed -= OnPassed;
         knot.Broken -= OnKnotBroken;
         firstEnemy.Defeated -= OnFirstEnemyFell;
         CinderBlob.Returned -= OnCinderReturned;
@@ -100,6 +104,7 @@ public class LessonLog : MonoBehaviour
             case Lesson.EmberBurst: return firstEnemyFell;
             case Lesson.EmberThrow: return skills.Has(Skill.EmberThrow);
             case Lesson.Wildfire: return skills.Has(Skill.Wildfire);
+            case Lesson.PassFlame: return weapons.Owned.Count > 1;
             case Lesson.FlashDash: return hitsTaken >= hitsBeforeFlashHint;
             case Lesson.LightsOut: return snuffer.IsDark;
             case Lesson.LightLamps: return darkTime >= lampHintDelay;
@@ -120,6 +125,7 @@ public class LessonLog : MonoBehaviour
     private void OnPlunged() => Finish(Lesson.PlungeStrike);
     private void OnExploded(Vector2 position, bool isHot) => Finish(Lesson.EmberBurst);
     private void OnHurt() => hitsTaken++;
+    private void OnPassed() => Finish(Lesson.PassFlame);
     private void OnRested() => Finish(Lesson.Rest);
     private void OnKnotBroken() => Finish(Lesson.BreakKnot);
     private void OnFirstEnemyFell() => firstEnemyFell = true;

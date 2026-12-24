@@ -72,4 +72,28 @@ public class CombatTuning : ScriptableObject
     public float wildfireKnockback = 3f;
     public float wildfireReach = 6f;   // ke setiap sisi
     public float wildfireHeight = 2.2f; // lebih rendah dari satu anak tangga
+
+    [Header("Pass the Flame: api berpindah ke senjata lain")]
+    public float passHoldTime = 0.18f;  // lebih lama dari ini: memilih, bukan mengganti
+    public float passSlowScale = 0.25f; // selama memilih
+    public float passCooldown = 0.2f;
+
+    [Header("Left Flame: senjata yang ditinggalkan masih menyala")]
+    public float leftFlameCooldown = 4f; // supaya mengganti senjata tidak menjadi bara gratis tanpa batas
+    public float leftFlameLifetime = 3f;
+    public float leftTaperLifetime = 4.5f;
+    public float sparkDelay = 0.25f;   // Twin Sparks: sebelum percikannya melompat
+    public float sparkReach = 5f;
+    public float sparkTime = 0.25f;
+    public float flameLineLength = 3f; // Long Match
+    public int flameLineDamage = 1;    // sekali untuk setiap musuh
+    public Sprite waxPool;             // Wax Ladle, lebarnya sama dengan angka di bawah
+    public float waxPoolWidth = 3.5f;
+    public float waxPoolSlow = 0.45f;  // bagian dari kecepatan musuh
+
+    [Header("Perfect Pass: mengganti tepat setelah pukulan kena")]
+    public float perfectPassWindow = 0.15f;
+    public float perfectPassCooldown = 2f;
+    public float perfectPassWick = 10f;
+    public float openingKnockback = 1f;
 }

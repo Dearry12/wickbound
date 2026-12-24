@@ -22,6 +22,7 @@ public class CombatFeel : MonoBehaviour
     private float stopTimer;
     private float slowTimer;
     private float slowScale = 1f;
+    private float heldScale = 1f; // selama pemain memilih senjata
     private float shakeTimer;
     private float shakeStrength;
 
@@ -53,9 +54,19 @@ public class CombatFeel : MonoBehaviour
     {
         slowScale = scale;
         slowTimer = duration;
-        if (stopTimer <= 0f) Time.timeScale = scale;
+        if (stopTimer <= 0f) Time.timeScale = RunningScale;
         if (wickLight != null) wickLight.Flash();
     }
+
+    // Melambat sampai dilepas dengan HoldSlow(1).
+    public void HoldSlow(float scale)
+    {
+        heldScale = scale;
+        if (stopTimer <= 0f) Time.timeScale = RunningScale;
+    }
+
+    // Kecepatan waktu di luar hit stop: yang paling lambat dari dua sebabnya.
+    private float RunningScale => Mathf.Min(heldScale, slowTimer > 0f ? slowScale : 1f);
 
     // Benturan dari musuh: hanya getaran, tanpa hit stop dan kilatan.
     public void PlayImpact()
@@ -83,14 +94,14 @@ public class CombatFeel : MonoBehaviour
         if (slowTimer > 0f)
         {
             slowTimer -= Time.unscaledDeltaTime;
-            if (slowTimer <= 0f && stopTimer <= 0f) Time.timeScale = 1f;
+            if (slowTimer <= 0f && stopTimer <= 0f) Time.timeScale = RunningScale;
         }
 
         // unscaledDeltaTime tetap berjalan walaupun waktu game sedang dihentikan.
         if (stopTimer > 0f)
         {
             stopTimer -= Time.unscaledDeltaTime;
-            if (stopTimer <= 0f) Time.timeScale = slowTimer > 0f ? slowScale : 1f;
+            if (stopTimer <= 0f) Time.timeScale = RunningScale;
         }
 
         Vector2 offset = Vector2.zero;
