@@ -11,6 +11,7 @@ public class EnemySounds : MonoBehaviour
     [Header("Bahan tubuhnya, menumpang di atas suara pukulan Kindler")]
     [SerializeField] private Sound hit;
     [SerializeField] private Sound defeat;
+    [SerializeField] private Sound deflect; // pukulan tidak mempan
 
     private Enemy enemy;
     private Snuffer snuffer; // null untuk musuh biasa
@@ -27,6 +28,7 @@ public class EnemySounds : MonoBehaviour
         enemy.Attacked += OnAttacked;
         enemy.Damaged += OnDamaged;
         enemy.Defeated += OnDefeated;
+        enemy.Deflected += OnDeflected;
         if (snuffer != null) snuffer.Slammed += OnSlammed;
     }
 
@@ -36,6 +38,7 @@ public class EnemySounds : MonoBehaviour
         enemy.Attacked -= OnAttacked;
         enemy.Damaged -= OnDamaged;
         enemy.Defeated -= OnDefeated;
+        enemy.Deflected -= OnDeflected;
         if (snuffer != null) snuffer.Slammed -= OnSlammed;
     }
 
@@ -43,5 +46,6 @@ public class EnemySounds : MonoBehaviour
     private void OnAttacked() => AudioManager.Play(attack);
     private void OnDamaged() => AudioManager.Play(hit);
     private void OnDefeated() => AudioManager.Play(defeat);
+    private void OnDeflected() => AudioManager.Play(deflect);
     private void OnSlammed() => AudioManager.Play(slam);
 }

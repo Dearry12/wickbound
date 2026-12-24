@@ -24,6 +24,9 @@ public class KindlerEffects : MonoBehaviour
     [SerializeField] private float groundReach = 1f;
     [SerializeField] private LayerMask groundLayer;
 
+    [Header("Pukulan yang memantul")]
+    [SerializeField] private Color blockedColor = new Color(0.42f, 0.55f, 0.80f);
+
     private KindlerStrike strike;
     private Ignition ignition;
     private KindlerPlunge plunge;
@@ -50,6 +53,7 @@ public class KindlerEffects : MonoBehaviour
     private void OnEnable()
     {
         strike.Hit += OnHit;
+        strike.Blocked += OnBlocked;
         strike.Struck += OnStruck;
         ignition.Exploded += OnExploded;
         ignition.ChainExploded += OnChainExploded;
@@ -65,6 +69,7 @@ public class KindlerEffects : MonoBehaviour
     private void OnDisable()
     {
         strike.Hit -= OnHit;
+        strike.Blocked -= OnBlocked;
         strike.Struck -= OnStruck;
         ignition.Exploded -= OnExploded;
         ignition.ChainExploded -= OnChainExploded;
@@ -114,6 +119,13 @@ public class KindlerEffects : MonoBehaviour
     private void OnHit(Vector2 position, bool isBurst)
     {
         if (!isBurst) EffectPlayer.Play("hit", position, player.Facing);
+    }
+
+    // Percikan yang sama, tetapi dingin: pukulannya tidak mempan.
+    private void OnBlocked(Vector2 position)
+    {
+        EffectSprite spark = EffectPlayer.Play("hit", position, player.Facing);
+        if (spark != null) spark.Tint(blockedColor);
     }
 
     private void OnExploded(Vector2 position, bool isHot)

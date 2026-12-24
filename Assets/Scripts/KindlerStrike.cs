@@ -23,6 +23,9 @@ public class KindlerStrike : MonoBehaviour
     // Diumumkan untuk setiap sasaran yang kena: titik benturan, dan true kalau Burst.
     public event Action<Vector2, bool> Hit;
 
+    // Pukulan yang memantul tanpa melukai: titik benturannya.
+    public event Action<Vector2> Blocked;
+
     // Heavy Strike sudah siap dilepas. Didengarkan oleh efek dan suara.
     public event Action Charged;
 
@@ -145,8 +148,10 @@ public class KindlerStrike : MonoBehaviour
 
             bool isBurst = hit == burning;
             Vector2 contact = hit.ClosestPoint(transform.position);
-            if (!isBurst) hit.GetComponent<IStrikeTarget>().TakeHit(damage, movement.Facing, knockback, false);
-            Hit?.Invoke(contact, isBurst);
+            bool worked = isBurst || hit.GetComponent<IStrikeTarget>().TakeHit(damage, movement.Facing, knockback, false);
+
+            if (worked) Hit?.Invoke(contact, isBurst);
+            else Blocked?.Invoke(contact);
         }
 
         // Terakhir, supaya tebasan tidak mengenai musuh yang sudah terlempar.

@@ -62,13 +62,18 @@ public class ThrownEmber : MonoBehaviour
 
     private bool StickToEnemy()
     {
-        Collider2D hit = Physics2D.OverlapCircle(position, EnemyReach, enemyLayer);
-        if (hit == null || !hit.TryGetComponent(out IStrikeTarget _)) return false;
+        foreach (Collider2D hit in Physics2D.OverlapCircleAll(position, EnemyReach, enemyLayer))
+        {
+            // Pelita arena hanya trigger: bara melewatinya dan tetap sampai ke musuh.
+            if (hit.isTrigger || !hit.TryGetComponent(out IStrikeTarget _)) continue;
 
-        Ember ember = Instantiate(emberPrefab, position, Quaternion.identity);
-        if (hit.TryGetComponent(out Enemy enemy)) ember.StickTo(enemy);
-        Land();
-        return true;
+            Ember ember = Instantiate(emberPrefab, position, Quaternion.identity);
+            if (hit.TryGetComponent(out Enemy enemy)) ember.StickTo(enemy);
+            Land();
+            return true;
+        }
+
+        return false;
     }
 
     private bool TouchGround()

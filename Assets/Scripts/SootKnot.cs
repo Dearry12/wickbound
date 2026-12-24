@@ -64,15 +64,15 @@ public class SootKnot : MonoBehaviour, IStrikeTarget
     }
 
     // Strike biasa hanya membuatnya membara sesaat: petunjuk bahwa ia butuh api yang lebih besar.
-    public void TakeHit(int damage, float direction, float knockbackDistance, bool isBurst)
+    public bool TakeHit(int damage, float direction, float knockbackDistance, bool isBurst)
     {
-        if (isBroken) return;
+        if (isBroken) return true;
 
         flashTimer = flashDuration;
         if (!isBurst)
         {
             Resisted?.Invoke();
-            return;
+            return true;
         }
 
         Break(false);
@@ -80,6 +80,7 @@ public class SootKnot : MonoBehaviour, IStrikeTarget
         shards.transform.position = transform.position;
         shards.Emit(shardCount);
         Broken?.Invoke();
+        return true;
     }
 
     // Sudah dipecahkan di permainan sebelumnya: jalan terbuka tanpa suara.

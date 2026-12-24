@@ -3,9 +3,11 @@ using UnityEngine;
 
 // Boss pertama: Kindler tua yang menolak dibakar. Senjatanya tudung pemadam raksasa.
 // Fase 1 punya pola tetap yang bisa dipelajari: Hantam, Sapu, lalu jeda untuk bernapas.
+// Fase 2: ia memadamkan arena dan kebal. Setelah semua pelita menyala lagi, ia berlutut
+// sebentar, dan satu Burst atau Heavy Strike mengakhiri pertarungan.
 public class Snuffer : Enemy
 {
-    private enum State { Waiting, Walk, SlamWindup, Slam, Stuck, SweepWindup, Sweep, HoodReturn, Breather }
+    private enum State { Waiting, Walk, SlamWindup, Slam, Stuck, SweepWindup, Sweep, HoodReturn, Breather, Darken, Collapse, Kneel }
 
     [Header("Tudung")]
     [SerializeField] private SpriteRenderer hood;
@@ -29,11 +31,28 @@ public class Snuffer : Enemy
     [SerializeField] private float walkTime = 1f;
     [SerializeField] private float breatherTime = 1.2f;
 
+    [Header("Fase 2 (tanpa Arena, boss kalah di akhir fase 1)")]
+    [SerializeField] private ArenaLights arena;
+    [SerializeField] private float darkenTime = 1.2f;
+    [SerializeField] private float darkPauseScale = 0.85f; // jeda lebih pendek, aba-aba tetap sama
+    [SerializeField] private float collapseTime = 0.5f;    // sebelum benar-benar bisa dilukai
+    [SerializeField] private float kneelTime = 4f;
+    [SerializeField] private int finishingDamage = 3;      // Heavy Strike
+    [SerializeField] private float recoilSpeed = 5f;
+    [SerializeField] private float recoilTime = 0.06f;
+
     [Header("Setelah kalah")]
+    [SerializeField] private SnufferFarewell farewell;
     [SerializeField] private GameObject[] removeOnDefeat;
 
     // Seberapa tinggi tudung di atas Kindler yang sedang berada di atas kepalanya.
     private const float HighSlamGap = 2.5f;
+
+    // Memadamkan arena juga memadamkan semua bara.
+    private const float ArenaWidth = 60f;
+
+    // Tinggi badannya saat berlutut. Diganti animasi setelah modelnya jadi.
+    private const float KneelHeight = 0.6f;
 
     private static readonly Color BodyColor = new Color(0.30f, 0.27f, 0.25f);
     private static readonly Color HoodColor = new Color(0.20f, 0.19f, 0.18f);
@@ -47,6 +66,8 @@ public class Snuffer : Enemy
     private bool targetLocked;
     private float lockedX;
     private float slamHeight;
+    private bool isDark;
+    private float standingHeight;
     private bool slamsFromHigh;
     private float sweepDirection;
     private Vector2 hoodFrom;
@@ -57,6 +78,9 @@ public class Snuffer : Enemy
 
     // Dibaca oleh UI: sudah melihat pemain dan belum kalah.
     public bool IsFighting => awake && Health > 0;
+
+    // Isi bar boss. Di fase 2 yang tersisa bukan nyawa, tetapi pelita yang masih padam.
+    public float Remaining => isDark ? arena.UnlitPart : (float)Health / MaxHealth;
 
     protected override bool CanBeKnockedBack => false;
     protected override bool StaysDefeated => true;
@@ -73,12 +97,15 @@ public class Snuffer : Enemy
     protected override void Awake()
     {
         base.Awake();
+        standingHeight = transform.localScale.y;
         PlaceHood(HoodRest);
     }
 
     protected override void Think()
     {
         float toTarget = TargetPosition.x - body.position.x;
+
+        if (isDark && arena.AllLit && !IsYielding) BeginCollapse();
 
         switch (state)
         {
@@ -133,6 +160,20 @@ public class Snuffer : Enemy
                 SetHorizontalSpeed(0f);
                 PlaceHood(HoodRest);
                 if (stateTimer <= 0f) Decide(toTarget);
+                break;
+
+            case State.Darken:
+                Darken();
+                break;
+
+            case State.Collapse:
+                SetHorizontalSpeed(0f);
+                PlaceHood(Vector2.Lerp(hoodFrom, hoodTo, Progress));
+                if (stateTimer <= 0f) Begin(State.Kneel, kneelTime);
+                break;
+
+            case State.Kneel:
+                if (stateTimer <= 0f) Rise();
                 break;
         }
 
@@ -229,6 +270,81 @@ public class Snuffer : Enemy
         Begin(State.Sweep, sweepTime);
     }
 
+    // Nyawa fase 1 habis: ia tidak kalah, tetapi mulai memadamkan arena.
+    protected override bool TryStartNextPhase()
+    {
+        if (arena == null || isDark) return false;
+
+        isDark = true;
+        awake = true; // juga kalau dihabisi dari jauh sebelum sempat bangun
+        hoodFrom = hood.transform.position;
+        hoodTo = new Vector2(body.position.x, GroundY + hoodLift + HoodHalfHeight);
+        Begin(State.Darken, darkenTime);
+        return true;
+    }
+
+    // Tudung diangkat tinggi, lalu semua api di arena padam bersamaan.
+    private void Darken()
+    {
+        SetHorizontalSpeed(0f);
+        PlaceHood(Vector2.Lerp(hoodFrom, hoodTo, Progress));
+        if (stateTimer > 0f) return;
+
+        arena.PutOutAll();
+        Ember.ExtinguishWithin(body.position, ArenaWidth);
+        if (CombatFeel.Instance != null) CombatFeel.Instance.PlayImpact();
+        Slammed?.Invoke();
+        patternStep = 0;
+        ReturnHood();
+    }
+
+    // Keadaan yang tidak boleh dipotong oleh pelita terakhir. Saat Darken, pelitanya memang belum padam.
+    private bool IsYielding => state == State.Darken || state == State.Collapse || state == State.Kneel;
+
+    private void BeginCollapse()
+    {
+        SetKneeling(true);
+        float side = TargetPosition.x >= body.position.x ? -1f : 1f; // tudung jatuh di sisi jauh
+        hoodFrom = hood.transform.position;
+        hoodTo = new Vector2(body.position.x + side * 2.5f, GroundY + HoodHalfHeight);
+        Begin(State.Collapse, collapseTime);
+    }
+
+    // Kesempatannya terlewat: satu pelita padam, dan pertarungan berlanjut.
+    private void Rise()
+    {
+        SetKneeling(false);
+        arena.PutOutNearest(body.position);
+        patternStep = 0;
+        ReturnHood();
+    }
+
+    private void SetKneeling(bool kneels)
+    {
+        float height = kneels ? standingHeight * KneelHeight : standingHeight;
+        Vector3 scale = transform.localScale;
+
+        // Kaki tetap di lantai saat tingginya berubah.
+        transform.position += Vector3.up * ((height - scale.y) * 0.5f);
+        scale.y = height;
+        transform.localScale = scale;
+        Physics2D.SyncTransforms();
+    }
+
+    // Selama gelap ia kebal. Hanya saat berlutut Burst atau Heavy Strike bisa menembusnya.
+    protected override bool CanBeHurtBy(int damage, bool isBurst)
+    {
+        if (!isDark) return true;
+        return state == State.Kneel && (isBurst || damage >= finishingDamage);
+    }
+
+    // Strike memantul: Kindler terdorong sedikit. Di udara tidak, supaya Plunge tetap memantul ke atas.
+    protected override void OnDeflected(float direction, bool isBurst)
+    {
+        var movement = target.GetComponent<KindlerMovement>();
+        if (!isBurst && movement.IsGrounded) movement.Knockback(new Vector2(-direction * recoilSpeed, 0f), recoilTime);
+    }
+
     private void ReturnHood()
     {
         hoodFrom = hood.transform.position;
@@ -237,6 +353,9 @@ public class Snuffer : Enemy
 
     private void Begin(State next, float duration)
     {
+        bool isPause = next == State.Stuck || next == State.Breather || next == State.HoodReturn;
+        if (isDark && isPause) duration *= darkPauseScale;
+
         state = next;
         stateTimer = duration;
         stateDuration = duration;
@@ -287,6 +406,8 @@ public class Snuffer : Enemy
     {
         awake = false;
         patternStep = 0;
+        LeaveDarkness();
+        transform.position = startPosition; // berdiri lagi menggeser posisinya
         hood.enabled = true;
         Begin(State.Waiting, 0f);
         PlaceHood(HoodRest);
@@ -296,15 +417,35 @@ public class Snuffer : Enemy
     {
         hood.enabled = false;
 
+        // awake berarti baru saja kalah. Dari simpanan, tungkunya langsung terbuka.
+        if (awake && farewell != null)
+        {
+            SetKneeling(false);
+            farewell.Begin(transform.position, removeOnDefeat);
+            LeaveDarkness();
+            return;
+        }
+
+        LeaveDarkness();
         foreach (GameObject item in removeOnDefeat)
         {
             if (item != null) item.SetActive(false);
         }
     }
 
+    private void LeaveDarkness()
+    {
+        isDark = false;
+        if (arena == null) return;
+
+        SetKneeling(false);
+        arena.Restore();
+    }
+
     protected override Color StateColor()
     {
-        bool open = state == State.Stuck || state == State.Breather;
+        // Warna terang hanya untuk saat ia benar-benar bisa dilukai.
+        bool open = isDark ? state == State.Kneel : state == State.Stuck || state == State.Breather;
         return open ? StuckColor : BodyColor;
     }
 
@@ -320,7 +461,7 @@ public class Snuffer : Enemy
             case State.Sweep:
                 return Color.white;
             case State.Stuck:
-                return StuckColor;
+                return isDark ? HoodColor : StuckColor;
             default:
                 return HoodColor;
         }

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Nama dan nyawa The Snuffer. Hanya terlihat selama pertarungan.
+// Nama dan sisa kekuatan The Snuffer. Hanya terlihat selama pertarungan.
 public class HudBoss : MonoBehaviour
 {
     [SerializeField] private Snuffer boss;
@@ -12,6 +12,6 @@ public class HudBoss : MonoBehaviour
     private void Update()
     {
         panel.SetActive(boss.IsFighting);
-        if (boss.IsFighting) bar.Show((float)boss.Health / boss.MaxHealth);
+        if (boss.IsFighting) bar.Show(boss.Remaining);
     }
 }

@@ -49,7 +49,7 @@ public class TrainingDummy : MonoBehaviour, IStrikeTarget
         body.linearVelocity = new Vector2(speed, body.linearVelocity.y);
     }
 
-    public void TakeHit(int damage, float direction, float knockbackDistance, bool isBurst)
+    public bool TakeHit(int damage, float direction, float knockbackDistance, bool isBurst)
     {
         health -= damage;
         Debug.Log($"{(isBurst ? "IGNITION BURST" : "Strike")}: -{damage}, sisa {Mathf.Max(health, 0)}");
@@ -63,10 +63,11 @@ public class TrainingDummy : MonoBehaviour, IStrikeTarget
             health = maxHealth;
             knockbackTimer = 0f;
             body.position = startPosition;
-            return;
+            return true;
         }
 
         knockbackSpeed = direction * knockbackDistance / knockbackDuration;
         knockbackTimer = knockbackDuration;
+        return true;
     }
 }

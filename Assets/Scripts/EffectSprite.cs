@@ -37,8 +37,15 @@ public class EffectSprite : MonoBehaviour
         sprite.flipX = facing < 0f; // Dibalik terhadap pivot, bukan tengah gambar.
         sprite.sortingOrder = sheet.sortingOrder;
         transform.rotation = Quaternion.Euler(0f, 0f, angle);
+        sprite.color = Color.white;
         sprite.enabled = true;
         Show();
+    }
+
+    // Hanya untuk putaran ini. Begin mengembalikannya ke warna asli.
+    public void Tint(Color color)
+    {
+        sprite.color = color;
     }
 
     public void Stop()

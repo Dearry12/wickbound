@@ -18,6 +18,9 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
 
     private static readonly Color BurstColor = new Color(0.96f, 0.60f, 0.14f);
 
+    // Soot: pukulan yang memantul berkedip gelap, tidak pernah putih, oranye, atau warna celah.
+    private static readonly Color DeflectColor = new Color(0.08f, 0.08f, 0.11f);
+
     // Giliran menyerang: hanya satu musuh yang boleh bersiap menyerang pada satu waktu,
     // lalu ada jeda singkat sebelum musuh berikutnya boleh mulai.
     private const float AttackGap = 0.5f;
@@ -50,6 +53,9 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     // Kena pukul, termasuk pukulan terakhir. Didengarkan oleh suara.
     public event Action Damaged;
 
+    // Pukulan tidak mempan. Didengarkan oleh suara.
+    public event Action Deflected;
+
     // Didengarkan oleh simpanan dan suara.
     public event Action Defeated;
 
@@ -64,6 +70,10 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     // Boss tidak terdorong, dan tidak kembali setelah dikalahkan.
     protected virtual bool CanBeKnockedBack => true;
     protected virtual bool StaysDefeated => false;
+
+    // Boss bisa menolak pukulan tertentu, dan bisa punya fase berikutnya saat nyawanya habis.
+    protected virtual bool CanBeHurtBy(int damage, bool isBurst) => true;
+    protected virtual bool TryStartNextPhase() => false;
 
     protected virtual void Awake()
     {
@@ -163,20 +173,35 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
         Think();
     }
 
-    public void TakeHit(int damage, float direction, float knockbackDistance, bool isBurst)
+    public bool TakeHit(int damage, float direction, float knockbackDistance, bool isBurst)
     {
-        if (isDead) return;
+        if (isDead) return true;
+
+        if (!CanBeHurtBy(damage, isBurst))
+        {
+            flashColor = DeflectColor;
+            flashTimer = flashDuration;
+            OnDeflected(direction, isBurst);
+            Deflected?.Invoke();
+            return false;
+        }
 
         health -= damage;
         flashColor = isBurst ? BurstColor : Color.white;
         flashTimer = flashDuration;
         Damaged?.Invoke();
 
+        if (health <= 0 && TryStartNextPhase())
+        {
+            health = 1;
+            return true;
+        }
+
         if (health <= 0)
         {
             Die();
             Defeated?.Invoke();
-            return;
+            return true;
         }
 
         if (CanBeKnockedBack)
@@ -187,6 +212,7 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
 
         // Hanya Burst yang cukup kuat untuk membatalkan serangan musuh.
         if (isBurst) OnBurst();
+        return true;
     }
 
     // Dipanggil setiap langkah fisika selama musuh hidup dan tidak terdorong.
@@ -197,6 +223,8 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     protected abstract void OnBurst();
 
     protected abstract void OnRevive();
+
+    protected virtual void OnDeflected(float direction, bool isBurst) { }
 
     protected virtual void Push(float speed)
     {
