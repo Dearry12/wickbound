@@ -21,6 +21,7 @@ public static class GameSave
     private static string FilePath => Path.Combine(Folder, FileName);
     private static string BackupPath => FilePath + ".cadangan";
     private static string TempPath => FilePath + ".baru";
+    private static string OldLevelPath => FilePath + ".level-lama";
 
     // Nilai static tidak ikut kosong saat Play ditekan lagi di Editor, jadi dikosongkan di sini.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -54,6 +55,7 @@ public static class GameSave
     {
         try
         {
+            Data.level = SaveData.CurrentLevel;
             Directory.CreateDirectory(Folder);
             File.WriteAllText(TempPath, JsonUtility.ToJson(Data, true));
 
@@ -69,7 +71,24 @@ public static class GameSave
 
     private static SaveData Load()
     {
-        return Read(FilePath) ?? Read(BackupPath) ?? new SaveData();
+        SaveData saved = Read(FilePath) ?? Read(BackupPath) ?? new SaveData();
+        if (!saved.hasProgress || saved.level == SaveData.CurrentLevel) return saved;
+
+        // Progres dari level lama disimpan terpisah, lalu mulai dari awal. Pengaturan tetap.
+        KeepOldLevel(saved);
+        return new SaveData { volume = saved.volume };
+    }
+
+    private static void KeepOldLevel(SaveData saved)
+    {
+        try
+        {
+            if (!File.Exists(OldLevelPath)) File.WriteAllText(OldLevelPath, JsonUtility.ToJson(saved, true));
+        }
+        catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
+        {
+            Debug.LogWarning($"Simpanan lama tidak bisa disalin: {error.Message}");
+        }
     }
 
     // null kalau filenya tidak ada atau isinya rusak.

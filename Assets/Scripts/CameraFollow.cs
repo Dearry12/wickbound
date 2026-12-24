@@ -27,6 +27,18 @@ public class CameraFollow : MonoBehaviour
         transform.position = Vector3.Lerp(transform.position, Goal(), blend);
     }
 
+    // Dipanggil RoomTracker setiap Kindler masuk ke ruangan lain.
+    public void SetRoom(Vector2 center, Vector2 size)
+    {
+        roomCenter = center;
+        roomSize = size;
+    }
+
+    public void Snap()
+    {
+        transform.position = Goal();
+    }
+
     private Vector3 Goal()
     {
         float halfHeight = viewCamera.orthographicSize;

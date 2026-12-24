@@ -8,6 +8,9 @@ public class Parallax : MonoBehaviour
 
     // 1 bergerak bersama area bermain, 0.2 jauh di belakang, 1.2 di depan layar.
     [SerializeField] private float speed = 0.5f;
+
+    // Saat kamera di sini, lapisan berada tepat di posisi aslinya. Biasanya tengah ruangan.
+    [SerializeField] private float anchorX;
     [SerializeField] private float pixelsPerUnit = 32f;
 
     private float startX;
@@ -19,7 +22,7 @@ public class Parallax : MonoBehaviour
 
     private void LateUpdate()
     {
-        float x = startX + view.position.x * (1f - speed);
+        float x = startX + (view.position.x - anchorX) * (1f - speed);
 
         // Dibulatkan ke piksel utuh supaya gambar tidak bergetar.
         x = Mathf.Round(x * pixelsPerUnit) / pixelsPerUnit;

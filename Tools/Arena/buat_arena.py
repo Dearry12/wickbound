@@ -369,6 +369,16 @@ def build(m):
     a = new("patung", 1.5, 2.25, STONE)
     a.figure(REACH, m["effigy"])
 
+    # Warga yang berlutut di depan tungku, untuk lorong Beacon Crest.
+    a = new("patung_berlutut", 1.5, 1.5, STONE)
+    a.figure(KNEEL, m["effigy"])
+
+    # Cetakan lilin berbentuk tubuh yang tergantung di Moth Loft.
+    a = new("cetakan", 1, 6, STONE[:7])
+    a.chain(0, 6.2, 1.85, m["iron"], 0.2)
+    a.figure(STAND, m["wax"])
+    a.drips(0, 0.12, 0.4, m["wax"], -0.1, 0.12)
+
     # Boneka latihan: cetakan lilin di tiang kayu.
     a = new("boneka", 1.25, 1.6, WOOD + STONE[3:])
     a.rod((0, 0, 0), (0, 0, 1.0), 0.07, m["wood"])
@@ -436,7 +446,7 @@ def build(m):
         a.figure(pose, m["deep"], 0.05, -0.2, (x, 0), size * 1.15, flip)
 
     # Rantai di depan layar. Hanya dipasang di bagian atas supaya tidak menutupi pertarungan.
-    a = new("rantai", 1, 6, ["0B0D11", "120E14", "1C161F", "251D29"])
+    a = new("rantai", 1, 6, ["0B0D11", "14161B", "272C35", "3A4250"])
     a.chain(-0.1, 6.2, 1.2, m["iron2"], 0.42)
     a.rod((-0.1, 0, 1.1), (-0.1, 0, 0.75), 0.05, m["iron2"])
     a.ring((-0.02, 0, 0.5), 0.24, 0.07, m["iron2"])

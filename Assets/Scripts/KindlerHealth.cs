@@ -28,6 +28,9 @@ public class KindlerHealth : MonoBehaviour
     // Benar sejak Wax Seal terakhir pecah sampai Kindler terbentuk lagi.
     public bool IsDying { get; private set; }
 
+    // Diatur oleh ruangan tempat Kindler berada.
+    public float FallLimit { get => fallLimit; set => fallLimit = value; }
+
     private KindlerMovement movement;
     private KindlerWick wick;
     private SpriteRenderer[] sprites;

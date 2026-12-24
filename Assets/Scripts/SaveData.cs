@@ -6,6 +6,11 @@ using UnityEngine;
 [Serializable]
 public class SaveData
 {
+    // Versi tata letak level. Simpanan dari level lama menunjuk ke tempat yang sudah tidak ada.
+    // Harus 0 di sini: file lama tidak punya field ini, jadi terbaca sebagai 0.
+    public const int CurrentLevel = 1;
+    public int level;
+
     public bool hasProgress;
     public Vector2 checkpoint;
     public List<string> litBraziers = new List<string>();

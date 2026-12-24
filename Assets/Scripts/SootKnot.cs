@@ -8,6 +8,7 @@ public class SootKnot : MonoBehaviour, IStrikeTarget
 {
     [Header("Yang terjadi saat pecah")]
     [SerializeField] private GameObject[] removeOnBreak;
+    [SerializeField] private Door door;
     [SerializeField] private Light2D beacon;
     [SerializeField] private float beaconRadius = 8f;
     [SerializeField] private float beaconIntensity = 1f;
@@ -74,7 +75,7 @@ public class SootKnot : MonoBehaviour, IStrikeTarget
             return;
         }
 
-        Break();
+        Break(false);
         shards.transform.position = transform.position;
         shards.Emit(shardCount);
         Broken?.Invoke();
@@ -83,14 +84,15 @@ public class SootKnot : MonoBehaviour, IStrikeTarget
     // Sudah dipecahkan di permainan sebelumnya: jalan terbuka tanpa suara.
     public void RestoreBroken()
     {
-        Break();
+        Break(true);
     }
 
-    private void Break()
+    private void Break(bool instant)
     {
         isBroken = true;
         sprite.enabled = false;
         knotCollider.enabled = false;
+        if (door != null) door.Open(instant);
 
         foreach (GameObject item in removeOnBreak)
         {
