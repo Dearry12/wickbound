@@ -18,6 +18,9 @@ public enum TextId
     // Petunjuk di dalam level
     Rest, Ignite, StrikeNearEmber, StrikeCinder, FlashDash, FlashDashHow, LightTheLamps, TutorialHints,
 
+    Weapons, Taper, TwinSparks, LongMatch, WaxLadle, TraitTaper, TraitTwinSparks, TraitLongMatch, TraitWaxLadle,
+    StoryTwinSparks, StoryLongMatch, StoryWaxLadle,
+
     // Suara menara
     StoryMove, StoryJump, StoryDash, StoryStrike, StoryEmber, StoryRest, StoryKnot, StoryEmberThrow, StoryUpStrike,
     StoryCinder, StoryPlunge, StoryHeavy, StoryFlashDash, StoryWildfire, StoryLightsOut,
@@ -75,6 +78,19 @@ public static class GameText
         { TextId.FlashDashHow, "DASH JUST BEFORE THE BLOW" },
         { TextId.LightTheLamps, "LIGHT THE LAMPS" },
         { TextId.TutorialHints, "TUTORIAL HINTS" },
+
+        { TextId.Weapons, "WEAPONS" },
+        { TextId.Taper, "TAPER" },
+        { TextId.TwinSparks, "TWIN SPARKS" },
+        { TextId.LongMatch, "LONG MATCH" },
+        { TextId.WaxLadle, "WAX LADLE" },
+        { TextId.TraitTaper, "One steady flame. It does what you ask." },
+        { TextId.TraitTwinSparks, "Very fast. A Dash leaves two small embers." },
+        { TextId.TraitLongMatch, "Long and narrow. Its Burst runs straight ahead." },
+        { TextId.TraitWaxLadle, "Slow and wide. Its wax pulls embers to enemies." },
+        { TextId.StoryTwinSparks, "Two small flames, for two small hands." },
+        { TextId.StoryLongMatch, "Made to burn once. It waited for you." },
+        { TextId.StoryWaxLadle, "It poured the molds that hang below." },
 
         { TextId.StoryMove, "A drop of wax refuses to stay down." },
         { TextId.StoryJump, "The way out is up." },

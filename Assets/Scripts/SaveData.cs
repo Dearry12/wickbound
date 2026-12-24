@@ -16,6 +16,8 @@ public class SaveData
     public List<string> litBraziers = new List<string>();
     public List<string> brokenKnots = new List<string>();
     public bool bossDefeated;
+    public List<string> weapons = new List<string>(); // kosong di simpanan lama: hanya Taper
+    public string weapon = "";                        // yang sedang dipegang
     public List<string> lessons = new List<string>(); // yang sudah pernah diajarkan, lihat LessonLog
 
     // Pengaturan, bukan progres: tetap sama saat memulai permainan baru.

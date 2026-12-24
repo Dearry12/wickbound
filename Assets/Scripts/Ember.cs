@@ -20,9 +20,13 @@ public class Ember : MonoBehaviour
     [SerializeField] private float frameTime = 0.09f;
     [SerializeField] private float groundReach = 1.5f;
     [SerializeField] private LayerMask groundLayer;
+    [SerializeField] private CombatTuning tuning;
 
     // Bara putih panas dari Flash Dash: meledak lebih kuat dan bertahan lebih lama.
     public bool IsHot { get; private set; }
+
+    // Bara kecil dari Twin Sparks: ledakannya lebih lemah.
+    public bool IsSmall { get; private set; }
 
     private float age;
 
@@ -61,6 +65,16 @@ public class Ember : MonoBehaviour
         carrierOffset = transform.position - enemy.transform.position;
     }
 
+    // Musuh yang terlapisi lilin menarik bara di dekatnya.
+    private void StickToWax()
+    {
+        Enemy enemy = Enemy.FindCoated(transform.position, tuning.coatRadius);
+        if (enemy == null) return;
+
+        StickTo(enemy);
+        flame.transform.localPosition = Vector3.zero; // apinya di badan musuh, bukan di lantai
+    }
+
     private void FollowCarrier()
     {
         if (!carrier.IsDefeated)
@@ -95,6 +109,7 @@ public class Ember : MonoBehaviour
         }
 
         if (carrier != null) FollowCarrier();
+        else StickToWax();
         ShowFlame();
     }
 
@@ -102,10 +117,15 @@ public class Ember : MonoBehaviour
     private void ShowFlame()
     {
         float left = 1f - age / lifetime;
-        Sprite[] frames = left > 0.6f ? large : left > 0.3f ? medium : small;
+        Sprite[] frames = left > 0.6f && !IsSmall ? large : left > 0.3f ? medium : small;
         if (IsHot && left > 0.3f) frames = hot;
 
         flame.sprite = frames[(int)(age / frameTime) % frames.Length];
+    }
+
+    public void MakeSmall()
+    {
+        IsSmall = true;
     }
 
     public void MakeHot(float hotLifetime)

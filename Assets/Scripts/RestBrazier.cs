@@ -17,6 +17,9 @@ public class RestBrazier : MonoBehaviour
     [SerializeField] private PowerIntro intro;
     [SerializeField] private int introLine; // petunjuk tombol di PowerMoment
 
+    [Header("Pilihan senjata")]
+    [SerializeField] private WeaponChoice choice; // boleh kosong
+
     [Header("Cahaya")]
     [SerializeField] private float litRadius = 6f;
     [SerializeField] private float litIntensity = 1f;
@@ -46,15 +49,17 @@ public class RestBrazier : MonoBehaviour
             SetFire(Mathf.Clamp(lightTimer / lightUpTime, 0f, 1f));
         }
 
-        prompt.Show(PlayerIsNear && !PowerMoment.IsShowing);
+        prompt.Show(PlayerIsNear && !PowerMoment.IsShowing && !KindlerInput.IsWatching);
 
         if (!PlayerIsNear || !KindlerInput.InteractPressed) return;
 
         bool isNew = teachesSkill && !skills.Has(skill);
+        bool wasLit = isLit;
         isLit = true;
         Teach();
         target.Rest(target.transform.position);
         if (isNew && moment != null) moment.Play(intro, transform.position, introLine);
+        else if (wasLit && choice != null) choice.Open();
     }
 
     // Sudah dinyalakan di permainan sebelumnya. Kemampuannya ikut kembali, jadi simpanan

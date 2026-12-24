@@ -3,13 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Serangan Kindler. Strike di dekat bara berubah menjadi Ignition Burst.
-[RequireComponent(typeof(KindlerMovement))]
+[RequireComponent(typeof(KindlerMovement), typeof(KindlerWeapons))]
 public class KindlerStrike : MonoBehaviour
 {
     [Header("Strike")]
-    [SerializeField] private Vector2 hitboxSize = new Vector2(1.4f, 1.2f);
-    [SerializeField] private float hitboxOffset = 1f;
-    [SerializeField] private float cooldown = 0.26f;
     [SerializeField] private LayerMask enemyLayer;
     [SerializeField] private CombatTuning tuning;
 
@@ -38,6 +35,7 @@ public class KindlerStrike : MonoBehaviour
     public bool IsUpward { get; private set; }
     public float ChargeTime { get; private set; }
 
+    private KindlerWeapons weapons;
     private KindlerMovement movement;
     private KindlerHealth health;
     private KindlerWick wick;
@@ -49,6 +47,7 @@ public class KindlerStrike : MonoBehaviour
 
     private void Awake()
     {
+        weapons = GetComponent<KindlerWeapons>();
         movement = GetComponent<KindlerMovement>();
         health = GetComponent<KindlerHealth>();
         wick = GetComponent<KindlerWick>();
@@ -85,8 +84,9 @@ public class KindlerStrike : MonoBehaviour
         ComboStep = Time.time - lastStrikeTime < comboReset ? (ComboStep + 1) % ComboLength : 0;
         bool isThird = ComboStep == ComboLength - 1;
         IsHeavy = false;
-        if (isThird) Strike(tuning.strikeDamage, tuning.thirdStrikeKnockback, tuning.thirdStrikeReach);
-        else Strike(tuning.strikeDamage, tuning.strikeKnockback, 0f);
+        int damage = weapons.Current.comboDamage[ComboStep];
+        if (isThird) Strike(damage, tuning.thirdStrikeKnockback, tuning.thirdStrikeReach);
+        else Strike(damage, tuning.strikeKnockback, 0f);
     }
 
     private void UpdateCharge()
@@ -107,7 +107,7 @@ public class KindlerStrike : MonoBehaviour
 
         ComboStep = ComboLength - 1; // Memakai tebasan paling berat.
         IsHeavy = true;
-        Strike(tuning.heavyDamage, tuning.heavyKnockback, tuning.heavyReach);
+        Strike(weapons.Current.heavyDamage, tuning.heavyKnockback, tuning.heavyReach);
     }
 
     private void CancelCharge()
@@ -119,12 +119,14 @@ public class KindlerStrike : MonoBehaviour
     // extraReach: seberapa jauh hitbox diperpanjang ke depan. Strike ke atas tidak berubah.
     private void Strike(int damage, float knockback, float extraReach)
     {
-        nextStrikeTime = Time.time + cooldown;
+        WeaponData weapon = weapons.Current;
+        nextStrikeTime = Time.time + weapon.cooldown;
         lastStrikeTime = Time.time;
         IsUpward = KindlerInput.UpHeld;
 
-        Vector2 center = HitboxCenter();
-        Vector2 size = IsUpward ? new Vector2(hitboxSize.y, hitboxSize.x) : hitboxSize;
+        Vector2 aim = IsUpward ? Vector2.up : Vector2.right * movement.Facing;
+        Vector2 center = (Vector2)transform.position + aim * weapon.hitboxOffset;
+        Vector2 size = IsUpward ? new Vector2(weapon.hitboxSize.y, weapon.hitboxSize.x) : weapon.hitboxSize;
         if (!IsUpward)
         {
             size.x += extraReach;
@@ -147,12 +149,13 @@ public class KindlerStrike : MonoBehaviour
         foreach (Collider2D hit in targets)
         {
             // Musuh di sekitar bara sudah ditangani ledakannya.
-            if (burning != null && hit != burning && IsInBlast(hit, blast)) continue;
+            if (burning != null && hit != burning && ignition.IsInBlast(hit, blast, movement.Facing)) continue;
 
             bool isBurst = hit == burning;
             Vector2 contact = hit.ClosestPoint(transform.position);
             bool worked = isBurst || hit.GetComponent<IStrikeTarget>().TakeHit(damage, movement.Facing, knockback, false, kind);
             anyWorked |= worked;
+            if (weapon.coatTime > 0f && hit.TryGetComponent(out Enemy enemy)) enemy.Coat(weapon.coatTime);
 
             if (worked) Hit?.Invoke(contact, isBurst);
             else Blocked?.Invoke(contact);
@@ -185,12 +188,6 @@ public class KindlerStrike : MonoBehaviour
         return burning;
     }
 
-    // Sama dengan cara Ignition mencari musuh: jarak ke tepi badannya.
-    private bool IsInBlast(Collider2D hit, Vector2 blast)
-    {
-        return Vector2.Distance(hit.ClosestPoint(blast), blast) <= tuning.splashRadius;
-    }
-
     private static void PlayFeel(bool hitSomething, bool burst)
     {
         if (!hitSomething || CombatFeel.Instance == null) return;
@@ -199,17 +196,13 @@ public class KindlerStrike : MonoBehaviour
         else CombatFeel.Instance.PlayStrike();
     }
 
-    private Vector2 HitboxCenter()
-    {
-        Vector2 aim = IsUpward ? Vector2.up : Vector2.right * movement.Facing;
-        return (Vector2)transform.position + aim * hitboxOffset;
-    }
-
     // Kotak merah di Scene view, hanya untuk membantu tuning.
     private void OnDrawGizmosSelected()
     {
-        float facing = movement != null ? movement.Facing : 1f;
+        if (weapons == null || weapons.Current == null) return;
+
+        WeaponData weapon = weapons.Current;
         Gizmos.color = Color.red;
-        Gizmos.DrawWireCube((Vector2)transform.position + Vector2.right * (facing * hitboxOffset), hitboxSize);
+        Gizmos.DrawWireCube((Vector2)transform.position + Vector2.right * (movement.Facing * weapon.hitboxOffset), weapon.hitboxSize);
     }
 }

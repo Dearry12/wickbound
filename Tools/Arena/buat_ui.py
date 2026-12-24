@@ -263,3 +263,38 @@ for i, rows in enumerate(FONT.values()):
             if on == "1":
                 c.dot(8 * i + x, j, "FFFFFF")
 c.save(UI / "font_wickbound_8x10.png")
+
+# ---------- Senjata: digambar ulang dua kali lebih besar dari gambar yang dipegang Kindler ----------
+def read_png(path):
+    """Membaca PNG RGBA 8-bit menjadi baris piksel."""
+    data, at, packed = path.read_bytes(), 8, b""
+    while at < len(data):
+        size, = struct.unpack(">I", data[at:at + 4])
+        kind, body = data[at + 4:at + 8], data[at + 8:at + 8 + size]
+        at += 12 + size
+        if kind == b"IHDR":
+            w, h = struct.unpack(">II", body[:8])
+        if kind == b"IDAT":
+            packed += body
+    raw, line, rows = zlib.decompress(packed), bytearray(w * 4), []
+    for y in range(h):
+        kind, row = raw[y * (w * 4 + 1)], bytearray(raw[y * (w * 4 + 1) + 1:(y + 1) * (w * 4 + 1)])
+        for i in range(w * 4):
+            left, up, corner = (row[i - 4] if i > 3 else 0), line[i], (line[i - 4] if i > 3 else 0)
+            guess = left + up - corner
+            near = min((abs(guess - left), 0, left), (abs(guess - up), 1, up), (abs(guess - corner), 2, corner))[2]
+            row[i] = (row[i] + [0, left, up, (left + up) // 2, near][kind]) & 255
+        line = row
+        rows.append([tuple(row[x * 4:x * 4 + 4]) for x in range(w)])
+    return rows
+
+
+sheet = read_png(Path("Assets/Kindler/weapons_4x32.png"))
+for i, name in enumerate(["taper", "long_match", "twin_sparks", "wax_ladle"]):
+    cell = [row[i * 32:(i + 1) * 32] for row in sheet]
+    ys = [y for y, row in enumerate(cell) if any(p[3] for p in row)]
+    xs = [x for x in range(32) if any(row[x][3] for row in cell)]
+    cell = [row[min(xs):max(xs) + 1] for row in cell[min(ys):max(ys) + 1]]
+    big = Canvas(len(cell[0]) * 2, len(cell) * 2)
+    big.px = [[p for p in row for _ in (0, 1)] for row in cell for _ in (0, 1)]
+    big.save(UI / f"momen_{name}.png")

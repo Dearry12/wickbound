@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5b5f7c13eb9547baaee4a16a9767307, type: 3}
+  m_Name: Taper
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  kind: 0
+  title: 43
+  trait: 47
+  inHand: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
+  picture: {fileID: 21300000, guid: 1819f62c442e14e68b7591a8dc10b103, type: 3}
+  slash: slash
+  hitboxSize: {x: 1.4, y: 1.2}
+  hitboxOffset: 1
+  cooldown: 0.26
+  comboDamage: 010000000100000001000000i
+  heavyDamage: 3
+  leavesTwoEmbers: 0
+  burstLine: 0
+  coatTime: 0

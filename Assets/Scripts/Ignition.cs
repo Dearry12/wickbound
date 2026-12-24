@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Meledakkan bara: musuh utama, musuh di sekitarnya, lalu bara lain yang cukup dekat.
-[RequireComponent(typeof(KindlerMovement), typeof(KindlerWick))]
+[RequireComponent(typeof(KindlerMovement), typeof(KindlerWick), typeof(KindlerWeapons))]
 public class Ignition : MonoBehaviour
 {
     [SerializeField] private CombatTuning tuning;
@@ -13,16 +13,21 @@ public class Ignition : MonoBehaviour
     // Ledakan utama: titik tengah, dan true kalau baranya putih panas. Didengarkan oleh efek.
     public event Action<Vector2, bool> Exploded;
 
+    // Ledakan yang menjalar lurus: titik awal, arah, dan panjangnya. Didengarkan oleh efek.
+    public event Action<Vector2, float, float> LineExploded;
+
     // Ledakan susulan. Didengarkan oleh efek dan suara.
     public event Action<Vector2> ChainExploded;
 
     private KindlerMovement movement;
     private KindlerWick wick;
+    private KindlerWeapons weapons;
 
     private void Awake()
     {
         movement = GetComponent<KindlerMovement>();
         wick = GetComponent<KindlerWick>();
+        weapons = GetComponent<KindlerWeapons>();
     }
 
     // main: musuh yang dipukul. direction: arah Strike, bukan arah dari pusat ledakan,
@@ -30,13 +35,19 @@ public class Ignition : MonoBehaviour
     public void Explode(Ember ember, IStrikeTarget main, float direction)
     {
         Vector2 center = ember.transform.position;
-        int damage = ember.IsHot ? tuning.hotBurstDamage : tuning.burstDamage;
+        float line = weapons.Current.burstLine;
+        int damage = ember.IsHot ? tuning.hotBurstDamage : ember.IsSmall ? tuning.smallBurstDamage : tuning.burstDamage;
         ember.Extinguish();
 
         main.TakeHit(damage, direction, tuning.burstKnockback, true);
-        HitAround(center, tuning.splashDamage, direction, main);
-        wick.Model.GainBurst();
+        if (line > 0f) HitAll(FindInLine(center, direction, line), tuning.splashDamage, direction, main);
+        else HitAround(center, tuning.splashDamage, direction, main);
+
+        if (ember.IsSmall) wick.Model.Warm(tuning.smallBurstWick);
+        else wick.Model.GainBurst();
+
         Exploded?.Invoke(center, ember.IsHot);
+        if (line > 0f) LineExploded?.Invoke(center, direction, line);
 
         if (tuning.airBurstRestoresDash && !movement.IsGrounded) movement.RestoreDash();
 
@@ -89,7 +100,26 @@ public class Ignition : MonoBehaviour
 
     private void HitAround(Vector2 center, int damage, float direction, IStrikeTarget except)
     {
-        foreach (Collider2D hit in Physics2D.OverlapCircleAll(center, tuning.splashRadius, enemyLayer))
+        HitAll(Physics2D.OverlapCircleAll(center, tuning.splashRadius, enemyLayer), damage, direction, except);
+    }
+
+    private Collider2D[] FindInLine(Vector2 center, float direction, float length)
+    {
+        Vector2 middle = center + Vector2.right * (direction * length * 0.5f);
+        return Physics2D.OverlapBoxAll(middle, new Vector2(length, tuning.lineHeight), 0f, enemyLayer);
+    }
+
+    // Dipakai Strike: musuh yang akan kena ledakannya tidak dipukul dua kali.
+    public bool IsInBlast(Collider2D hit, Vector2 center, float direction)
+    {
+        float line = weapons.Current.burstLine;
+        if (line > 0f) return Array.IndexOf(FindInLine(center, direction, line), hit) >= 0;
+        return Vector2.Distance(hit.ClosestPoint(center), center) <= tuning.splashRadius;
+    }
+
+    private void HitAll(Collider2D[] hits, int damage, float direction, IStrikeTarget except)
+    {
+        foreach (Collider2D hit in hits)
         {
             if (!hit.TryGetComponent(out IStrikeTarget target) || target == except) continue;
             target.TakeHit(damage, direction, tuning.burstKnockback, true);

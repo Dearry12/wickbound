@@ -179,6 +179,61 @@ def _(f, k, N):
     if k >= 1: crescent(f, k - 1, N - 3, 2.0, -.9, 90, 7, 9, squash=.82, tilt=-.1, hot=.2)
     Sparks(9, 16, (-.8, .7), (6, 11), (5, 9), start=2, r0=84).draw(f, k)
 
+def thrust(f, k, N, L, thick, seed, y0=0.0, x0=8.0, ramp=FIRE):
+    """Tusukan lurus: ujungnya melesat dalam dua frame, lalu ekornya terkikis ke depan."""
+    head = x0 + (L - x0) * [.75, 1.0][min(k, 1)]; life = max(0, (k - 1) / (N - 1))
+    tail = x0 + (L - x0) * ease(life * .8) * .85
+    u = np.clip((f.x - tail) / max(head - tail, 1), 0, 1); y = f.y - y0
+    n = NZ[seed % 4].fbm(f.x / 9 - k * .7 + seed, y / 3, k * .4)
+    w = thick * u ** .7 * np.clip((1 - u) * 5, 0, 1) ** .6 * (1 - life * .5)       # paling tebal dekat ujung
+    val = 1 - np.abs(y) / np.maximum(w, .01) - n * (.2 + life * .9)
+    f.paint(np.where((f.x >= tail) & (f.x <= head) & (w > .4), val, -1), ramp, [.02, .14, .32, .5, .66 + life * .3])
+
+# ---- Senjata lain. Taper memakai slash_*. ----
+@fx("twin_1", 80, 80, 28, 38, 5, note="Twin Sparks 1: goresan pendek")
+def _(f, k, N): crescent(f, k, N, 1.3, -.7, 36, 8, 4, squash=.7, tilt=-.15)
+
+@fx("twin_2", 80, 80, 28, 38, 5, note="Twin Sparks 2: tangan yang lain")
+def _(f, k, N): crescent(f, k, N, -1.2, .8, 38, 8, 7, squash=.6, tilt=.2)
+
+@fx("twin_3", 96, 96, 34, 46, 7, note="Twin Sparks 3: dua goresan bersilang")
+def _(f, k, N):
+    crescent(f, k, N - 1, 1.4, -.8, 44, 9, 2, squash=.72, tilt=-.2)
+    if k >= 1: crescent(f, k - 1, N - 1, -1.4, .9, 42, 8, 5, squash=.72, tilt=.2, hot=.6)
+    Sparks(21, 6, (-.6, .6), (4, 8), (3, 6), start=2, r0=44).draw(f, k)
+
+@fx("match_1", 128, 48, 28, 22, 6, note="Long Match 1: tusukan")
+def _(f, k, N): thrust(f, k, N, 84, 6, 1)
+
+@fx("match_2", 128, 48, 28, 22, 6, note="Long Match 2: tusukan sedikit naik")
+def _(f, k, N): thrust(f, k, N, 84, 6, 6, y0=4)
+
+@fx("match_3", 160, 72, 32, 34, 8, note="Long Match 3: tusukan panjang")
+def _(f, k, N):
+    thrust(f, k, N, 100, 10, 3)
+    if k >= 1: thrust(f, k - 1, N - 2, 108, 3, 8, y0=8); thrust(f, k - 1, N - 2, 108, 3, 5, y0=-8)
+    Sparks(23, 8, (-.4, .4), (5, 10), (4, 7), start=1, r0=8, at=(92, 0)).draw(f, k)
+
+def wax(f, k, seed, n, at, start=2):
+    """Tetes lilin: lebih lambat dan lebih berat dari percikan."""
+    Sparks(seed, n, (-.3, 1.2), (3, 6), (6, 11), grav=.6, drag=.9, start=start, r0=8, at=at, ramp=FIRE[1:4]).draw(f, k)
+
+@fx("ladle_1", 128, 128, 44, 60, 8, note="Wax Ladle 1: ayunan lebar ke bawah")
+def _(f, k, N): crescent(f, k, N, 2.1, -.95, 58, 22, 2, squash=.95, tilt=-.1); wax(f, k, 31, 6, (44, -8))
+
+@fx("ladle_2", 128, 128, 44, 60, 8, note="Wax Ladle 2: ayunan lebar ke atas")
+def _(f, k, N): crescent(f, k, N, -1.5, 1.5, 58, 21, 5, squash=.9, tilt=.12); wax(f, k, 32, 6, (44, 10))
+
+@fx("ladle_3", 160, 144, 56, 66, 10, note="Wax Ladle 3: hantaman yang menyiram lilin")
+def _(f, k, N):
+    crescent(f, k, N, 2.5, -1.0, 70, 30, 7, squash=.9, tilt=-.1)
+    wax(f, k, 33, 14, (56, -6), start=1)
+
+@fx("coat", 64, 64, 32, 32, 8, note="Lilin menempel di badan musuh")
+def _(f, k, N):
+    if k < 2: splat(f, [14, 20][k], 9 + k, ramp=FIRE[:4], n=8, core=.5)
+    wax(f, k, 34, 9, (0, 4), start=1)
+
 @fx("charge", 80, 80, 40, 40, 15, note="Heavy Strike ditahan 0,5 detik, lalu ulangi 3 frame terakhir")
 def _(f, k, N):
     g = np.random.default_rng(4); u = min(k / 11, 1)

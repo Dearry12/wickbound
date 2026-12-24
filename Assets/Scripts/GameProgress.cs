@@ -11,22 +11,30 @@ public class GameProgress : MonoBehaviour
     [SerializeField] private SootKnot[] knots;
     [SerializeField] private RestBrazier[] braziers;
 
+    private KindlerWeapons weapons;
+
     // Start, bukan Awake: semua objek dunia sudah siap.
     private void Start()
     {
         if (!GameSave.IsTracking) return;
+
+        weapons = player.GetComponent<KindlerWeapons>();
 
         Restore();
 
         // Mendengarkan setelah Restore, supaya pemulihan tidak dianggap kemajuan baru.
         player.Rested += OnRested;
         boss.Defeated += Save;
+        weapons.Changed += Save;
         foreach (SootKnot knot in knots) knot.Broken += Save;
     }
 
     private void OnDestroy()
     {
+        if (weapons == null) return; // tidak pernah mendengarkan
+
         player.Rested -= OnRested;
+        weapons.Changed -= Save;
         boss.Defeated -= Save;
         foreach (SootKnot knot in knots) knot.Broken -= Save;
     }
@@ -46,6 +54,7 @@ public class GameProgress : MonoBehaviour
             if (data.litBraziers.Contains(brazier.name)) brazier.RestoreLit();
         }
 
+        weapons.Restore(data.weapons, data.weapon);
         if (data.bossDefeated) boss.RestoreDefeated();
 
         // Belum pernah beristirahat: tetap mulai dari awal level.
@@ -63,6 +72,10 @@ public class GameProgress : MonoBehaviour
         SaveData data = GameSave.Data;
         data.hasProgress = true;
         data.bossDefeated = boss.IsDefeated;
+
+        data.weapon = weapons.Current.kind.ToString();
+        data.weapons.Clear();
+        foreach (WeaponData owned in weapons.Owned) data.weapons.Add(owned.kind.ToString());
 
         data.brokenKnots.Clear();
         foreach (SootKnot knot in knots)

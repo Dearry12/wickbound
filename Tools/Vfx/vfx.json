@@ -601,6 +601,206 @@
    ],
    "seconds": 0.4,
    "note": "Semua api arena padam: gelombang dingin dari tudung"
+  },
+  "twin_1": {
+   "file": "fx_twin_1.png",
+   "cell": [
+    80,
+    80
+   ],
+   "frames": 5,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    28,
+    38
+   ],
+   "pivot": [
+    0.35,
+    0.475
+   ],
+   "seconds": 0.167,
+   "note": "Twin Sparks 1: goresan pendek"
+  },
+  "twin_2": {
+   "file": "fx_twin_2.png",
+   "cell": [
+    80,
+    80
+   ],
+   "frames": 5,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    28,
+    38
+   ],
+   "pivot": [
+    0.35,
+    0.475
+   ],
+   "seconds": 0.167,
+   "note": "Twin Sparks 2: tangan yang lain"
+  },
+  "twin_3": {
+   "file": "fx_twin_3.png",
+   "cell": [
+    96,
+    96
+   ],
+   "frames": 7,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    34,
+    46
+   ],
+   "pivot": [
+    0.35417,
+    0.47917
+   ],
+   "seconds": 0.233,
+   "note": "Twin Sparks 3: dua goresan bersilang"
+  },
+  "match_1": {
+   "file": "fx_match_1.png",
+   "cell": [
+    128,
+    48
+   ],
+   "frames": 6,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    28,
+    22
+   ],
+   "pivot": [
+    0.21875,
+    0.45833
+   ],
+   "seconds": 0.2,
+   "note": "Long Match 1: tusukan"
+  },
+  "match_2": {
+   "file": "fx_match_2.png",
+   "cell": [
+    128,
+    48
+   ],
+   "frames": 6,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    28,
+    22
+   ],
+   "pivot": [
+    0.21875,
+    0.45833
+   ],
+   "seconds": 0.2,
+   "note": "Long Match 2: tusukan sedikit naik"
+  },
+  "match_3": {
+   "file": "fx_match_3.png",
+   "cell": [
+    160,
+    72
+   ],
+   "frames": 8,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    32,
+    34
+   ],
+   "pivot": [
+    0.2,
+    0.47222
+   ],
+   "seconds": 0.267,
+   "note": "Long Match 3: tusukan panjang"
+  },
+  "ladle_1": {
+   "file": "fx_ladle_1.png",
+   "cell": [
+    128,
+    128
+   ],
+   "frames": 8,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    44,
+    60
+   ],
+   "pivot": [
+    0.34375,
+    0.46875
+   ],
+   "seconds": 0.267,
+   "note": "Wax Ladle 1: ayunan lebar ke bawah"
+  },
+  "ladle_2": {
+   "file": "fx_ladle_2.png",
+   "cell": [
+    128,
+    128
+   ],
+   "frames": 8,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    44,
+    60
+   ],
+   "pivot": [
+    0.34375,
+    0.46875
+   ],
+   "seconds": 0.267,
+   "note": "Wax Ladle 2: ayunan lebar ke atas"
+  },
+  "ladle_3": {
+   "file": "fx_ladle_3.png",
+   "cell": [
+    160,
+    144
+   ],
+   "frames": 10,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    56,
+    66
+   ],
+   "pivot": [
+    0.35,
+    0.45833
+   ],
+   "seconds": 0.333,
+   "note": "Wax Ladle 3: hantaman yang menyiram lilin"
+  },
+  "coat": {
+   "file": "fx_coat.png",
+   "cell": [
+    64,
+    64
+   ],
+   "frames": 8,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    32,
+    32
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "seconds": 0.267,
+   "note": "Lilin menempel di badan musuh"
   }
  }
 }

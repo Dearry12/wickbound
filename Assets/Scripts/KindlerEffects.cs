@@ -24,10 +24,14 @@ public class KindlerEffects : MonoBehaviour
     [SerializeField] private float groundReach = 1f;
     [SerializeField] private LayerMask groundLayer;
 
+    [Header("Burst lurus")]
+    [SerializeField] private float lineEffectGap = 1.6f;
+
     [Header("Pukulan yang memantul")]
     [SerializeField] private Color blockedColor = new Color(0.42f, 0.55f, 0.80f);
 
     private KindlerStrike strike;
+    private KindlerWeapons weapons;
     private Ignition ignition;
     private KindlerPlunge plunge;
     private KindlerSkills skills;
@@ -43,6 +47,7 @@ public class KindlerEffects : MonoBehaviour
     private void Awake()
     {
         strike = player.GetComponent<KindlerStrike>();
+        weapons = player.GetComponent<KindlerWeapons>();
         ignition = player.GetComponent<Ignition>();
         plunge = player.GetComponent<KindlerPlunge>();
         skills = player.GetComponent<KindlerSkills>();
@@ -56,6 +61,7 @@ public class KindlerEffects : MonoBehaviour
         strike.Blocked += OnBlocked;
         strike.Struck += OnStruck;
         ignition.Exploded += OnExploded;
+        ignition.LineExploded += OnLineExploded;
         ignition.ChainExploded += OnChainExploded;
         plunge.Bounced += OnBounced;
         plunge.EmberHopped += OnEmberHopped;
@@ -72,6 +78,7 @@ public class KindlerEffects : MonoBehaviour
         strike.Blocked -= OnBlocked;
         strike.Struck -= OnStruck;
         ignition.Exploded -= OnExploded;
+        ignition.LineExploded -= OnLineExploded;
         ignition.ChainExploded -= OnChainExploded;
         plunge.Bounced -= OnBounced;
         plunge.EmberHopped -= OnEmberHopped;
@@ -111,14 +118,17 @@ public class KindlerEffects : MonoBehaviour
 
     private void OnStruck(bool hitSomething)
     {
-        string slash = strike.IsUpward ? "slash_up" : strike.IsHeavy ? "slash_heavy" : "slash_" + (strike.ComboStep + 1);
+        string slash = strike.IsUpward ? "slash_up" : strike.IsHeavy ? "slash_heavy" : weapons.Current.slash + "_" + (strike.ComboStep + 1);
         EffectPlayer.Play(slash, player.transform.position, player.Facing, player.transform);
     }
 
     // Burst punya gambar ledakannya sendiri.
     private void OnHit(Vector2 position, bool isBurst)
     {
-        if (!isBurst) EffectPlayer.Play("hit", position, player.Facing);
+        if (isBurst) return;
+
+        EffectPlayer.Play("hit", position, player.Facing);
+        if (weapons.Current.coatTime > 0f) EffectPlayer.Play("coat", position, player.Facing);
     }
 
     // Percikan yang sama, tetapi dingin: pukulannya tidak mempan.
@@ -132,6 +142,15 @@ public class KindlerEffects : MonoBehaviour
     {
         EffectPlayer.Play(isHot ? "burst_hot" : "burst", position);
         Release(burstAsh, position, burstAshCount);
+    }
+
+    // Ledakan kecil berjajar ke depan.
+    private void OnLineExploded(Vector2 start, float direction, float length)
+    {
+        for (float distance = lineEffectGap; distance <= length; distance += lineEffectGap)
+        {
+            EffectPlayer.Play("burst_chain", start + Vector2.right * (direction * distance));
+        }
     }
 
     private void OnChainExploded(Vector2 position)

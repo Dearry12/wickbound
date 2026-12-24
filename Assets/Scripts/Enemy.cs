@@ -25,6 +25,9 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     private static readonly Color DangerTint = new Color(0.85f, 0.87f, 0.89f);
     private static readonly Color OpenTint = new Color(0.42f, 0.48f, 0.55f, 0.25f);
 
+    // Lapisan lilin dari Wax Ladle.
+    private static readonly Color WaxTint = new Color(0.96f, 0.72f, 0.38f, 0.35f);
+
     // Giliran menyerang: hanya satu musuh yang boleh bersiap menyerang pada satu waktu,
     // lalu ada jeda singkat sebelum musuh berikutnya boleh mulai.
     private const float AttackGap = 0.5f;
@@ -50,6 +53,7 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     private float knockbackSpeed;
     private float flashTimer;
     private Color flashColor;
+    private float coatTimer;
 
     // Didengarkan oleh suara: mulai aba-aba, lalu mulai menyerang.
     public event Action Telegraphed;
@@ -87,7 +91,8 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
 
     public Color FlashTint(float strength)
     {
-        if (flashTimer <= 0f) return PoseTint;
+        // Aba-aba serangan lebih penting daripada lapisan lilin.
+        if (flashTimer <= 0f) return coatTimer > 0f && PoseTint.a <= 0f ? WaxTint : PoseTint;
         return new Color(flashColor.r, flashColor.g, flashColor.b, strength);
     }
 
@@ -160,6 +165,31 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
         return false;
     }
 
+    public void Coat(float seconds)
+    {
+        coatTimer = seconds;
+    }
+
+    // Musuh berlapis lilin yang badannya paling dekat dengan titik ini, atau null.
+    public static Enemy FindCoated(Vector2 point, float radius)
+    {
+        Enemy nearest = null;
+        float nearestDistance = radius;
+
+        foreach (Enemy enemy in all)
+        {
+            if (enemy.isDead || enemy.coatTimer <= 0f) continue;
+
+            float distance = Vector2.Distance(enemy.box.ClosestPoint(point), point);
+            if (distance > nearestDistance) continue;
+
+            nearest = enemy;
+            nearestDistance = distance;
+        }
+
+        return nearest;
+    }
+
     // Ada musuh yang sedang ancang-ancang atau menyerang.
     public static bool AnyStriking
     {
@@ -221,6 +251,7 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     private void Update()
     {
         flashTimer -= Time.deltaTime;
+        coatTimer -= Time.deltaTime;
         if (isDead) return;
 
         if (!hasVisual) sprite.color = flashTimer > 0f ? flashColor : StateColor();
@@ -370,6 +401,7 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
         isDead = false;
         health = maxHealth;
         flashTimer = 0f;
+        coatTimer = 0f;
         knockbackTimer = 0f;
         transform.position = startPosition;
         body.simulated = true;

@@ -12,18 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99453913070154525b03fb5b75009c3b, type: 3}
   m_Name: CombatTuning
   m_EditorClassIdentifier: Assembly-CSharp::CombatTuning
-  strikeDamage: 1
   strikeKnockback: 0.4
   thirdStrikeKnockback: 2
+  thirdStrikeReach: 0.4
   heavyChargeTime: 0.5
-  heavyDamage: 3
   heavyKnockback: 3
+  heavyReach: 0.8
   igniteRadius: 1.5
   burstDamage: 4
   burstKnockback: 3
   splashDamage: 2
   splashRadius: 2.5
   airBurstRestoresDash: 1
+  smallBurstDamage: 2
+  smallBurstWick: 20
+  lineHeight: 1.6
+  coatRadius: 1.5
   chainRadius: 3
   chainDelay: 0.1
   chainDamage: 2
@@ -41,3 +45,14 @@ MonoBehaviour:
   plungeCooldown: 0.4
   emberHopReach: 0.9
   emberHopHeight: 4
+  throwCost: 20
+  throwCooldown: 1
+  throwDistance: 5
+  throwSpeed: 12
+  throwLift: 6.1
+  throwGravity: 37
+  wildfireMinWick: 70
+  wildfireDamage: 2
+  wildfireKnockback: 3
+  wildfireReach: 6
+  wildfireHeight: 2.2

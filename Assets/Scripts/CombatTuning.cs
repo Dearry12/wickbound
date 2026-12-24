@@ -4,15 +4,14 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Wickbound/Combat Tuning")]
 public class CombatTuning : ScriptableObject
 {
+    // Kerusakan, jangkauan, dan jeda setiap senjata ada di WeaponData.
     [Header("Strike")]
-    public int strikeDamage = 1;
     public float strikeKnockback = 0.4f;
     public float thirdStrikeKnockback = 2f;
     public float thirdStrikeReach = 0.4f; // tambahan jangkauan ke depan, supaya sama dengan gambarnya
 
     [Header("Heavy Strike: tahan, lalu lepas")]
     public float heavyChargeTime = 0.5f;
-    public int heavyDamage = 3;
     public float heavyKnockback = 3f;
     public float heavyReach = 0.8f;
 
@@ -23,6 +22,16 @@ public class CombatTuning : ScriptableObject
     public int splashDamage = 2;
     public float splashRadius = 2.5f;
     public bool airBurstRestoresDash = true;
+
+    [Header("Bara kecil dari Twin Sparks")]
+    public int smallBurstDamage = 2;
+    public float smallBurstWick = 20f;
+
+    [Header("Burst lurus dari Long Match")]
+    public float lineHeight = 1.6f;
+
+    [Header("Lapisan lilin dari Wax Ladle")]
+    public float coatRadius = 1.5f; // bara sedekat ini menempel
 
     [Header("Chain Burst: bara lain ikut meledak")]
     public float chainRadius = 3f;

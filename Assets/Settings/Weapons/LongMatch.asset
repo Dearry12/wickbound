@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5b5f7c13eb9547baaee4a16a9767307, type: 3}
+  m_Name: LongMatch
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  kind: 2
+  title: 45
+  trait: 49
+  inHand: {fileID: -482727982996026918, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
+  picture: {fileID: 21300000, guid: d011f6794d3e04690aa95583cba0dbf3, type: 3}
+  slash: match
+  hitboxSize: {x: 2.2, y: 0.7}
+  hitboxOffset: 1.4000001
+  cooldown: 0.38
+  comboDamage: 010000000100000002000000i
+  heavyDamage: 3
+  leavesTwoEmbers: 0
+  burstLine: 4
+  coatTime: 0

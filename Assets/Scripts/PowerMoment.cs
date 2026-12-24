@@ -34,7 +34,7 @@ public class PowerMoment : MonoBehaviour
     [Header("Tampilan")]
     [SerializeField] private float floatHeight = 1.8f;
     [SerializeField] private float dimStrength = 0.7f;
-    [SerializeField] private Color flashColor = new Color(1f, 0.85f, 0.55f, 0.55f);
+    [SerializeField] private Color flashColor = new Color(1f, 0.85f, 0.55f, 0.35f);
 
     // Tirai gelap: di atas dunia, tetapi di bawah Kindler dan apinya.
     private const int DimOrder = 7;
@@ -53,6 +53,7 @@ public class PowerMoment : MonoBehaviour
     private float dimAlpha;
     private float flashAlpha;
     private Vector2 itemStart;
+    private Vector2 textPlace;
     private bool isPlaying;
     private bool isPulling;
     private bool isRevealed;
@@ -63,9 +64,12 @@ public class PowerMoment : MonoBehaviour
 
     public bool IsPlaying => isPlaying;
 
+    // Bendanya belum sampai di tangan Kindler.
+    public static bool IsReceiving { get; private set; }
+
     private void Awake()
     {
-        IsShowing = false;
+        IsShowing = IsReceiving = false;
         Sprite square = Sprite.Create(Texture2D.whiteTexture, new Rect(0f, 0f, 4f, 4f), Vector2.one * 0.5f, 4f);
         dim = CreatePart("Dim", DimOrder, square);
         flash = CreatePart("Flash", ItemOrder - 1, square);
@@ -86,7 +90,7 @@ public class PowerMoment : MonoBehaviour
     {
         End();
         time = 0f;
-        isPlaying = IsShowing = true;
+        isPlaying = IsShowing = IsReceiving = true;
         isPulling = isRevealed = false;
         itemStart = from;
         item.sprite = intro.picture;
@@ -116,8 +120,14 @@ public class PowerMoment : MonoBehaviour
         story.sprite = PixelText.Get(GameText.Get(newStory), TextLook.Story);
         textTimer = 0f;
 
+        textPlace = player.transform.position;
+    }
+
+    // Diatur setiap frame: kamera bisa masih bergerak saat namanya muncul.
+    private void PlaceText()
+    {
         float halfWidth = Mathf.Max(title.sprite.bounds.extents.x, story.sprite.bounds.extents.x);
-        Vector2 center = ScreenEdge.KeepInside(player.transform.position, halfWidth);
+        Vector2 center = ScreenEdge.KeepInside(textPlace, halfWidth);
         Place(title.transform, center + Vector2.up * 4.2f);
         Place(story.transform, center + Vector2.up * 3.6f);
         if (line != null) Place(line.transform, center + Vector2.up * 2.9f);
@@ -181,6 +191,7 @@ public class PowerMoment : MonoBehaviour
     private void Reveal()
     {
         isRevealed = true;
+        IsReceiving = false;
         StopSparks();
         flashAlpha = flashColor.a;
         textTimer = textTime;
@@ -191,7 +202,7 @@ public class PowerMoment : MonoBehaviour
     {
         if (!isPlaying) return;
 
-        isPlaying = false;
+        isPlaying = IsReceiving = false;
         StopSparks();
         item.enabled = false;
         player.IsProtected = false;
@@ -218,6 +229,7 @@ public class PowerMoment : MonoBehaviour
         var color = new Color(1f, 1f, 1f, alpha);
         title.color = story.color = color;
         title.enabled = story.enabled = alpha > 0f;
+        if (alpha > 0f) PlaceText();
         if (line != null) line.SetAlpha(GameSave.Data.hints ? alpha : 0f);
     }
 

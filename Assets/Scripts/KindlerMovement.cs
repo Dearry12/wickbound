@@ -42,6 +42,7 @@ public class KindlerMovement : MonoBehaviour
     private Rigidbody2D body;
     private BoxCollider2D box;
     private KindlerWick wick;
+    private KindlerWeapons weapons;
 
     // Input: diisi di Update, dipakai di FixedUpdate.
     private float moveInput;
@@ -57,6 +58,7 @@ public class KindlerMovement : MonoBehaviour
     private bool canDash = true;
     private bool isDashing;
     private float dashTimer;
+    private bool owesEmber; // bara kedua yang belum ditinggalkan
     private float dashCooldownTimer;
     private Vector2 dashVelocity;
     private float knockbackTimer;
@@ -77,6 +79,7 @@ public class KindlerMovement : MonoBehaviour
         body = GetComponent<Rigidbody2D>();
         box = GetComponent<BoxCollider2D>();
         wick = GetComponent<KindlerWick>();
+        weapons = GetComponent<KindlerWeapons>();
     }
 
     private void Update()
@@ -129,6 +132,12 @@ public class KindlerMovement : MonoBehaviour
             if (dashTimer > TimerEpsilon)
             {
                 dashTimer -= Time.fixedDeltaTime;
+                if (owesEmber && dashTimer <= dashDuration * 0.5f)
+                {
+                    owesEmber = false;
+                    LeaveEmber(false, true);
+                }
+
                 body.gravityScale = 0f;
                 body.linearVelocity = dashVelocity;
                 return; // Selama Dash, lari dan lompat tidak diproses.
@@ -219,17 +228,23 @@ public class KindlerMovement : MonoBehaviour
         dashCooldownTimer = dashDuration + dashCooldown;
         Dashed?.Invoke();
 
-        // Bara tertinggal di titik awal, bukan di titik akhir.
-        if (leavesEmber && emberPrefab != null)
-        {
-            Ember ember = Instantiate(emberPrefab, body.position, Quaternion.identity);
-            if (isFlash) ember.MakeHot(combat.hotEmberLifetime);
-        }
+        // Bara tertinggal di titik awal, bukan di titik akhir. Twin Sparks meninggalkan satu lagi di tengah.
+        bool leavesTwo = weapons.Current.leavesTwoEmbers;
+        owesEmber = leavesEmber && leavesTwo;
+        if (leavesEmber) LeaveEmber(isFlash, leavesTwo);
 
         if (!isFlash) return;
 
         if (CombatFeel.Instance != null) CombatFeel.Instance.PlayFlash(combat.flashSlowScale, combat.flashSlowTime);
         FlashDashed?.Invoke();
+    }
+
+    // Yang putih panas tidak pernah kecil.
+    private void LeaveEmber(bool isHot, bool isSmall)
+    {
+        Ember ember = Instantiate(emberPrefab, body.position, Quaternion.identity);
+        if (isHot) ember.MakeHot(combat.hotEmberLifetime);
+        else if (isSmall) ember.MakeSmall();
     }
 
     private float ApplyJump(float velocityY)
