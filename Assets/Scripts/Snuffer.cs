@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 // Boss pertama: Kindler tua yang menolak dibakar. Senjatanya tudung pemadam raksasa.
@@ -45,6 +46,9 @@ public class Snuffer : Enemy
     private float sweepDirection;
     private Vector2 hoodFrom;
     private Vector2 hoodTo;
+
+    // Tudung menghantam tanah. Didengarkan oleh suara.
+    public event Action Slammed;
 
     // Dibaca oleh UI: sudah melihat pemain dan belum kalah.
     public bool IsFighting => awake && Health > 0;
@@ -184,6 +188,7 @@ public class Snuffer : Enemy
         Ember.ExtinguishWithin(hoodTo, emberSnuffRadius);
 
         if (CombatFeel.Instance != null) CombatFeel.Instance.PlayImpact();
+        Slammed?.Invoke();
         Begin(State.Stuck, stuckTime);
     }
 
@@ -220,6 +225,9 @@ public class Snuffer : Enemy
         stateTimer = duration;
         stateDuration = duration;
         targetLocked = false;
+
+        if (next == State.SlamWindup || next == State.SweepWindup) AnnounceTelegraph();
+        if (next == State.Sweep) AnnounceAttack();
     }
 
     protected override void OnBurst()

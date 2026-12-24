@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [RequireComponent(typeof(KindlerWick))]
@@ -28,6 +29,14 @@ public class KindlerMovement : MonoBehaviour
     // tidak menambah satu langkah Dash.
     private const float TimerEpsilon = 0.001f;
 
+    // Jatuh lebih pelan dari ini tidak dihitung sebagai mendarat.
+    private const float MinLandingSpeed = 2f;
+
+    // Didengarkan oleh efek dan suara.
+    public event Action Jumped;
+    public event Action Landed;
+    public event Action Dashed;
+
     private Rigidbody2D body;
     private BoxCollider2D box;
     private KindlerWick wick;
@@ -49,6 +58,7 @@ public class KindlerMovement : MonoBehaviour
     private float dashCooldownTimer;
     private Vector2 dashVelocity;
     private float knockbackTimer;
+    private float fallSpeed;
 
     // Dibaca oleh script lain, hanya bisa diubah dari sini.
     public float Facing => facing;
@@ -83,6 +93,7 @@ public class KindlerMovement : MonoBehaviour
     {
         Vector2 velocity = body.linearVelocity;
         IsGrounded = TouchesGround();
+        CheckLanding(velocity.y);
 
         if (moveInput != 0f) facing = Mathf.Sign(moveInput);
 
@@ -141,6 +152,7 @@ public class KindlerMovement : MonoBehaviour
         isDashing = false;
         isJumping = false;
         knockbackTimer = 0f;
+        fallSpeed = 0f;
         body.position = position;
         transform.position = position; // Langsung, supaya musuh tidak sempat melihat posisi lama.
         body.linearVelocity = Vector2.zero;
@@ -162,6 +174,7 @@ public class KindlerMovement : MonoBehaviour
         dashBufferTimer = 0f;
         dashTimer = dashDuration;
         dashCooldownTimer = dashDuration + dashCooldown;
+        Dashed?.Invoke();
 
         // Bara tertinggal di titik awal, bukan di titik akhir.
         if (leavesEmber && emberPrefab != null) Instantiate(emberPrefab, body.position, Quaternion.identity);
@@ -174,6 +187,7 @@ public class KindlerMovement : MonoBehaviour
             jumpBufferTimer = 0f;
             coyoteTimer = 0f;
             isJumping = true;
+            Jumped?.Invoke();
 
             float gravity = Mathf.Abs(Physics2D.gravity.y) * gravityScale;
             return Mathf.Sqrt(2f * gravity * jumpHeight);
@@ -190,6 +204,21 @@ public class KindlerMovement : MonoBehaviour
         }
 
         return velocityY;
+    }
+
+    // Mengingat kecepatan jatuh tertinggi di udara, lalu mengumumkannya sekali saat menapak.
+    private void CheckLanding(float velocityY)
+    {
+        if (!IsGrounded)
+        {
+            fallSpeed = Mathf.Max(fallSpeed, -velocityY);
+            return;
+        }
+
+        if (velocityY > 0.01f) return; // Menembus pijakan dari bawah.
+
+        if (fallSpeed > MinLandingSpeed) Landed?.Invoke();
+        fallSpeed = 0f;
     }
 
     private bool TouchesGround()

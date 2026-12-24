@@ -27,6 +27,9 @@ public class KindlerStrike : MonoBehaviour
     // Diumumkan setiap Strike, untuk animasi. true kalau mengenai sesuatu.
     public event Action<bool> Struck;
 
+    // Diumumkan untuk setiap sasaran yang kena: titik benturan, dan true kalau Burst.
+    public event Action<Vector2, bool> Hit;
+
     private KindlerMovement movement;
     private KindlerHealth health;
     private KindlerWick wick;
@@ -65,6 +68,7 @@ public class KindlerStrike : MonoBehaviour
         {
             if (!hit.TryGetComponent(out IStrikeTarget target)) continue;
             hitSomething = true;
+            Vector2 contact = hit.ClosestPoint(transform.position);
 
             Ember ember = Ember.FindNearest(hit.transform.position, igniteRadius);
 
@@ -73,10 +77,12 @@ public class KindlerStrike : MonoBehaviour
                 burst = true;
                 ember.Extinguish();
                 target.TakeHit(burstDamage, movement.Facing, burstKnockback, true);
+                Hit?.Invoke(contact, true);
             }
             else
             {
                 target.TakeHit(strikeDamage, movement.Facing, strikeKnockback, false);
+                Hit?.Invoke(contact, false);
             }
         }
 

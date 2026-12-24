@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
@@ -19,6 +20,9 @@ public class Furnace : MonoBehaviour
     [SerializeField] private SpriteRenderer effigy;
     [SerializeField] private float effigyDelay = 2f;
     [SerializeField] private float effigyWakeTime = 1.5f;
+
+    // Didengarkan oleh suara.
+    public event Action Lit;
 
     private SpriteRenderer sprite;
     private Collider2D playerBody;
@@ -63,6 +67,7 @@ public class Furnace : MonoBehaviour
     private void Ignite()
     {
         isLit = true;
+        Lit?.Invoke();
         sprite.color = litColor;
         if (worldLight != null) darkIntensity = worldLight.intensity;
 

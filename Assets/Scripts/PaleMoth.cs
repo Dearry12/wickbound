@@ -218,5 +218,8 @@ public class PaleMoth : Enemy
         if (!attacking) ReleaseAttack();
         state = next;
         stateTimer = duration;
+
+        if (next == State.Windup) AnnounceTelegraph();
+        if (next == State.Dive) AnnounceAttack();
     }
 }

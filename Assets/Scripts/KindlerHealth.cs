@@ -15,10 +15,11 @@ public class KindlerHealth : MonoBehaviour
     // Diumumkan saat Kindler beristirahat atau terbentuk lagi. Musuh mendengarkannya.
     public event Action WorldReset;
 
-    // Didengarkan oleh animasi.
+    // Didengarkan oleh animasi, efek, dan suara.
     public event Action Hurt;
     public event Action Died;
     public event Action Respawned;
+    public event Action Rested;
 
     // Dibaca oleh UI.
     public int Seals => seals;
@@ -90,6 +91,7 @@ public class KindlerHealth : MonoBehaviour
 
         checkpoint = position;
         Restore();
+        Rested?.Invoke();
     }
 
     // Wax Seals habis: api padam dulu, baru Kindler terbentuk lagi di checkpoint.

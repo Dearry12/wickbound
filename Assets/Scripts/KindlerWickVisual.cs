@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 // Dipasang di KindlerVisual. Menerjemahkan Wick menjadi kepala, mata, dan api.
 // Hanya membaca, tidak pernah mengubah Wick.
@@ -32,12 +34,16 @@ public class KindlerWickVisual : MonoBehaviour
     [SerializeField] private Sprite[] flameFading;
     [SerializeField] private float flameFps = 10f;
 
+    // Kepala berganti varian. Isinya letak sumbu yang baru.
+    public event Action<Vector2> HeadChanged;
+
     private KindlerRig rig;
     private KindlerAnimator pose;
     private KindlerMovement movement;
     private KindlerHealth health;
     private KindlerWick wick;
     private float blinkTimer;
+    private Look shownLook;
 
     private void Awake()
     {
@@ -61,6 +67,10 @@ public class KindlerWickVisual : MonoBehaviour
 
         eyes.sprite = ChooseEyes(look);
         flame.sprite = ChooseFlame(look);
+
+        if (look == shownLook) return;
+        shownLook = look;
+        HeadChanged?.Invoke(flame.transform.position);
     }
 
     private Look ChooseLook()

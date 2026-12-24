@@ -124,6 +124,9 @@ public class Ashling : Enemy
         if (next == State.Chase) ReleaseAttack();
         state = next;
         stateTimer = duration;
+
+        if (next == State.Windup) AnnounceTelegraph();
+        if (next == State.Lunge) AnnounceAttack();
     }
 
     private void SetHorizontalSpeed(float speed)

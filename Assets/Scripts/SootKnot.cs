@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
@@ -15,6 +16,9 @@ public class SootKnot : MonoBehaviour, IStrikeTarget
     [Header("Tampilan")]
     [SerializeField] private float flashDuration = 0.12f;
     [SerializeField] private Color hitColor = new Color(0.71f, 0.27f, 0.11f);
+
+    // Didengarkan oleh suara.
+    public event Action Broken;
 
     private SpriteRenderer sprite;
     private Collider2D knotCollider;
@@ -60,6 +64,7 @@ public class SootKnot : MonoBehaviour, IStrikeTarget
         isBroken = true;
         sprite.enabled = false;
         knotCollider.enabled = false;
+        Broken?.Invoke();
 
         foreach (GameObject item in removeOnBreak)
         {

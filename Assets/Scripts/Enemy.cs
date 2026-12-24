@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 // Dasar semua musuh: nyawa, kedipan, dorongan, kalah, dan muncul lagi.
@@ -34,6 +35,10 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     private float knockbackSpeed;
     private float flashTimer;
     private Color flashColor;
+
+    // Didengarkan oleh suara: mulai aba-aba, lalu mulai menyerang.
+    public event Action Telegraphed;
+    public event Action Attacked;
 
     // Dibaca oleh UI.
     public int Health => health;
@@ -84,6 +89,10 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
         attacker = null;
         nextAttackTime = Time.time + AttackGap;
     }
+
+    // Event hanya bisa dipicu dari kelas ini, jadi turunan memanggilnya lewat sini.
+    protected void AnnounceTelegraph() => Telegraphed?.Invoke();
+    protected void AnnounceAttack() => Attacked?.Invoke();
 
     private void Update()
     {
