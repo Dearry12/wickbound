@@ -45,7 +45,10 @@ public enum TextId
     ScratchListen, ScratchBack, HouseMoss, HouseTallis, HouseWenn, HallNames, InteractRest, ReturnCinderHow, MoveTitle,
 
     // Pembuka
-    Story, HoldToSkip, Intro1, Intro2, Intro3, Intro4, Intro5, GoalClimb, GoalRelight
+    Story, HoldToSkip, Intro1, Intro2, Intro3, Intro4, Intro5, GoalClimb, GoalRelight,
+
+    // Cara melakukannya, untuk petunjuk yang dulu hanya punya nama
+    KnotHow, LampsHow, HomeHow
 }
 
 public static class GameText
@@ -142,7 +145,7 @@ public static class GameText
         { TextId.MeltHow, "Slide under low gaps." },
         { TextId.StoryMelt, "Wax finds a way through." },
         { TextId.Wickline, "WICKLINE" },
-        { TextId.WicklineHow, "Swing from any flame." },
+        { TextId.WicklineHow, "Tap to pull. Hold to swing." },
         { TextId.StoryWickline, "Hold on to any light you can find." },
         { TextId.FuseRide, "FUSE RIDE" },
         { TextId.FuseRideHow, "Dash into a fuse to ride it." },
@@ -206,7 +209,11 @@ public static class GameText
         { TextId.Intro4, "The city froze, still looking up." },
         { TextId.Intro5, "One drop of wax did not." },
         { TextId.GoalClimb, "CLIMB THE WICKWELL" },
-        { TextId.GoalRelight, "Relight the Spire." }
+        { TextId.GoalRelight, "Relight the Spire." },
+
+        { TextId.KnotHow, "Dash past it, then strike it." },
+        { TextId.LampsHow, "Dash under a lamp, then strike up." },
+        { TextId.HomeHow, "Dash into the furnace." }
     };
 
     public static string Get(TextId id) => id == TextId.None ? "" : Texts[id];

@@ -45034,7 +45034,7 @@ MonoBehaviour:
   lesson: 6
   story: 60
   line: {fileID: 85881736}
-  how: 0
+  how: 143
   echo: {fileID: 0}
   material: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   fadeTime: 0.4
@@ -93764,7 +93764,7 @@ MonoBehaviour:
   lesson: 15
   story: 0
   line: {fileID: 859086956}
-  how: 0
+  how: 144
   echo: {fileID: 0}
   material: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   fadeTime: 0.4
@@ -140180,7 +140180,7 @@ Transform:
   m_GameObject: {fileID: 1709902338}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 965, y: 81.3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -140202,7 +140202,7 @@ MonoBehaviour:
   lesson: 25
   story: 123
   line: {fileID: 1861245377}
-  how: 0
+  how: 145
   echo: {fileID: 0}
   material: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   fadeTime: 0.4
@@ -140212,7 +140212,7 @@ MonoBehaviour:
   slowAfterFails: 3
   slowAfterSeconds: 10
   slowSpeed: 0.5
-  followsPlayer: 1
+  followsPlayer: 0
   isDuringBossFight: 0
 --- !u!1 &1710628152
 GameObject:
