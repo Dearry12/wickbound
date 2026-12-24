@@ -1591,8 +1591,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   slashDuration: 0.08
-  strikeColor: {r: 1, g: 0.95, b: 0.77, a: 1}
-  burstColor: {r: 0.96, g: 0.6, b: 0.14, a: 1}
+  strikeSlash: {fileID: 3606139016759755268, guid: 9b1baa39f7f744ad2972876212f00945, type: 3}
+  burstSlash: {fileID: -7030775046855169984, guid: 9b1baa39f7f744ad2972876212f00945, type: 3}
+  slashMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   igniteRadius: 1
   burstDamage: 4
   burstKnockback: 3

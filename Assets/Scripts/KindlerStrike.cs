@@ -13,10 +13,11 @@ public class KindlerStrike : MonoBehaviour
     [SerializeField] private float strikeKnockback = 0.4f;
     [SerializeField] private LayerMask enemyLayer;
 
-    [Header("Tampilan sementara")]
+    [Header("Gambar tebasan")]
     [SerializeField] private float slashDuration = 0.08f;
-    [SerializeField] private Color strikeColor = new Color(1f, 0.95f, 0.77f);
-    [SerializeField] private Color burstColor = new Color(0.96f, 0.60f, 0.14f);
+    [SerializeField] private Sprite strikeSlash;
+    [SerializeField] private Sprite burstSlash;
+    [SerializeField] private Material slashMaterial;
 
     [Header("Ignition Burst")]
     [SerializeField] private float igniteRadius = 1.5f;
@@ -96,11 +97,16 @@ public class KindlerStrike : MonoBehaviour
         else CombatFeel.Instance.PlayStrike();
     }
 
-    // Menampilkan jangkauan pukulan. Nanti diganti animasi sungguhan.
+    // Gambar tebasan selalu seukuran hitbox, jadi yang terlihat sama dengan yang kena.
     private void ShowSlash(bool burst)
     {
         slash.transform.position = HitboxCenter(movement.Facing);
-        slash.color = burst ? burstColor : strikeColor;
+        slash.sprite = burst ? burstSlash : strikeSlash;
+        slash.flipX = movement.Facing < 0f;
+
+        Vector2 size = slash.sprite.bounds.size;
+        slash.transform.localScale = new Vector3(hitboxSize.x / size.x, hitboxSize.y / size.y, 1f);
+
         slash.enabled = true;
         slashTimer = slashDuration;
     }
@@ -108,9 +114,8 @@ public class KindlerStrike : MonoBehaviour
     private SpriteRenderer CreateSlash()
     {
         var renderer = new GameObject("Slash").AddComponent<SpriteRenderer>();
-        renderer.sprite = GetComponent<SpriteRenderer>().sprite;
-        renderer.transform.localScale = new Vector3(hitboxSize.x, hitboxSize.y, 1f);
-        renderer.sortingOrder = 1;
+        renderer.sharedMaterial = slashMaterial;
+        renderer.sortingOrder = 8; // di depan musuh, di belakang Kindler
         renderer.enabled = false;
         return renderer;
     }
