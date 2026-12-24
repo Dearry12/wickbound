@@ -3479,6 +3479,7 @@ GameObject:
   - component: {fileID: 1669935782}
   - component: {fileID: 1669935784}
   - component: {fileID: 1669935785}
+  - component: {fileID: 1669935786}
   m_Layer: 0
   m_Name: KindlerVisual
   m_TagString: Untagged
@@ -3607,6 +3608,18 @@ MonoBehaviour:
     headOffset: {x: 0, y: 0.71875}
   - bodySprite: {fileID: 1499873020327517583, guid: f5272fd0fbf054f9fb6ee7c2ea240c82, type: 3}
     headOffset: {x: 0, y: 0.75}
+--- !u!114 &1669935786
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1669935781}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99d7a4036ae714ee4b64960ba46fd0c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KindlerFacing
 --- !u!1 &1690314325
 GameObject:
   m_ObjectHideFlags: 0
