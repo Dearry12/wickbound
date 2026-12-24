@@ -1,25 +1,37 @@
 fileFormatVersion: 2
-guid: 7482980b94ee641ca821aede15c875cb
+guid: efd1604b453b44d4cb433ab762776472
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -591900234530873044
-    second: body_walk_6x64_0
+      213: -5506396569430446632
+    second: body_walk_10x64_0
   - first:
-      213: -3856502434433527502
-    second: body_walk_6x64_1
+      213: -6468506891272526695
+    second: body_walk_10x64_1
   - first:
-      213: -1195540229460656425
-    second: body_walk_6x64_2
+      213: 2867660721040460573
+    second: body_walk_10x64_2
   - first:
-      213: 2275420945391414497
-    second: body_walk_6x64_3
+      213: 8547736627706280077
+    second: body_walk_10x64_3
   - first:
-      213: 2181478119239630511
-    second: body_walk_6x64_4
+      213: -7093886353764162167
+    second: body_walk_10x64_4
   - first:
-      213: 2938605788577151403
-    second: body_walk_6x64_5
+      213: -6339576076545015038
+    second: body_walk_10x64_5
+  - first:
+      213: -1758034965156462642
+    second: body_walk_10x64_6
+  - first:
+      213: 7020183071641666318
+    second: body_walk_10x64_7
+  - first:
+      213: 5411020008517922539
+    second: body_walk_10x64_8
+  - first:
+      213: 1540003400176911003
+    second: body_walk_10x64_9
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -130,7 +142,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: body_walk_6x64_0
+      name: body_walk_10x64_0
       rect:
         serializedVersion: 2
         x: 0
@@ -145,14 +157,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c21215a6fd529c7f0800000000000000
-      internalID: -591900234530873044
+      spriteID: 8dd2ba68e795593b0800000000000000
+      internalID: -5506396569430446632
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: body_walk_6x64_1
+      name: body_walk_10x64_1
       rect:
         serializedVersion: 2
         x: 64
@@ -167,14 +179,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2311920f773fa7ac0800000000000000
-      internalID: -3856502434433527502
+      spriteID: 994e886014f3b36a0800000000000000
+      internalID: -6468506891272526695
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: body_walk_6x64_2
+      name: body_walk_10x64_2
       rect:
         serializedVersion: 2
         x: 128
@@ -189,14 +201,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7defe4cde76986fe0800000000000000
-      internalID: -1195540229460656425
+      spriteID: d1b05f57b3afbc720800000000000000
+      internalID: 2867660721040460573
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: body_walk_6x64_3
+      name: body_walk_10x64_3
       rect:
         serializedVersion: 2
         x: 192
@@ -211,14 +223,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1ece98c4b4be39f10800000000000000
-      internalID: 2275420945391414497
+      spriteID: d883700dc29af9670800000000000000
+      internalID: 8547736627706280077
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: body_walk_6x64_4
+      name: body_walk_10x64_4
       rect:
         serializedVersion: 2
         x: 256
@@ -233,14 +245,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: faeb09e9aca264e10800000000000000
-      internalID: 2181478119239630511
+      spriteID: 98565ee32f37d8d90800000000000000
+      internalID: -7093886353764162167
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: body_walk_6x64_5
+      name: body_walk_10x64_5
       rect:
         serializedVersion: 2
         x: 320
@@ -255,8 +267,96 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ba93c03356608c820800000000000000
-      internalID: 2938605788577151403
+      spriteID: 20348fa952d4508a0800000000000000
+      internalID: -6339576076545015038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: body_walk_10x64_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecff12f73843a97e0800000000000000
+      internalID: -1758034965156462642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: body_walk_10x64_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0389632f43bc6160800000000000000
+      internalID: 7020183071641666318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: body_walk_10x64_8
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beeed38670ec71b40800000000000000
+      internalID: 5411020008517922539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: body_walk_10x64_9
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b924074eee03f5510800000000000000
+      internalID: 1540003400176911003
       vertices: []
       indices: 
       edges: []
@@ -265,7 +365,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: eed6f69da34f9469f842bf856b40552c
+    spriteID: b57e164db24fc43dfa25836a4ec6a391
     internalID: 0
     vertices: []
     indices: 
@@ -273,16 +373,18 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries:
-      - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+      entries: []
     nameFileIdTable:
-      body_walk_6x64_0: -591900234530873044
-      body_walk_6x64_1: -3856502434433527502
-      body_walk_6x64_2: -1195540229460656425
-      body_walk_6x64_3: 2275420945391414497
-      body_walk_6x64_4: 2181478119239630511
-      body_walk_6x64_5: 2938605788577151403
+      body_walk_10x64_0: -5506396569430446632
+      body_walk_10x64_1: -6468506891272526695
+      body_walk_10x64_2: 2867660721040460573
+      body_walk_10x64_3: 8547736627706280077
+      body_walk_10x64_4: -7093886353764162167
+      body_walk_10x64_5: -6339576076545015038
+      body_walk_10x64_6: -1758034965156462642
+      body_walk_10x64_7: 7020183071641666318
+      body_walk_10x64_8: 5411020008517922539
+      body_walk_10x64_9: 1540003400176911003
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,13 +1,16 @@
 fileFormatVersion: 2
-guid: c8f31f900dd204e4db319a6fcf30fce5
+guid: 5fe1340649edd4a90b872858a5f81696
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7695524181674405917
-    second: body_dash_2x64_0
+      213: -3492246201493660823
+    second: body_land_3x64_0
   - first:
-      213: -7343064306629407226
-    second: body_dash_2x64_1
+      213: -6739441712499179484
+    second: body_land_3x64_1
+  - first:
+      213: -5488277072360054804
+    second: body_land_3x64_2
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -118,7 +121,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: body_dash_2x64_0
+      name: body_land_3x64_0
       rect:
         serializedVersion: 2
         x: 0
@@ -133,14 +136,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d10b129787efbca60800000000000000
-      internalID: 7695524181674405917
+      spriteID: 96b53cb159c098fc0800000000000000
+      internalID: -3492246201493660823
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: body_dash_2x64_1
+      name: body_land_3x64_1
       rect:
         serializedVersion: 2
         x: 64
@@ -155,8 +158,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 60e01881be1381a90800000000000000
-      internalID: -7343064306629407226
+      spriteID: 42049063871b872a0800000000000000
+      internalID: -6739441712499179484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: body_land_3x64_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cefde01b419b5d3b0800000000000000
+      internalID: -5488277072360054804
       vertices: []
       indices: 
       edges: []
@@ -165,7 +190,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: d6914f17e9d1d41b28e8ceb5ee7d06cf
+    spriteID: 60b6499bf8346441e832737bf87fa72f
     internalID: 0
     vertices: []
     indices: 
@@ -173,12 +198,11 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries:
-      - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+      entries: []
     nameFileIdTable:
-      body_dash_2x64_0: 7695524181674405917
-      body_dash_2x64_1: -7343064306629407226
+      body_land_3x64_0: -3492246201493660823
+      body_land_3x64_1: -6739441712499179484
+      body_land_3x64_2: -5488277072360054804
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

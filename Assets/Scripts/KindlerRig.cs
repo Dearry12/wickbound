@@ -26,6 +26,7 @@ public class KindlerRig : MonoBehaviour
 
         Current = anchor;
         head.localPosition = anchor.head;
+        head.localRotation = Quaternion.Euler(0f, 0f, anchor.headAngle);
 
         // Pivot sprite senjata ada di gagangnya, jadi ia berputar di dalam genggaman.
         float angle = anchor.hasWeaponAngle ? anchor.weaponAngle : restAngle;

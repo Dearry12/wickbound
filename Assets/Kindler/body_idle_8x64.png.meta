@@ -1,19 +1,31 @@
 fileFormatVersion: 2
-guid: 8609f628473304120b968134417aa372
+guid: ef910f800c8c74728a8846536886bada
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5709273027512605850
-    second: body_jump_4x64_0
+      213: 8500633432562001547
+    second: body_idle_8x64_0
   - first:
-      213: 366372149000170304
-    second: body_jump_4x64_1
+      213: -7549335425600575895
+    second: body_idle_8x64_1
   - first:
-      213: 6877329803631331494
-    second: body_jump_4x64_2
+      213: 5818587912670043488
+    second: body_idle_8x64_2
   - first:
-      213: -2614190512404009122
-    second: body_jump_4x64_3
+      213: 2203930215613255170
+    second: body_idle_8x64_3
+  - first:
+      213: -2471802222986885765
+    second: body_idle_8x64_4
+  - first:
+      213: -9006510106890134749
+    second: body_idle_8x64_5
+  - first:
+      213: 288812082370619838
+    second: body_idle_8x64_6
+  - first:
+      213: 88112138401852622
+    second: body_idle_8x64_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -124,7 +136,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: body_jump_4x64_0
+      name: body_idle_8x64_0
       rect:
         serializedVersion: 2
         x: 0
@@ -139,14 +151,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 66364653e6694c0b0800000000000000
-      internalID: -5709273027512605850
+      spriteID: b86eaa1911158f570800000000000000
+      internalID: 8500633432562001547
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: body_jump_4x64_1
+      name: body_idle_8x64_1
       rect:
         serializedVersion: 2
         x: 64
@@ -161,14 +173,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 04b60c4478d951500800000000000000
-      internalID: 366372149000170304
+      spriteID: 9662ec2bd6f5b3790800000000000000
+      internalID: -7549335425600575895
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: body_jump_4x64_2
+      name: body_idle_8x64_2
       rect:
         serializedVersion: 2
         x: 128
@@ -183,14 +195,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6a807acc40f217f50800000000000000
-      internalID: 6877329803631331494
+      spriteID: 06d541dd0e6cfb050800000000000000
+      internalID: 5818587912670043488
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: body_jump_4x64_3
+      name: body_idle_8x64_3
       rect:
         serializedVersion: 2
         x: 192
@@ -205,8 +217,96 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e5f66fc549788bbd0800000000000000
-      internalID: -2614190512404009122
+      spriteID: 20ec06baadee59e10800000000000000
+      internalID: 2203930215613255170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: body_idle_8x64_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7588df69f462bdd0800000000000000
+      internalID: -2471802222986885765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: body_idle_8x64_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32b19dcb6c2720380800000000000000
+      internalID: -9006510106890134749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: body_idle_8x64_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb9aa880f01120400800000000000000
+      internalID: 288812082370619838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: body_idle_8x64_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecca7d5e589093100800000000000000
+      internalID: 88112138401852622
       vertices: []
       indices: 
       edges: []
@@ -215,7 +315,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: e110280c00164487db98f934f8a1355f
+    spriteID: 9b39f9866b07a4cd6b868cbfd0bd48ec
     internalID: 0
     vertices: []
     indices: 
@@ -223,14 +323,16 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries:
-      - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+      entries: []
     nameFileIdTable:
-      body_jump_4x64_0: -5709273027512605850
-      body_jump_4x64_1: 366372149000170304
-      body_jump_4x64_2: 6877329803631331494
-      body_jump_4x64_3: -2614190512404009122
+      body_idle_8x64_0: 8500633432562001547
+      body_idle_8x64_1: -7549335425600575895
+      body_idle_8x64_2: 5818587912670043488
+      body_idle_8x64_3: 2203930215613255170
+      body_idle_8x64_4: -2471802222986885765
+      body_idle_8x64_5: -9006510106890134749
+      body_idle_8x64_6: 288812082370619838
+      body_idle_8x64_7: 88112138401852622
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -21,11 +21,15 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: 7695524181674405917, guid: c8f31f900dd204e4db319a6fcf30fce5, type: 3}
-    - time: 0.06
-      value: {fileID: -7343064306629407226, guid: c8f31f900dd204e4db319a6fcf30fce5, type: 3}
+      value: {fileID: -4997354876560688122, guid: 41048e10c0e6c429f8259c7d18f14cae, type: 3}
+    - time: 0.02
+      value: {fileID: 5455058335158616906, guid: 41048e10c0e6c429f8259c7d18f14cae, type: 3}
+    - time: 0.08
+      value: {fileID: -8476880674669700801, guid: 41048e10c0e6c429f8259c7d18f14cae, type: 3}
+    - time: 0.14
+      value: {fileID: 7990211890994979493, guid: 41048e10c0e6c429f8259c7d18f14cae, type: 3}
     - time: 0.17
-      value: {fileID: -7343064306629407226, guid: c8f31f900dd204e4db319a6fcf30fce5, type: 3}
+      value: {fileID: 7990211890994979493, guid: 41048e10c0e6c429f8259c7d18f14cae, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -49,9 +53,11 @@ AnimationClip:
       isSerializeReferenceCurve: 0
       metaData: 0
     pptrCurveMapping:
-    - {fileID: 7695524181674405917, guid: c8f31f900dd204e4db319a6fcf30fce5, type: 3}
-    - {fileID: -7343064306629407226, guid: c8f31f900dd204e4db319a6fcf30fce5, type: 3}
-    - {fileID: -7343064306629407226, guid: c8f31f900dd204e4db319a6fcf30fce5, type: 3}
+    - {fileID: -4997354876560688122, guid: 41048e10c0e6c429f8259c7d18f14cae, type: 3}
+    - {fileID: 5455058335158616906, guid: 41048e10c0e6c429f8259c7d18f14cae, type: 3}
+    - {fileID: -8476880674669700801, guid: 41048e10c0e6c429f8259c7d18f14cae, type: 3}
+    - {fileID: 7990211890994979493, guid: 41048e10c0e6c429f8259c7d18f14cae, type: 3}
+    - {fileID: 7990211890994979493, guid: 41048e10c0e6c429f8259c7d18f14cae, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}

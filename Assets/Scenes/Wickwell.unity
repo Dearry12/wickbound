@@ -40456,8 +40456,8 @@ MonoBehaviour:
   strike: {fileID: 563684428}
   knot: {fileID: 0}
   skills: {fileID: 0}
-  areaCenter: {x: 27, y: 0}
-  areaSize: {x: 16, y: 7}
+  areaCenter: {x: 26.5, y: 0}
+  areaSize: {x: 17, y: 7}
   rows:
   - icon: {fileID: 1964110268}
     keyboardIcon: {fileID: 21300000, guid: 1c95416dc459c41a78ad1e06079dd7ca, type: 3}
@@ -53643,12 +53643,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -1650112086599706706, guid: f5272fd0fbf054f9fb6ee7c2ea240c82, type: 3}
+  m_Sprite: {fileID: 8500633432562001547, guid: ef910f800c8c74728a8846536886bada, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 4, y: 4}
+  m_Size: {x: 2, y: 2}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -53740,6 +53740,7 @@ MonoBehaviour:
   strikeTime: 0.25
   hurtTime: 0.16
   formTime: 0.48
+  landTime: 0.14
   strikeWindup: 0.03
   chargePoseDelay: 0.2
   plungeFrame: 0.1

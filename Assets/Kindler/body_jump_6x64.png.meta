@@ -1,25 +1,25 @@
 fileFormatVersion: 2
-guid: 5574326c9da7947b189b74f65f20292c
+guid: 8d6b51935a6ef453590117661c7ad7f4
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2626787882775433894
-    second: body_form_6x64_0
+      213: -6310855605156940167
+    second: body_jump_6x64_0
   - first:
-      213: 999867656984808070
-    second: body_form_6x64_1
+      213: -4236481162103799272
+    second: body_jump_6x64_1
   - first:
-      213: 1441045976053183008
-    second: body_form_6x64_2
+      213: -4579081673230620085
+    second: body_jump_6x64_2
   - first:
-      213: 6982115229754980091
-    second: body_form_6x64_3
+      213: 3387223614926023973
+    second: body_jump_6x64_3
   - first:
-      213: 1125435950480673156
-    second: body_form_6x64_4
+      213: 6709223292220105504
+    second: body_jump_6x64_4
   - first:
-      213: 5322744928420298250
-    second: body_form_6x64_5
+      213: 8931880396496155562
+    second: body_jump_6x64_5
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -130,7 +130,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: body_form_6x64_0
+      name: body_jump_6x64_0
       rect:
         serializedVersion: 2
         x: 0
@@ -145,14 +145,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6a2512d79a9347420800000000000000
-      internalID: 2626787882775433894
+      spriteID: 97676d173465b68a0800000000000000
+      internalID: -6310855605156940167
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: body_form_6x64_1
+      name: body_jump_6x64_1
       rect:
         serializedVersion: 2
         x: 64
@@ -167,14 +167,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 68a4bf4265e30ed00800000000000000
-      internalID: 999867656984808070
+      spriteID: 8124b2334def435c0800000000000000
+      internalID: -4236481162103799272
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: body_form_6x64_2
+      name: body_jump_6x64_2
       rect:
         serializedVersion: 2
         x: 128
@@ -189,14 +189,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 022f7a32eaf9ff310800000000000000
-      internalID: 1441045976053183008
+      spriteID: b4a669daa75d370c0800000000000000
+      internalID: -4579081673230620085
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: body_form_6x64_3
+      name: body_jump_6x64_3
       rect:
         serializedVersion: 2
         x: 192
@@ -211,14 +211,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bf6f3620fc475e060800000000000000
-      internalID: 6982115229754980091
+      spriteID: 52dea767ee5d10f20800000000000000
+      internalID: 3387223614926023973
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: body_form_6x64_4
+      name: body_jump_6x64_4
       rect:
         serializedVersion: 2
         x: 256
@@ -233,14 +233,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 489caddb80a5e9f00800000000000000
-      internalID: 1125435950480673156
+      spriteID: 0236e8b8903fb1d50800000000000000
+      internalID: 6709223292220105504
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: body_form_6x64_5
+      name: body_jump_6x64_5
       rect:
         serializedVersion: 2
         x: 320
@@ -255,8 +255,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a0ef080bf403ed940800000000000000
-      internalID: 5322744928420298250
+      spriteID: aa3bd61c5e964fb70800000000000000
+      internalID: 8931880396496155562
       vertices: []
       indices: 
       edges: []
@@ -265,7 +265,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 79084a6e0bddc48dca0f6b2852202755
+    spriteID: b8157a0fadbc5473b97bf334e4fa9dea
     internalID: 0
     vertices: []
     indices: 
@@ -273,16 +273,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries:
-      - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+      entries: []
     nameFileIdTable:
-      body_form_6x64_0: 2626787882775433894
-      body_form_6x64_1: 999867656984808070
-      body_form_6x64_2: 1441045976053183008
-      body_form_6x64_3: 6982115229754980091
-      body_form_6x64_4: 1125435950480673156
-      body_form_6x64_5: 5322744928420298250
+      body_jump_6x64_0: -6310855605156940167
+      body_jump_6x64_1: -4236481162103799272
+      body_jump_6x64_2: -4579081673230620085
+      body_jump_6x64_3: 3387223614926023973
+      body_jump_6x64_4: 6709223292220105504
+      body_jump_6x64_5: 8931880396496155562
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -16,6 +16,7 @@ public class KindlerAnimator : MonoBehaviour
     [SerializeField] private float strikeTime = 0.25f;
     [SerializeField] private float hurtTime = 0.16f;
     [SerializeField] private float formTime = 0.48f;
+    [SerializeField] private float landTime = 0.14f;
 
     [Header("Rangkaian Strike")]
     [SerializeField] private float strikeWindup = 0.03f;
@@ -30,6 +31,8 @@ public class KindlerAnimator : MonoBehaviour
     private KindlerStrike strike;
     private KindlerSkills skills;
     private float poseTimer;
+    private bool wasAirborne;
+    private bool isLanding;
 
     // Dibaca kepala, mata, api, dan syal.
     public KindlerPose Pose { get; private set; } = KindlerPose.Idle;
@@ -83,7 +86,19 @@ public class KindlerAnimator : MonoBehaviour
 
         poseTimer = 0f;
         KindlerPose next = ChoosePose();
-        if (next != Pose) Play(next, "Kindler_" + next);
+        bool justLanded = wasAirborne && movement.IsGrounded;
+        wasAirborne = !movement.IsGrounded;
+
+        // Mendarat lalu diam: badannya menekuk sebentar. Kalau langsung lari, dilewati.
+        if (justLanded && next == KindlerPose.Idle)
+        {
+            Play(KindlerPose.Idle, "Kindler_Land");
+            poseTimer = landTime;
+            isLanding = true;
+            return;
+        }
+
+        if (next != Pose || isLanding) Play(next, "Kindler_" + next);
     }
 
     // Diperiksa dari yang paling penting.
@@ -106,7 +121,7 @@ public class KindlerAnimator : MonoBehaviour
 
         Vector2 velocity = movement.Velocity;
         bool moving = Mathf.Abs(velocity.x) > MovingSpeed || velocity.y > MovingSpeed;
-        return Pose == KindlerPose.Form && moving;
+        return (Pose == KindlerPose.Form || isLanding) && moving;
     }
 
     private void OnStruck(bool hitSomething)
@@ -153,6 +168,7 @@ public class KindlerAnimator : MonoBehaviour
     private void Play(KindlerPose pose, string stateName, float startTime = 0f)
     {
         Pose = pose;
+        isLanding = false;
         animator.PlayInFixedTime(stateName, 0, startTime);
     }
 }

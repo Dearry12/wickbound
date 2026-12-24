@@ -1,19 +1,19 @@
 fileFormatVersion: 2
-guid: f5272fd0fbf054f9fb6ee7c2ea240c82
+guid: 6f1b83ae8180a4b2f8f1502facd35c81
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1650112086599706706
-    second: body_idle_4x64_0
+      213: 7722185909329956899
+    second: body_fall_4x64_0
   - first:
-      213: -6919203055708375134
-    second: body_idle_4x64_1
+      213: -1403683183157420278
+    second: body_fall_4x64_1
   - first:
-      213: 6646363931412510339
-    second: body_idle_4x64_2
+      213: 7335551346836266996
+    second: body_fall_4x64_2
   - first:
-      213: 1499873020327517583
-    second: body_idle_4x64_3
+      213: 2460500456904151717
+    second: body_fall_4x64_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -124,7 +124,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: body_idle_4x64_0
+      name: body_fall_4x64_0
       rect:
         serializedVersion: 2
         x: 0
@@ -139,14 +139,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ea755a6cccf9919e0800000000000000
-      internalID: -1650112086599706706
+      spriteID: 320932fab27ba2b60800000000000000
+      internalID: 7722185909329956899
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: body_idle_4x64_1
+      name: body_fall_4x64_1
       rect:
         serializedVersion: 2
         x: 64
@@ -161,14 +161,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2a774b7fa7d0aff90800000000000000
-      internalID: -6919203055708375134
+      spriteID: a0f56baf49d158ce0800000000000000
+      internalID: -1403683183157420278
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: body_idle_4x64_2
+      name: body_fall_4x64_2
       rect:
         serializedVersion: 2
         x: 128
@@ -183,14 +183,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 386bfcb18c0ac3c50800000000000000
-      internalID: 6646363931412510339
+      spriteID: 4ff50d3a51d1dc560800000000000000
+      internalID: 7335551346836266996
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: body_idle_4x64_3
+      name: body_fall_4x64_3
       rect:
         serializedVersion: 2
         x: 192
@@ -205,8 +205,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f8d50d8b09e90d410800000000000000
-      internalID: 1499873020327517583
+      spriteID: 5a255771124752220800000000000000
+      internalID: 2460500456904151717
       vertices: []
       indices: 
       edges: []
@@ -215,7 +215,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 53e0a95fb4bd545e3b17c38d558a0282
+    spriteID: fb0c98a23067440a49dcea42c0515fd1
     internalID: 0
     vertices: []
     indices: 
@@ -223,14 +223,12 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries:
-      - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+      entries: []
     nameFileIdTable:
-      body_idle_4x64_0: -1650112086599706706
-      body_idle_4x64_1: -6919203055708375134
-      body_idle_4x64_2: 6646363931412510339
-      body_idle_4x64_3: 1499873020327517583
+      body_fall_4x64_0: 7722185909329956899
+      body_fall_4x64_1: -1403683183157420278
+      body_fall_4x64_2: 7335551346836266996
+      body_fall_4x64_3: 2460500456904151717
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

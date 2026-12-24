@@ -10,7 +10,8 @@ public class BodyAnchor
     public Vector2 hand;
     public bool hasWeaponAngle;  // hanya frame Strike yang punya sudut sendiri
     public float weaponAngle;    // derajat, berlawanan arah jarum jam
-    public bool isPuddle;        // badan masih atau sudah berupa genangan lilin
+    public float headAngle;      // kepala ikut rebah saat Form dan Death
+    public bool isPuddle;        // badan masih atau sudah rebah: tanpa senjata, syal, dan api
 }
 
 // Posisi mata dan sumbu untuk satu varian kepala, relatif terhadap kepala.

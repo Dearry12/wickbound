@@ -13,310 +13,667 @@ MonoBehaviour:
   m_Name: KindlerAnchors
   m_EditorClassIdentifier: Assembly-CSharp::KindlerAnchorData
   bodies:
-  - sprite: {fileID: -1650112086599706706, guid: f5272fd0fbf054f9fb6ee7c2ea240c82, type: 3}
-    head: {x: 0, y: 0.71875}
-    hand: {x: 0.328125, y: 0.453125}
-    hasWeaponAngle: 0
-    weaponAngle: 0
-    isPuddle: 0
-  - sprite: {fileID: -6919203055708375134, guid: f5272fd0fbf054f9fb6ee7c2ea240c82, type: 3}
-    head: {x: 0, y: 0.6875}
-    hand: {x: 0.328125, y: 0.421875}
-    hasWeaponAngle: 0
-    weaponAngle: 0
-    isPuddle: 0
-  - sprite: {fileID: 6646363931412510339, guid: f5272fd0fbf054f9fb6ee7c2ea240c82, type: 3}
-    head: {x: 0, y: 0.71875}
-    hand: {x: 0.328125, y: 0.453125}
-    hasWeaponAngle: 0
-    weaponAngle: 0
-    isPuddle: 0
-  - sprite: {fileID: 1499873020327517583, guid: f5272fd0fbf054f9fb6ee7c2ea240c82, type: 3}
-    head: {x: 0, y: 0.75}
-    hand: {x: 0.328125, y: 0.484375}
-    hasWeaponAngle: 0
-    weaponAngle: 0
-    isPuddle: 0
-  - sprite: {fileID: -2601845645288156786, guid: db65878ba6f104767b96263fcfc128d3, type: 3}
-    head: {x: 0.0625, y: 0.6875}
-    hand: {x: 0.234375, y: 0.421875}
-    hasWeaponAngle: 0
-    weaponAngle: 0
-    isPuddle: 0
-  - sprite: {fileID: 3021758882054179686, guid: db65878ba6f104767b96263fcfc128d3, type: 3}
-    head: {x: 0.0625, y: 0.65625}
-    hand: {x: 0.203125, y: 0.390625}
-    hasWeaponAngle: 0
-    weaponAngle: 0
-    isPuddle: 0
-  - sprite: {fileID: -7212809578466435934, guid: db65878ba6f104767b96263fcfc128d3, type: 3}
-    head: {x: 0.0625, y: 0.75}
-    hand: {x: 0.421875, y: 0.484375}
-    hasWeaponAngle: 0
-    weaponAngle: 0
-    isPuddle: 0
-  - sprite: {fileID: -6701231283605781412, guid: db65878ba6f104767b96263fcfc128d3, type: 3}
-    head: {x: 0.0625, y: 0.6875}
-    hand: {x: 0.453125, y: 0.453125}
-    hasWeaponAngle: 0
-    weaponAngle: 0
-    isPuddle: 0
-  - sprite: {fileID: 5540498215845512832, guid: db65878ba6f104767b96263fcfc128d3, type: 3}
-    head: {x: 0.0625, y: 0.65625}
-    hand: {x: 0.421875, y: 0.421875}
-    hasWeaponAngle: 0
-    weaponAngle: 0
-    isPuddle: 0
-  - sprite: {fileID: 6094702615157079525, guid: db65878ba6f104767b96263fcfc128d3, type: 3}
-    head: {x: 0.0625, y: 0.75}
-    hand: {x: 0.265625, y: 0.484375}
-    hasWeaponAngle: 0
-    weaponAngle: 0
-    isPuddle: 0
-  - sprite: {fileID: -5709273027512605850, guid: 8609f628473304120b968134417aa372, type: 3}
+  - sprite: {fileID: 8500633432562001547, guid: ef910f800c8c74728a8846536886bada, type: 3}
     head: {x: 0, y: 0.59375}
-    hand: {x: 0.328125, y: 0.328125}
+    hand: {x: 0.265625, y: 0.359375}
     hasWeaponAngle: 0
     weaponAngle: 0
+    headAngle: 0
     isPuddle: 0
-  - sprite: {fileID: 366372149000170304, guid: 8609f628473304120b968134417aa372, type: 3}
-    head: {x: 0, y: 0.84375}
-    hand: {x: 0.359375, y: 0.609375}
+  - sprite: {fileID: -7549335425600575895, guid: ef910f800c8c74728a8846536886bada, type: 3}
+    head: {x: 0, y: 0.5625}
+    hand: {x: 0.265625, y: 0.359375}
     hasWeaponAngle: 0
     weaponAngle: 0
+    headAngle: 0
     isPuddle: 0
-  - sprite: {fileID: 6877329803631331494, guid: 8609f628473304120b968134417aa372, type: 3}
-    head: {x: 0, y: 0.6875}
-    hand: {x: 0.390625, y: 0.515625}
+  - sprite: {fileID: 5818587912670043488, guid: ef910f800c8c74728a8846536886bada, type: 3}
+    head: {x: 0, y: 0.5625}
+    hand: {x: 0.265625, y: 0.359375}
     hasWeaponAngle: 0
     weaponAngle: 0
+    headAngle: 0
     isPuddle: 0
-  - sprite: {fileID: -2614190512404009122, guid: 8609f628473304120b968134417aa372, type: 3}
-    head: {x: 0, y: 0.78125}
-    hand: {x: 0.265625, y: 0.640625}
+  - sprite: {fileID: 2203930215613255170, guid: ef910f800c8c74728a8846536886bada, type: 3}
+    head: {x: 0, y: 0.5625}
+    hand: {x: 0.265625, y: 0.359375}
     hasWeaponAngle: 0
     weaponAngle: 0
+    headAngle: 0
     isPuddle: 0
-  - sprite: {fileID: 7695524181674405917, guid: c8f31f900dd204e4db319a6fcf30fce5, type: 3}
-    head: {x: -0.0625, y: 0.625}
-    hand: {x: 0.140625, y: 0.421875}
+  - sprite: {fileID: -2471802222986885765, guid: ef910f800c8c74728a8846536886bada, type: 3}
+    head: {x: 0, y: 0.5625}
+    hand: {x: 0.265625, y: 0.359375}
     hasWeaponAngle: 0
     weaponAngle: 0
+    headAngle: 0
     isPuddle: 0
-  - sprite: {fileID: -7343064306629407226, guid: c8f31f900dd204e4db319a6fcf30fce5, type: 3}
-    head: {x: 0.125, y: 0.59375}
-    hand: {x: 0.484375, y: 0.359375}
+  - sprite: {fileID: -9006510106890134749, guid: ef910f800c8c74728a8846536886bada, type: 3}
+    head: {x: 0, y: 0.5625}
+    hand: {x: 0.265625, y: 0.359375}
     hasWeaponAngle: 0
     weaponAngle: 0
+    headAngle: 0
     isPuddle: 0
-  - sprite: {fileID: 6748339927687547872, guid: 054b3fe79d87a488d89ca78a2f43fcf4, type: 3}
-    head: {x: -0.03125, y: 0.6875}
-    hand: {x: -0.046875, y: 0.484375}
-    hasWeaponAngle: 1
-    weaponAngle: 160
-    isPuddle: 0
-  - sprite: {fileID: -4575426683912011808, guid: 054b3fe79d87a488d89ca78a2f43fcf4, type: 3}
-    head: {x: 0.0625, y: 0.6875}
-    hand: {x: 0.515625, y: 0.484375}
-    hasWeaponAngle: 1
-    weaponAngle: 0
-    isPuddle: 0
-  - sprite: {fileID: -1354401562195875916, guid: 054b3fe79d87a488d89ca78a2f43fcf4, type: 3}
-    head: {x: 0.09375, y: 0.6875}
-    hand: {x: 0.578125, y: 0.453125}
-    hasWeaponAngle: 1
-    weaponAngle: -10
-    isPuddle: 0
-  - sprite: {fileID: -2223906466501154341, guid: 054b3fe79d87a488d89ca78a2f43fcf4, type: 3}
-    head: {x: 0.03125, y: 0.6875}
-    hand: {x: 0.390625, y: 0.421875}
-    hasWeaponAngle: 1
-    weaponAngle: -30
-    isPuddle: 0
-  - sprite: {fileID: 1796049271215569095, guid: 054b3fe79d87a488d89ca78a2f43fcf4, type: 3}
-    head: {x: 0.03125, y: 0.65625}
-    hand: {x: 0.265625, y: 0.234375}
-    hasWeaponAngle: 1
-    weaponAngle: -120
-    isPuddle: 0
-  - sprite: {fileID: 8492895458109353378, guid: 054b3fe79d87a488d89ca78a2f43fcf4, type: 3}
-    head: {x: 0.03125, y: 0.78125}
-    hand: {x: 0.453125, y: 0.734375}
-    hasWeaponAngle: 1
-    weaponAngle: 60
-    isPuddle: 0
-  - sprite: {fileID: -6174351784561445417, guid: 054b3fe79d87a488d89ca78a2f43fcf4, type: 3}
-    head: {x: 0.03125, y: 0.8125}
-    hand: {x: 0.421875, y: 0.859375}
-    hasWeaponAngle: 1
-    weaponAngle: 80
-    isPuddle: 0
-  - sprite: {fileID: -6970338975001565896, guid: 054b3fe79d87a488d89ca78a2f43fcf4, type: 3}
-    head: {x: 0.03125, y: 0.71875}
-    hand: {x: 0.390625, y: 0.609375}
-    hasWeaponAngle: 1
-    weaponAngle: 45
-    isPuddle: 0
-  - sprite: {fileID: -4086282989218052681, guid: 054b3fe79d87a488d89ca78a2f43fcf4, type: 3}
-    head: {x: -0.03125, y: 0.8125}
-    hand: {x: -0.109375, y: 0.921875}
-    hasWeaponAngle: 1
-    weaponAngle: 110
-    isPuddle: 0
-  - sprite: {fileID: -1036829751155488467, guid: 054b3fe79d87a488d89ca78a2f43fcf4, type: 3}
-    head: {x: 0.0625, y: 0.71875}
-    hand: {x: 0.515625, y: 0.546875}
-    hasWeaponAngle: 1
-    weaponAngle: 20
-    isPuddle: 0
-  - sprite: {fileID: -4192489416121040599, guid: 054b3fe79d87a488d89ca78a2f43fcf4, type: 3}
-    head: {x: 0.09375, y: 0.59375}
-    hand: {x: 0.578125, y: 0.203125}
-    hasWeaponAngle: 1
-    weaponAngle: -45
-    isPuddle: 0
-  - sprite: {fileID: -85703509314576171, guid: 054b3fe79d87a488d89ca78a2f43fcf4, type: 3}
-    head: {x: 0.03125, y: 0.6875}
-    hand: {x: 0.421875, y: 0.359375}
-    hasWeaponAngle: 1
-    weaponAngle: -20
-    isPuddle: 0
-  - sprite: {fileID: 174890733060285598, guid: 211a67a4d2b3441e1a1cbb3b4bc9d1c4, type: 3}
-    head: {x: -0.09375, y: 0.65625}
-    hand: {x: 0.421875, y: 0.609375}
+  - sprite: {fileID: 288812082370619838, guid: ef910f800c8c74728a8846536886bada, type: 3}
+    head: {x: 0, y: 0.5625}
+    hand: {x: 0.234375, y: 0.359375}
     hasWeaponAngle: 0
     weaponAngle: 0
+    headAngle: 0
     isPuddle: 0
-  - sprite: {fileID: 628624477629575507, guid: 211a67a4d2b3441e1a1cbb3b4bc9d1c4, type: 3}
-    head: {x: -0.03125, y: 0.6875}
+  - sprite: {fileID: 88112138401852622, guid: ef910f800c8c74728a8846536886bada, type: 3}
+    head: {x: 0, y: 0.5625}
+    hand: {x: 0.234375, y: 0.359375}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -5506396569430446632, guid: efd1604b453b44d4cb433ab762776472, type: 3}
+    head: {x: 0.03125, y: 0.5625}
+    hand: {x: 0.328125, y: 0.390625}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -6468506891272526695, guid: efd1604b453b44d4cb433ab762776472, type: 3}
+    head: {x: 0, y: 0.5625}
     hand: {x: 0.296875, y: 0.390625}
     hasWeaponAngle: 0
     weaponAngle: 0
+    headAngle: 0
     isPuddle: 0
-  - sprite: {fileID: 2626787882775433894, guid: 5574326c9da7947b189b74f65f20292c, type: 3}
-    head: {x: 0, y: 0.03125}
-    hand: {x: 0.265625, y: 0.078125}
+  - sprite: {fileID: 2867660721040460573, guid: efd1604b453b44d4cb433ab762776472, type: 3}
+    head: {x: 0, y: 0.5625}
+    hand: {x: 0.265625, y: 0.359375}
     hasWeaponAngle: 0
     weaponAngle: 0
-    isPuddle: 1
-  - sprite: {fileID: 999867656984808070, guid: 5574326c9da7947b189b74f65f20292c, type: 3}
-    head: {x: 0, y: 0.15625}
-    hand: {x: 0.265625, y: 0.109375}
-    hasWeaponAngle: 0
-    weaponAngle: 0
-    isPuddle: 1
-  - sprite: {fileID: 1441045976053183008, guid: 5574326c9da7947b189b74f65f20292c, type: 3}
-    head: {x: 0, y: 0.4375}
-    hand: {x: 0.265625, y: 0.234375}
-    hasWeaponAngle: 0
-    weaponAngle: 0
-    isPuddle: 1
-  - sprite: {fileID: 6982115229754980091, guid: 5574326c9da7947b189b74f65f20292c, type: 3}
-    head: {x: 0, y: 0.78125}
-    hand: {x: 0.296875, y: 0.296875}
-    hasWeaponAngle: 0
-    weaponAngle: 0
+    headAngle: 0
     isPuddle: 0
-  - sprite: {fileID: 1125435950480673156, guid: 5574326c9da7947b189b74f65f20292c, type: 3}
-    head: {x: 0, y: 0.65625}
-    hand: {x: 0.296875, y: 0.390625}
+  - sprite: {fileID: 8547736627706280077, guid: efd1604b453b44d4cb433ab762776472, type: 3}
+    head: {x: 0, y: 0.5625}
+    hand: {x: 0.203125, y: 0.359375}
     hasWeaponAngle: 0
     weaponAngle: 0
+    headAngle: 0
     isPuddle: 0
-  - sprite: {fileID: 5322744928420298250, guid: 5574326c9da7947b189b74f65f20292c, type: 3}
-    head: {x: 0, y: 0.71875}
-    hand: {x: 0.328125, y: 0.453125}
+  - sprite: {fileID: -7093886353764162167, guid: efd1604b453b44d4cb433ab762776472, type: 3}
+    head: {x: 0, y: 0.5625}
+    hand: {x: 0.171875, y: 0.328125}
     hasWeaponAngle: 0
     weaponAngle: 0
+    headAngle: 0
     isPuddle: 0
-  - sprite: {fileID: -591900234530873044, guid: 7482980b94ee641ca821aede15c875cb, type: 3}
-    head: {x: 0, y: 0.71875}
-    hand: {x: 0.296875, y: 0.453125}
+  - sprite: {fileID: -6339576076545015038, guid: efd1604b453b44d4cb433ab762776472, type: 3}
+    head: {x: 0, y: 0.5625}
+    hand: {x: 0.171875, y: 0.328125}
     hasWeaponAngle: 0
     weaponAngle: 0
+    headAngle: 0
     isPuddle: 0
-  - sprite: {fileID: -3856502434433527502, guid: 7482980b94ee641ca821aede15c875cb, type: 3}
-    head: {x: 0, y: 0.6875}
+  - sprite: {fileID: -1758034965156462642, guid: efd1604b453b44d4cb433ab762776472, type: 3}
+    head: {x: 0.03125, y: 0.5625}
+    hand: {x: 0.203125, y: 0.328125}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: 7020183071641666318, guid: efd1604b453b44d4cb433ab762776472, type: 3}
+    head: {x: 0.03125, y: 0.5625}
+    hand: {x: 0.234375, y: 0.359375}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: 5411020008517922539, guid: efd1604b453b44d4cb433ab762776472, type: 3}
+    head: {x: 0.03125, y: 0.5625}
+    hand: {x: 0.296875, y: 0.359375}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: 1540003400176911003, guid: efd1604b453b44d4cb433ab762776472, type: 3}
+    head: {x: 0.03125, y: 0.5625}
+    hand: {x: 0.328125, y: 0.390625}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -120082931947863227, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
+    head: {x: 0.03125, y: 0.53125}
+    hand: {x: 0.296875, y: 0.546875}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -8945482352318487286, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
+    head: {x: 0.03125, y: 0.53125}
+    hand: {x: 0.296875, y: 0.515625}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -5866300521285599216, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
+    head: {x: 0.03125, y: 0.5625}
     hand: {x: 0.296875, y: 0.421875}
     hasWeaponAngle: 0
     weaponAngle: 0
+    headAngle: 0
     isPuddle: 0
-  - sprite: {fileID: -1195540229460656425, guid: 7482980b94ee641ca821aede15c875cb, type: 3}
-    head: {x: 0, y: 0.75}
-    hand: {x: 0.328125, y: 0.484375}
+  - sprite: {fileID: 8520237977262914431, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
+    head: {x: 0.03125, y: 0.5625}
+    hand: {x: 0.203125, y: 0.359375}
     hasWeaponAngle: 0
     weaponAngle: 0
+    headAngle: 0
     isPuddle: 0
-  - sprite: {fileID: 2275420945391414497, guid: 7482980b94ee641ca821aede15c875cb, type: 3}
-    head: {x: 0, y: 0.71875}
-    hand: {x: 0.359375, y: 0.453125}
+  - sprite: {fileID: 736213189225295222, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
+    head: {x: 0.03125, y: 0.5625}
+    hand: {x: 0.140625, y: 0.359375}
     hasWeaponAngle: 0
     weaponAngle: 0
+    headAngle: 0
     isPuddle: 0
-  - sprite: {fileID: 2181478119239630511, guid: 7482980b94ee641ca821aede15c875cb, type: 3}
+  - sprite: {fileID: -6400537313937794628, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
+    head: {x: 0.03125, y: 0.53125}
+    hand: {x: 0.109375, y: 0.328125}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -1176002405587147432, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
+    head: {x: 0.03125, y: 0.53125}
+    hand: {x: 0.140625, y: 0.328125}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: 7915226757052898778, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
+    head: {x: 0.03125, y: 0.5625}
+    hand: {x: 0.234375, y: 0.359375}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -8027691884368038174, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
+    head: {x: 0.03125, y: 0.5625}
+    hand: {x: 0.296875, y: 0.453125}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -3710670924457604171, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
+    head: {x: 0.03125, y: 0.5625}
+    hand: {x: 0.328125, y: 0.546875}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -6310855605156940167, guid: 8d6b51935a6ef453590117661c7ad7f4, type: 3}
+    head: {x: 0, y: 0.5625}
+    hand: {x: 0.265625, y: 0.359375}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -4236481162103799272, guid: 8d6b51935a6ef453590117661c7ad7f4, type: 3}
+    head: {x: 0.03125, y: 0.4375}
+    hand: {x: 0.140625, y: 0.296875}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -4579081673230620085, guid: 8d6b51935a6ef453590117661c7ad7f4, type: 3}
+    head: {x: 0, y: 0.59375}
+    hand: {x: 0.203125, y: 0.359375}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: 3387223614926023973, guid: 8d6b51935a6ef453590117661c7ad7f4, type: 3}
     head: {x: 0, y: 0.6875}
-    hand: {x: 0.359375, y: 0.421875}
+    hand: {x: 0.265625, y: 0.453125}
     hasWeaponAngle: 0
     weaponAngle: 0
+    headAngle: 0
     isPuddle: 0
-  - sprite: {fileID: 2938605788577151403, guid: 7482980b94ee641ca821aede15c875cb, type: 3}
-    head: {x: 0, y: 0.75}
+  - sprite: {fileID: 6709223292220105504, guid: 8d6b51935a6ef453590117661c7ad7f4, type: 3}
+    head: {x: 0, y: 0.65625}
     hand: {x: 0.328125, y: 0.484375}
     hasWeaponAngle: 0
     weaponAngle: 0
+    headAngle: 0
     isPuddle: 0
-  - sprite: {fileID: 5341052560675603318, guid: b83d9c7e66795457b99fba7ca3a7c51e, type: 3}
-    head: {x: 0, y: 0.78125}
-    hand: {x: 0.265625, y: 0.640625}
+  - sprite: {fileID: 8931880396496155562, guid: 8d6b51935a6ef453590117661c7ad7f4, type: 3}
+    head: {x: 0.03125, y: 0.5625}
+    hand: {x: 0.390625, y: 0.484375}
     hasWeaponAngle: 0
     weaponAngle: 0
+    headAngle: 0
     isPuddle: 0
-  - sprite: {fileID: 219513701658252449, guid: b83d9c7e66795457b99fba7ca3a7c51e, type: 3}
-    head: {x: 0, y: 0.78125}
-    hand: {x: 0.265625, y: 0.671875}
+  - sprite: {fileID: 7722185909329956899, guid: 6f1b83ae8180a4b2f8f1502facd35c81, type: 3}
+    head: {x: 0.03125, y: 0.59375}
+    hand: {x: 0.359375, y: 0.640625}
     hasWeaponAngle: 0
     weaponAngle: 0
+    headAngle: 0
     isPuddle: 0
-  - sprite: {fileID: -6885178168618436582, guid: 22565498c5a314622a107df588535da7, type: 3}
-    head: {x: 0, y: 0.71875}
-    hand: {x: 0.328125, y: 0.453125}
+  - sprite: {fileID: -1403683183157420278, guid: 6f1b83ae8180a4b2f8f1502facd35c81, type: 3}
+    head: {x: 0.03125, y: 0.59375}
+    hand: {x: 0.359375, y: 0.609375}
     hasWeaponAngle: 0
     weaponAngle: 0
+    headAngle: 0
     isPuddle: 0
-  - sprite: {fileID: -2137762893443716308, guid: 22565498c5a314622a107df588535da7, type: 3}
-    head: {x: 0, y: 0.65625}
-    hand: {x: 0.296875, y: 0.390625}
+  - sprite: {fileID: 7335551346836266996, guid: 6f1b83ae8180a4b2f8f1502facd35c81, type: 3}
+    head: {x: 0.03125, y: 0.59375}
+    hand: {x: 0.359375, y: 0.578125}
     hasWeaponAngle: 0
     weaponAngle: 0
+    headAngle: 0
     isPuddle: 0
-  - sprite: {fileID: 348594241329905305, guid: 22565498c5a314622a107df588535da7, type: 3}
-    head: {x: 0, y: 0.4375}
+  - sprite: {fileID: 2460500456904151717, guid: 6f1b83ae8180a4b2f8f1502facd35c81, type: 3}
+    head: {x: 0.03125, y: 0.59375}
+    hand: {x: 0.359375, y: 0.640625}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -3492246201493660823, guid: 5fe1340649edd4a90b872858a5f81696, type: 3}
+    head: {x: 0.03125, y: 0.5}
+    hand: {x: 0.359375, y: 0.484375}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -6739441712499179484, guid: 5fe1340649edd4a90b872858a5f81696, type: 3}
+    head: {x: 0.03125, y: 0.40625}
+    hand: {x: 0.359375, y: 0.328125}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -5488277072360054804, guid: 5fe1340649edd4a90b872858a5f81696, type: 3}
+    head: {x: 0, y: 0.5625}
+    hand: {x: 0.265625, y: 0.359375}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -4997354876560688122, guid: 41048e10c0e6c429f8259c7d18f14cae, type: 3}
+    head: {x: 0.09375, y: 0.53125}
+    hand: {x: -0.265625, y: 0.484375}
+    hasWeaponAngle: 1
+    weaponAngle: 172
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: 5455058335158616906, guid: 41048e10c0e6c429f8259c7d18f14cae, type: 3}
+    head: {x: 0.15625, y: 0.46875}
+    hand: {x: -0.203125, y: 0.421875}
+    hasWeaponAngle: 1
+    weaponAngle: 172
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -8476880674669700801, guid: 41048e10c0e6c429f8259c7d18f14cae, type: 3}
+    head: {x: 0.15625, y: 0.46875}
+    hand: {x: -0.203125, y: 0.421875}
+    hasWeaponAngle: 1
+    weaponAngle: 172
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: 7990211890994979493, guid: 41048e10c0e6c429f8259c7d18f14cae, type: 3}
+    head: {x: 0.125, y: 0.46875}
+    hand: {x: -0.234375, y: 0.421875}
+    hasWeaponAngle: 1
+    weaponAngle: 172
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -3386129259299434310, guid: 629d1d2d33f1f40e4935c903ed4903e4, type: 3}
+    head: {x: 0, y: 0.5625}
+    hand: {x: 0.265625, y: 0.359375}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: 3171273231185897220, guid: 629d1d2d33f1f40e4935c903ed4903e4, type: 3}
+    head: {x: -0.125, y: 0.5}
+    hand: {x: 0.234375, y: 0.546875}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -4275242198306072620, guid: 629d1d2d33f1f40e4935c903ed4903e4, type: 3}
+    head: {x: -0.125, y: 0.5}
+    hand: {x: 0.265625, y: 0.546875}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -4588120362154187710, guid: 629d1d2d33f1f40e4935c903ed4903e4, type: 3}
+    head: {x: -0.0625, y: 0.5625}
+    hand: {x: 0.296875, y: 0.453125}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -1463367357785833462, guid: 296c0999252764075b9fb9a92426fccf, type: 3}
+    head: {x: 0.09375, y: 0.09375}
+    hand: {x: 0.296875, y: 0.140625}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: -20
+    isPuddle: 1
+  - sprite: {fileID: -9216002507062162584, guid: 296c0999252764075b9fb9a92426fccf, type: 3}
+    head: {x: 0.09375, y: 0.125}
+    hand: {x: 0.265625, y: 0.140625}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: -27
+    isPuddle: 1
+  - sprite: {fileID: 8192511273429563663, guid: 296c0999252764075b9fb9a92426fccf, type: 3}
+    head: {x: 0.09375, y: 0.15625}
+    hand: {x: 0.234375, y: 0.140625}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: -30
+    isPuddle: 1
+  - sprite: {fileID: 4456265366949147225, guid: 296c0999252764075b9fb9a92426fccf, type: 3}
+    head: {x: 0.09375, y: 0.1875}
+    hand: {x: 0.234375, y: 0.140625}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: -27
+    isPuddle: 1
+  - sprite: {fileID: 134673608803966810, guid: 296c0999252764075b9fb9a92426fccf, type: 3}
+    head: {x: 0.09375, y: 0.28125}
+    hand: {x: 0.265625, y: 0.171875}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: -19
+    isPuddle: 1
+  - sprite: {fileID: 6376199597918494878, guid: 296c0999252764075b9fb9a92426fccf, type: 3}
+    head: {x: 0.09375, y: 0.375}
     hand: {x: 0.265625, y: 0.234375}
     hasWeaponAngle: 0
     weaponAngle: 0
-    isPuddle: 1
-  - sprite: {fileID: 3469833956944576499, guid: 22565498c5a314622a107df588535da7, type: 3}
-    head: {x: 0, y: 0.15625}
-    hand: {x: 0.265625, y: 0.109375}
+    headAngle: -11
+    isPuddle: 0
+  - sprite: {fileID: 5550707020542410872, guid: 296c0999252764075b9fb9a92426fccf, type: 3}
+    head: {x: 0.03125, y: 0.53125}
+    hand: {x: 0.265625, y: 0.328125}
     hasWeaponAngle: 0
     weaponAngle: 0
-    isPuddle: 1
-  - sprite: {fileID: -1346782655278464381, guid: 22565498c5a314622a107df588535da7, type: 3}
-    head: {x: 0, y: 0.03125}
-    hand: {x: 0.265625, y: 0.078125}
+    headAngle: -1
+    isPuddle: 0
+  - sprite: {fileID: 7390663178658468786, guid: 296c0999252764075b9fb9a92426fccf, type: 3}
+    head: {x: 0, y: 0.625}
+    hand: {x: 0.265625, y: 0.421875}
     hasWeaponAngle: 0
     weaponAngle: 0
+    headAngle: 6
+    isPuddle: 0
+  - sprite: {fileID: 7061379451538194695, guid: 296c0999252764075b9fb9a92426fccf, type: 3}
+    head: {x: 0, y: 0.625}
+    hand: {x: 0.265625, y: 0.421875}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 4
+    isPuddle: 0
+  - sprite: {fileID: 6218880320080153549, guid: 296c0999252764075b9fb9a92426fccf, type: 3}
+    head: {x: 0, y: 0.5625}
+    hand: {x: 0.265625, y: 0.359375}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 2
+    isPuddle: 0
+  - sprite: {fileID: 1685074945431812202, guid: b76b4c55336ec4966b27d402de940a85, type: 3}
+    head: {x: 0, y: 0.5625}
+    hand: {x: 0.265625, y: 0.359375}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 2
+    isPuddle: 0
+  - sprite: {fileID: -2501669997360025980, guid: b76b4c55336ec4966b27d402de940a85, type: 3}
+    head: {x: -0.0625, y: 0.5625}
+    hand: {x: 0.328125, y: 0.453125}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 17
+    isPuddle: 0
+  - sprite: {fileID: -1862862977449300211, guid: b76b4c55336ec4966b27d402de940a85, type: 3}
+    head: {x: -0.0625, y: 0.5}
+    hand: {x: 0.328125, y: 0.453125}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 20
+    isPuddle: 0
+  - sprite: {fileID: 527690844837090554, guid: b76b4c55336ec4966b27d402de940a85, type: 3}
+    head: {x: -0.03125, y: 0.4375}
+    hand: {x: 0.296875, y: 0.328125}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: 8
+    isPuddle: 0
+  - sprite: {fileID: -8078088194510677045, guid: b76b4c55336ec4966b27d402de940a85, type: 3}
+    head: {x: 0, y: 0.375}
+    hand: {x: 0.265625, y: 0.203125}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: -9
     isPuddle: 1
+  - sprite: {fileID: -8549609075931169406, guid: b76b4c55336ec4966b27d402de940a85, type: 3}
+    head: {x: 0.0625, y: 0.3125}
+    hand: {x: 0.234375, y: 0.171875}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: -20
+    isPuddle: 1
+  - sprite: {fileID: -1926253981430977042, guid: b76b4c55336ec4966b27d402de940a85, type: 3}
+    head: {x: 0.125, y: 0.1875}
+    hand: {x: 0.265625, y: 0.171875}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: -24
+    isPuddle: 1
+  - sprite: {fileID: 5601826224849468281, guid: b76b4c55336ec4966b27d402de940a85, type: 3}
+    head: {x: 0.125, y: 0.09375}
+    hand: {x: 0.296875, y: 0.140625}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: -21
+    isPuddle: 1
+  - sprite: {fileID: -123685792256963116, guid: b76b4c55336ec4966b27d402de940a85, type: 3}
+    head: {x: 0.09375, y: 0.09375}
+    hand: {x: 0.296875, y: 0.140625}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: -15
+    isPuddle: 1
+  - sprite: {fileID: 2461389844179208413, guid: b76b4c55336ec4966b27d402de940a85, type: 3}
+    head: {x: 0.09375, y: 0.09375}
+    hand: {x: 0.296875, y: 0.140625}
+    hasWeaponAngle: 0
+    weaponAngle: 0
+    headAngle: -11
+    isPuddle: 1
+  - sprite: {fileID: -2197085903468725478, guid: 560b057da3cc84769aaf236271a634c1, type: 3}
+    head: {x: 0.03125, y: 0.5625}
+    hand: {x: 0.140625, y: 0.546875}
+    hasWeaponAngle: 1
+    weaponAngle: 163
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: 6895614187995652296, guid: 560b057da3cc84769aaf236271a634c1, type: 3}
+    head: {x: 0.03125, y: 0.5625}
+    hand: {x: 0.140625, y: 0.546875}
+    hasWeaponAngle: 1
+    weaponAngle: 172
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: 2283109388756358322, guid: 560b057da3cc84769aaf236271a634c1, type: 3}
+    head: {x: 0.0625, y: 0.53125}
+    hand: {x: 0.234375, y: 0.515625}
+    hasWeaponAngle: 1
+    weaponAngle: 55
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -4868365452964700738, guid: 560b057da3cc84769aaf236271a634c1, type: 3}
+    head: {x: 0.0625, y: 0.53125}
+    hand: {x: 0.359375, y: 0.515625}
+    hasWeaponAngle: 1
+    weaponAngle: -1
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -5664534531754216215, guid: 560b057da3cc84769aaf236271a634c1, type: 3}
+    head: {x: 0.0625, y: 0.53125}
+    hand: {x: 0.328125, y: 0.515625}
+    hasWeaponAngle: 1
+    weaponAngle: -5
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: 3804007244326958772, guid: 560b057da3cc84769aaf236271a634c1, type: 3}
+    head: {x: 0.0625, y: 0.53125}
+    hand: {x: 0.234375, y: 0.515625}
+    hasWeaponAngle: 1
+    weaponAngle: -90
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -642808104139483202, guid: 560b057da3cc84769aaf236271a634c1, type: 3}
+    head: {x: 0.0625, y: 0.53125}
+    hand: {x: 0.203125, y: 0.515625}
+    hasWeaponAngle: 1
+    weaponAngle: -153
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: 9170276607772359281, guid: 560b057da3cc84769aaf236271a634c1, type: 3}
+    head: {x: 0.03125, y: 0.53125}
+    hand: {x: 0.203125, y: 0.515625}
+    hasWeaponAngle: 1
+    weaponAngle: -158
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: 1283694665188501005, guid: 560b057da3cc84769aaf236271a634c1, type: 3}
+    head: {x: 0.0625, y: 0.5}
+    hand: {x: 0.171875, y: 0.359375}
+    hasWeaponAngle: 1
+    weaponAngle: -118
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -7158787060655550771, guid: 560b057da3cc84769aaf236271a634c1, type: 3}
+    head: {x: 0.0625, y: 0.5}
+    hand: {x: 0.140625, y: 0.359375}
+    hasWeaponAngle: 1
+    weaponAngle: -130
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -2818584450574709785, guid: 560b057da3cc84769aaf236271a634c1, type: 3}
+    head: {x: 0.0625, y: 0.53125}
+    hand: {x: 0.234375, y: 0.359375}
+    hasWeaponAngle: 1
+    weaponAngle: -96
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -5039547058781108143, guid: 560b057da3cc84769aaf236271a634c1, type: 3}
+    head: {x: 0.03125, y: 0.59375}
+    hand: {x: 0.328125, y: 0.421875}
+    hasWeaponAngle: 1
+    weaponAngle: -39
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -2683817712011826885, guid: 560b057da3cc84769aaf236271a634c1, type: 3}
+    head: {x: 0.03125, y: 0.59375}
+    hand: {x: 0.390625, y: 0.609375}
+    hasWeaponAngle: 1
+    weaponAngle: 39
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -2601208854816915448, guid: 560b057da3cc84769aaf236271a634c1, type: 3}
+    head: {x: 0, y: 0.59375}
+    hand: {x: 0.359375, y: 0.796875}
+    hasWeaponAngle: 1
+    weaponAngle: 79
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -8278332556552878119, guid: 560b057da3cc84769aaf236271a634c1, type: 3}
+    head: {x: 0, y: 0.59375}
+    hand: {x: 0.328125, y: 0.796875}
+    hasWeaponAngle: 1
+    weaponAngle: 91
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: 7586897449403343355, guid: 560b057da3cc84769aaf236271a634c1, type: 3}
+    head: {x: 0, y: 0.59375}
+    hand: {x: 0.328125, y: 0.796875}
+    hasWeaponAngle: 1
+    weaponAngle: 96
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -3473415849989696558, guid: 560b057da3cc84769aaf236271a634c1, type: 3}
+    head: {x: -0.03125, y: 0.5625}
+    hand: {x: 0.265625, y: 0.765625}
+    hasWeaponAngle: 1
+    weaponAngle: 109
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: 7968851371229851453, guid: 560b057da3cc84769aaf236271a634c1, type: 3}
+    head: {x: -0.09375, y: 0.625}
+    hand: {x: 0.203125, y: 0.828125}
+    hasWeaponAngle: 1
+    weaponAngle: 125
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -6173471392135797434, guid: 560b057da3cc84769aaf236271a634c1, type: 3}
+    head: {x: -0.09375, y: 0.625}
+    hand: {x: 0.234375, y: 0.828125}
+    hasWeaponAngle: 1
+    weaponAngle: 120
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -7480934248670802461, guid: 560b057da3cc84769aaf236271a634c1, type: 3}
+    head: {x: 0.0625, y: 0.53125}
+    hand: {x: 0.359375, y: 0.703125}
+    hasWeaponAngle: 1
+    weaponAngle: 63
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: 4566588660590516346, guid: 560b057da3cc84769aaf236271a634c1, type: 3}
+    head: {x: 0.125, y: 0.375}
+    hand: {x: 0.390625, y: 0.328125}
+    hasWeaponAngle: 1
+    weaponAngle: -26
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: 1578130765367186205, guid: 560b057da3cc84769aaf236271a634c1, type: 3}
+    head: {x: 0.125, y: 0.375}
+    hand: {x: 0.390625, y: 0.296875}
+    hasWeaponAngle: 1
+    weaponAngle: -31
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -7689928999592162639, guid: 560b057da3cc84769aaf236271a634c1, type: 3}
+    head: {x: 0.125, y: 0.40625}
+    hand: {x: 0.390625, y: 0.328125}
+    hasWeaponAngle: 1
+    weaponAngle: -32
+    headAngle: 0
+    isPuddle: 0
+  - sprite: {fileID: -8264111668536916963, guid: 560b057da3cc84769aaf236271a634c1, type: 3}
+    head: {x: 0.125, y: 0.40625}
+    hand: {x: 0.390625, y: 0.328125}
+    hasWeaponAngle: 1
+    weaponAngle: -31
+    headAngle: 0
+    isPuddle: 0
   heads:
   - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-    eyes: {x: 0, y: 0.328125}
-    wickTip: {x: -0.03125, y: 0.75}
+    eyes: {x: 0.0625, y: 0.359375}
+    wickTip: {x: -0.03125, y: 0.78125}
   - sprite: {fileID: 2571523290294797366, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-    eyes: {x: 0, y: 0.296875}
-    wickTip: {x: -0.03125, y: 0.65625}
+    eyes: {x: 0.0625, y: 0.296875}
+    wickTip: {x: -0.03125, y: 0.71875}
   - sprite: {fileID: 1601261091634197530, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-    eyes: {x: 0, y: 0.203125}
-    wickTip: {x: 0.03125, y: 0.53125}
+    eyes: {x: 0.0625, y: 0.203125}
+    wickTip: {x: 0, y: 0.5625}
   - sprite: {fileID: -1060762605781742153, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-    eyes: {x: 0, y: 0.171875}
-    wickTip: {x: 0.09375, y: 0.34375}
+    eyes: {x: 0.0625, y: 0.203125}
+    wickTip: {x: 0, y: 0.46875}
