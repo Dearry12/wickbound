@@ -1,0 +1,508 @@
+fileFormatVersion: 2
+guid: 9b8f75d32d02e42e7b445a6f6bcf8755
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8089895646035067404
+    second: fx_snuff_wave_0
+  - first:
+      213: -3792156261188032209
+    second: fx_snuff_wave_1
+  - first:
+      213: -293923092815643992
+    second: fx_snuff_wave_2
+  - first:
+      213: -8725971999796736445
+    second: fx_snuff_wave_3
+  - first:
+      213: 4368177667781228446
+    second: fx_snuff_wave_4
+  - first:
+      213: 7833294330169507364
+    second: fx_snuff_wave_5
+  - first:
+      213: -8711544927345684499
+    second: fx_snuff_wave_6
+  - first:
+      213: -2001897610923031093
+    second: fx_snuff_wave_7
+  - first:
+      213: -5076912531519483051
+    second: fx_snuff_wave_8
+  - first:
+      213: 5646467691233008612
+    second: fx_snuff_wave_9
+  - first:
+      213: -310339656509222386
+    second: fx_snuff_wave_10
+  - first:
+      213: 6486651828193164876
+    second: fx_snuff_wave_11
+  - first:
+      213: 2641053639754834574
+    second: fx_snuff_wave_12
+  - first:
+      213: 142547184020808220
+    second: fx_snuff_wave_13
+  - first:
+      213: 1006051064955917869
+    second: fx_snuff_wave_14
+  - first:
+      213: -6527347339966445526
+    second: fx_snuff_wave_15
+  - first:
+      213: 1377824356949992676
+    second: fx_snuff_wave_16
+  - first:
+      213: 1897509631602425455
+    second: fx_snuff_wave_17
+  - first:
+      213: 3789278728513620717
+    second: fx_snuff_wave_18
+  - first:
+      213: -6155230360084906454
+    second: fx_snuff_wave_19
+  - first:
+      213: -6748533002042907712
+    second: fx_snuff_wave_20
+  - first:
+      213: -6230897584113885808
+    second: fx_snuff_wave_21
+  - first:
+      213: 2103490019606131714
+    second: fx_snuff_wave_22
+  - first:
+      213: 6559599718682940369
+    second: fx_snuff_wave_23
+  - first:
+      213: -3050497372526100639
+    second: fx_snuff_wave_24
+  - first:
+      213: -443431289170577300
+    second: fx_snuff_wave_25
+  - first:
+      213: -3308804844385116127
+    second: fx_snuff_wave_26
+  - first:
+      213: 1492038645935400855
+    second: fx_snuff_wave_27
+  - first:
+      213: 2914677228807977059
+    second: fx_snuff_wave_28
+  - first:
+      213: 2185842643609734783
+    second: fx_snuff_wave_29
+  - first:
+      213: -219901734988574793
+    second: fx_snuff_wave_30
+  - first:
+      213: -8848593293232803824
+    second: fx_snuff_wave_31
+  - first:
+      213: -4243531332050487711
+    second: fx_snuff_wave_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fx_snuff_wave_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f340f6bb4ed6c4422b0a5c436a58762c
+      internalID: -8089895646035067404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_snuff_wave_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f8fc803a6f1043399235f56e7eb3abb
+      internalID: -3792156261188032209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_snuff_wave_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90f6f062f5b6e45c1b4a7cb01d5db75c
+      internalID: -293923092815643992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_snuff_wave_3
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ced3d099a7d214630aebf42bf73862cf
+      internalID: -8725971999796736445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_snuff_wave_4
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61531f178e8584f31966b89892f48ab7
+      internalID: 4368177667781228446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_snuff_wave_5
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f8e2f7a68c4a46a89278e870e0f6f83
+      internalID: 7833294330169507364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_snuff_wave_6
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 600abadb3799b4ba09d1ad59d95b52be
+      internalID: -8711544927345684499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_snuff_wave_7
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3842776a6e7094479ab5c19add3b189e
+      internalID: -2001897610923031093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_snuff_wave_8
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c41e99bbcae44fe49548d7b955f69b3
+      internalID: -5076912531519483051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_snuff_wave_9
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d06f9061ad4b4a84949b0ce89e88226
+      internalID: 5646467691233008612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_snuff_wave_10
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e152143217e2b45f38a909946ea21b18
+      internalID: -310339656509222386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_snuff_wave_11
+      rect:
+        serializedVersion: 2
+        x: 2816
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a35f607c21f3240ebb42a7c9ec813246
+      internalID: 6486651828193164876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e3809fcf95a354a939ceae26b228d311
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      fx_snuff_wave_0: -8089895646035067404
+      fx_snuff_wave_1: -3792156261188032209
+      fx_snuff_wave_10: -310339656509222386
+      fx_snuff_wave_11: 6486651828193164876
+      fx_snuff_wave_2: -293923092815643992
+      fx_snuff_wave_3: -8725971999796736445
+      fx_snuff_wave_4: 4368177667781228446
+      fx_snuff_wave_5: 7833294330169507364
+      fx_snuff_wave_6: -8711544927345684499
+      fx_snuff_wave_7: -2001897610923031093
+      fx_snuff_wave_8: -5076912531519483051
+      fx_snuff_wave_9: 5646467691233008612
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

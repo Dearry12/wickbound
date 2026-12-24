@@ -5,10 +5,20 @@ using UnityEngine;
 public class CrustedAshling : Ashling
 {
     [Header("Kerak")]
-    [SerializeField] private GameObject crust; // gambar kerak, menempel di badannya
     [SerializeField] private float staggerTime = 0.6f;
 
     public bool HasCrust { get; private set; } = true;
+
+    // Gambar berkeraknya punya nama yang sama dengan awalan "crust_".
+    public override string Pose
+    {
+        get
+        {
+            string pose = base.Pose;
+            if (!HasCrust) return pose;
+            return pose == "hurt" ? "crust_idle" : "crust_" + pose;
+        }
+    }
 
     protected override bool CanBeHurtBy(bool isBurst, HitKind kind) => !HasCrust;
 
@@ -16,21 +26,15 @@ public class CrustedAshling : Ashling
     {
         if (!HasCrust || (!isBurst && kind == HitKind.Strike)) return false;
 
-        SetCrust(false);
+        HasCrust = false;
         Stagger(staggerTime);
-        EffectPlayer.Play("crust_break", transform.position);
+        EffectPlayer.Play("ash_crust", transform.position);
         return true;
     }
 
     protected override void OnRevive()
     {
         base.OnRevive();
-        SetCrust(true);
-    }
-
-    private void SetCrust(bool hasCrust)
-    {
-        HasCrust = hasCrust;
-        crust.SetActive(hasCrust);
+        HasCrust = true;
     }
 }

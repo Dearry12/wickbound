@@ -1,0 +1,17 @@
+{
+ "name": "tudung",
+ "cellX": 128,
+ "cellY": 48,
+ "footX": 64,
+ "footY": 43,
+ "clips": [
+  {
+   "name": "diam",
+   "frames": 1,
+   "loop": false,
+   "seconds": 0.0,
+   "stride": 0.0,
+   "hands": []
+  }
+ ]
+}

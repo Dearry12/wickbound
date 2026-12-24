@@ -401,6 +401,206 @@
    ],
    "seconds": 0.367,
    "note": "Tudung menghantam lantai. Putih pucat karena ini serangan musuh"
+  },
+  "ash_lunge": {
+   "file": "fx_ash_lunge.png",
+   "cell": [
+    96,
+    48
+   ],
+   "frames": 9,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    62,
+    18
+   ],
+   "pivot": [
+    0.64583,
+    0.375
+   ],
+   "seconds": 0.3,
+   "note": "Ashling menolak lantai. Debu tersembur ke belakang"
+  },
+  "ash_land": {
+   "file": "fx_ash_land.png",
+   "cell": [
+    112,
+    48
+   ],
+   "frames": 10,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    50,
+    18
+   ],
+   "pivot": [
+    0.44643,
+    0.375
+   ],
+   "seconds": 0.333,
+   "note": "Ashling mendarat dan terseret. Debu ke depan dan belakang"
+  },
+  "ash_crumble": {
+   "file": "fx_ash_crumble.png",
+   "cell": [
+    112,
+    72
+   ],
+   "frames": 16,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    56,
+    18
+   ],
+   "pivot": [
+    0.5,
+    0.25
+   ],
+   "seconds": 0.533,
+   "note": "Ashling runtuh menjadi arang dan debu"
+  },
+  "ash_crust": {
+   "file": "fx_ash_crust.png",
+   "cell": [
+    128,
+    96
+   ],
+   "frames": 14,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    64,
+    32
+   ],
+   "pivot": [
+    0.5,
+    0.33333
+   ],
+   "seconds": 0.467,
+   "note": "Kerak Crusted Ashling pecah: lempeng abu terlempar, tanpa api"
+  },
+  "moth_trail": {
+   "file": "fx_moth_trail.png",
+   "cell": [
+    40,
+    40
+   ],
+   "frames": 7,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    20,
+    20
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "seconds": 0.233,
+   "note": "Serbuk sayap yang tertinggal saat Pale Moth menukik"
+  },
+  "moth_fade": {
+   "file": "fx_moth_fade.png",
+   "cell": [
+    96,
+    80
+   ],
+   "frames": 14,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    48,
+    44
+   ],
+   "pivot": [
+    0.5,
+    0.55
+   ],
+   "seconds": 0.467,
+   "note": "Pale Moth hancur menjadi serbuk"
+  },
+  "hood_sweep": {
+   "file": "fx_hood_sweep.png",
+   "cell": [
+    176,
+    64
+   ],
+   "frames": 12,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    124,
+    26
+   ],
+   "pivot": [
+    0.70455,
+    0.40625
+   ],
+   "seconds": 0.4,
+   "note": "Tudung menyapu lantai. Mengikuti tudung, debu tertinggal di belakangnya"
+  },
+  "ash_spit": {
+   "file": "fx_ash_spit.png",
+   "cell": [
+    64,
+    64
+   ],
+   "frames": 8,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    32,
+    22
+   ],
+   "pivot": [
+    0.5,
+    0.34375
+   ],
+   "seconds": 0.267,
+   "note": "Cinder Spitter meludah. Pivot di tengah badannya, mulutnya di atas"
+  },
+  "ash_burst": {
+   "file": "fx_ash_burst.png",
+   "cell": [
+    72,
+    64
+   ],
+   "frames": 10,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    36,
+    32
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "seconds": 0.333,
+   "note": "Gumpalan abu pecah mengenai dinding, lantai, atau Kindler"
+  },
+  "snuff_wave": {
+   "file": "fx_snuff_wave.png",
+   "cell": [
+    256,
+    256
+   ],
+   "frames": 12,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    128,
+    128
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "seconds": 0.4,
+   "note": "Semua api arena padam: gelombang dingin dari tudung"
   }
  }
 }

@@ -1,0 +1,541 @@
+fileFormatVersion: 2
+guid: cfea4dd5a216f4d8890a558a6137a49f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6807813272740752711
+    second: pale_moth_death_0
+  - first:
+      213: 4083254182338851447
+    second: pale_moth_death_1
+  - first:
+      213: 5340725364176422585
+    second: pale_moth_death_2
+  - first:
+      213: 6019679743575706884
+    second: pale_moth_death_3
+  - first:
+      213: -1674973139223252578
+    second: pale_moth_death_4
+  - first:
+      213: 8839453119099488392
+    second: pale_moth_death_5
+  - first:
+      213: 53724321036402889
+    second: pale_moth_death_6
+  - first:
+      213: -3609480569554936591
+    second: pale_moth_death_7
+  - first:
+      213: -7125060902152827246
+    second: pale_moth_death_8
+  - first:
+      213: 2005878919239359100
+    second: pale_moth_death_9
+  - first:
+      213: 2275570428767190550
+    second: pale_moth_death_10
+  - first:
+      213: 1438150235824959972
+    second: pale_moth_death_11
+  - first:
+      213: 5294558555729355005
+    second: pale_moth_death_12
+  - first:
+      213: -4626347087997899823
+    second: pale_moth_death_13
+  - first:
+      213: 3008401676775214380
+    second: pale_moth_death_14
+  - first:
+      213: -3879819711024256967
+    second: pale_moth_death_15
+  - first:
+      213: 266424810636828969
+    second: pale_moth_death_16
+  - first:
+      213: -7053776822360897945
+    second: pale_moth_death_17
+  - first:
+      213: 9166805406803297849
+    second: pale_moth_death_18
+  - first:
+      213: -815214539205540297
+    second: pale_moth_death_19
+  - first:
+      213: 8093014076855312476
+    second: pale_moth_death_20
+  - first:
+      213: 4545312949500132967
+    second: pale_moth_death_21
+  - first:
+      213: -4196527900560671591
+    second: pale_moth_death_22
+  - first:
+      213: 5906795644864780084
+    second: pale_moth_death_23
+  - first:
+      213: -1382935327567090310
+    second: pale_moth_death_24
+  - first:
+      213: 8325787885810022751
+    second: pale_moth_death_25
+  - first:
+      213: 6036838339331659029
+    second: pale_moth_death_26
+  - first:
+      213: 8056734561370022637
+    second: pale_moth_death_27
+  - first:
+      213: -8363659911842712254
+    second: pale_moth_death_28
+  - first:
+      213: -5735571516668174555
+    second: pale_moth_death_29
+  - first:
+      213: -3198031332734397066
+    second: pale_moth_death_30
+  - first:
+      213: 5645600466529275926
+    second: pale_moth_death_31
+  - first:
+      213: -1396780227059447252
+    second: pale_moth_death_32
+  - first:
+      213: -3507287232387762080
+    second: pale_moth_death_33
+  - first:
+      213: -5573656826619759236
+    second: pale_moth_death_34
+  - first:
+      213: 1330781627984468994
+    second: pale_moth_death_35
+  - first:
+      213: -4319432608473169475
+    second: pale_moth_death_36
+  - first:
+      213: -2196977600924748788
+    second: pale_moth_death_37
+  - first:
+      213: 2331996896922737058
+    second: pale_moth_death_38
+  - first:
+      213: 6110864729119679001
+    second: pale_moth_death_39
+  - first:
+      213: 5634086799166716364
+    second: pale_moth_death_40
+  - first:
+      213: 4797738385786176769
+    second: pale_moth_death_41
+  - first:
+      213: 5730559171456288463
+    second: pale_moth_death_42
+  - first:
+      213: 7337127844312819886
+    second: pale_moth_death_43
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pale_moth_death_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74de6ea2a163a7e50800000000000000
+      internalID: 6807813272740752711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pale_moth_death_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7727fe97b02aaa830800000000000000
+      internalID: 4083254182338851447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pale_moth_death_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b687ae1c611e1a40800000000000000
+      internalID: 5340725364176422585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pale_moth_death_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40dc17945d23a8350800000000000000
+      internalID: 6019679743575706884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pale_moth_death_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e91f644edcc41c8e0800000000000000
+      internalID: -1674973139223252578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pale_moth_death_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 888c4a447cb0caa70800000000000000
+      internalID: 8839453119099488392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pale_moth_death_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c08c2f3cfddeb000800000000000000
+      internalID: 53724321036402889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pale_moth_death_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fcd00cbb8c88edc0800000000000000
+      internalID: -3609480569554936591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pale_moth_death_8
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29e08241cd2be1d90800000000000000
+      internalID: -7125060902152827246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pale_moth_death_9
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7ad4bbdf3056db10800000000000000
+      internalID: 2005878919239359100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pale_moth_death_10
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61e3d0c9f33749f10800000000000000
+      internalID: 2275570428767190550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pale_moth_death_11
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e1bdf3150655f310800000000000000
+      internalID: 1438150235824959972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9d826e92628984c6887a2d2b24f6d8cf
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      pale_moth_death_0: 6807813272740752711
+      pale_moth_death_1: 4083254182338851447
+      pale_moth_death_10: 2275570428767190550
+      pale_moth_death_11: 1438150235824959972
+      pale_moth_death_2: 5340725364176422585
+      pale_moth_death_3: 6019679743575706884
+      pale_moth_death_4: -1674973139223252578
+      pale_moth_death_5: 8839453119099488392
+      pale_moth_death_6: 53724321036402889
+      pale_moth_death_7: -3609480569554936591
+      pale_moth_death_8: -7125060902152827246
+      pale_moth_death_9: 2005878919239359100
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

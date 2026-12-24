@@ -50,13 +50,8 @@ public class Snuffer : Enemy
     // Memadamkan arena juga memadamkan semua bara.
     private const float ArenaWidth = 60f;
 
-    // Tinggi badannya saat berlutut. Diganti animasi setelah modelnya jadi.
+    // Tinggi kotak kena pukulnya saat berlutut, dibanding saat berdiri.
     private const float KneelHeight = 0.6f;
-
-    private static readonly Color BodyColor = new Color(0.30f, 0.27f, 0.25f);
-    private static readonly Color HoodColor = new Color(0.20f, 0.19f, 0.18f);
-    private static readonly Color WarningColor = new Color(0.85f, 0.87f, 0.89f);
-    private static readonly Color StuckColor = new Color(0.42f, 0.48f, 0.55f);
 
     private State state;
     private int patternStep;
@@ -66,6 +61,7 @@ public class Snuffer : Enemy
     private float lockedX;
     private float slamHeight;
     private bool isDark;
+    private bool isRising;
     private float standingHeight;
     private bool slamsFromHigh;
     private float sweepDirection;
@@ -93,6 +89,44 @@ public class Snuffer : Enemy
     // 0 di awal keadaan, 1 di akhir.
     private float Progress => stateDuration <= 0f ? 1f : Mathf.Clamp(1f - stateTimer / stateDuration, 0f, 1f);
 
+    public override string Pose
+    {
+        get
+        {
+            switch (state)
+            {
+                case State.Walk: return "walk";
+                case State.SlamWindup: return "slam_windup";
+                case State.Slam: return "slam";
+                case State.Stuck: return "stuck";
+                case State.SweepWindup: return "sweep_windup";
+                case State.Sweep: return "sweep";
+                case State.HoodReturn: return isRising ? "rise" : "return";
+                case State.Darken: return "slam_windup";
+                case State.Collapse: return "collapse";
+                case State.Kneel: return "kneel";
+                default: return "breather";
+            }
+        }
+    }
+
+    public override float PoseProgress => Progress;
+
+    // Setelah kalah di arenanya, SnufferFarewell yang melanjutkan gambarnya.
+    public override bool PlaysDeath => farewell == null;
+
+    // Lebih terang hanya untuk saat ia benar-benar bisa dilukai.
+    protected override Color PoseTint => IsOpen ? Open : Color.clear;
+    private bool IsOpen => isDark ? state == State.Kneel : state == State.Stuck || state == State.Breather;
+
+    // Menghadap pemain, kecuali selama serangannya berjalan.
+    private void Turn(float toTarget)
+    {
+        if (state == State.SweepWindup) Facing = sweepDirection;
+        bool committed = state == State.Slam || state == State.Stuck || state == State.SweepWindup || state == State.Sweep || IsYielding;
+        if (!committed && Mathf.Abs(toTarget) > 0.3f) Facing = Mathf.Sign(toTarget);
+    }
+
     protected override void Awake()
     {
         base.Awake();
@@ -105,6 +139,7 @@ public class Snuffer : Enemy
         float toTarget = TargetPosition.x - body.position.x;
 
         if (isDark && arena.AllLit && !IsYielding) BeginCollapse();
+        Turn(toTarget);
 
         switch (state)
         {
@@ -290,6 +325,7 @@ public class Snuffer : Enemy
         if (stateTimer > 0f) return;
 
         arena.PutOutAll();
+        EffectPlayer.Play("snuff_wave", hood.transform.position);
         Ember.ExtinguishWithin(body.position, ArenaWidth);
         if (CombatFeel.Instance != null) CombatFeel.Instance.PlayImpact();
         Slammed?.Invoke();
@@ -316,6 +352,7 @@ public class Snuffer : Enemy
         arena.PutOutNearest(body.position);
         patternStep = 0;
         ReturnHood();
+        isRising = true;
     }
 
     private void SetKneeling(bool kneels)
@@ -355,6 +392,7 @@ public class Snuffer : Enemy
         bool isPause = next == State.Stuck || next == State.Breather || next == State.HoodReturn;
         if (isDark && isPause) duration *= darkPauseScale;
 
+        isRising = false;
         state = next;
         stateTimer = duration;
         stateDuration = duration;
@@ -441,28 +479,21 @@ public class Snuffer : Enemy
         arena.Restore();
     }
 
-    protected override Color StateColor()
-    {
-        // Warna terang hanya untuk saat ia benar-benar bisa dilukai.
-        bool open = isDark ? state == State.Kneel : state == State.Stuck || state == State.Breather;
-        return open ? StuckColor : BodyColor;
-    }
-
+    // Warna campuran untuk gambar tudung, sama seperti PoseTint.
     private Color HoodStateColor()
     {
         switch (state)
         {
             case State.SlamWindup:
             case State.SweepWindup:
-                if (targetLocked) return Color.white;
-                return Color.Lerp(HoodColor, WarningColor, 0.6f * Progress);
+                return Danger(targetLocked ? 0.8f : 0.35f * Progress);
             case State.Slam:
             case State.Sweep:
-                return Color.white;
+                return Danger(0.6f);
             case State.Stuck:
-                return isDark ? HoodColor : StuckColor;
+                return isDark ? Color.clear : Open;
             default:
-                return HoodColor;
+                return Color.clear;
         }
     }
 

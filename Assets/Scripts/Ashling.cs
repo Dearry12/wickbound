@@ -17,14 +17,48 @@ public class Ashling : Enemy
     [SerializeField] private float lungeTime = 0.35f;
     [SerializeField] private float recoverTime = 0.80f;
 
-    private static readonly Color ChaseColor = new Color(0.23f, 0.26f, 0.31f);
-    private static readonly Color WarningColor = new Color(0.85f, 0.87f, 0.89f);
-    private static readonly Color RecoverColor = new Color(0.42f, 0.48f, 0.55f);
+    private const float WalkingSpeed = 0.1f;
 
     private State state;
+    private float stateDuration;
     private float lungeSpeed;
     private float lockedTargetX;
     private bool targetLocked;
+
+    public override string Pose
+    {
+        get
+        {
+            switch (state)
+            {
+                case State.Windup: return "windup";
+                case State.Lunge: return "lunge";
+                case State.Recover: return IsKnockedBack ? "hurt" : "recover";
+                default:
+                    if (IsKnockedBack) return "hurt";
+                    return Mathf.Abs(body.linearVelocity.x) > WalkingSpeed ? "walk" : "idle";
+            }
+        }
+    }
+
+    public override bool IsAttacking => state == State.Lunge;
+
+    public override float PoseProgress =>
+        state == State.Chase || Pose == "hurt" ? -1f : Mathf.Clamp01(1f - stateTimer / stateDuration);
+
+    protected override Color PoseTint
+    {
+        get
+        {
+            switch (state)
+            {
+                case State.Windup: return Danger(targetLocked ? 0.75f : 0.3f * PoseProgress);
+                case State.Lunge: return Danger(0.45f);
+                case State.Recover: return Open;
+                default: return Color.clear;
+            }
+        }
+    }
 
     protected override void Think()
     {
@@ -51,6 +85,7 @@ public class Ashling : Enemy
                 {
                     float distance = Mathf.Clamp(lockedTargetX - body.position.x, -sightRange, sightRange);
                     lungeSpeed = distance / lungeTime;
+                    if (distance != 0f) Facing = Mathf.Sign(distance);
                     Enter(State.Lunge, lungeTime);
                 }
                 break;
@@ -92,27 +127,11 @@ public class Ashling : Enemy
         Enter(State.Chase, 0f);
     }
 
-    protected override Color StateColor()
-    {
-        switch (state)
-        {
-            case State.Windup:
-                // Perlahan memucat, lalu putih terang saat waktunya Dash.
-                if (targetLocked) return Color.white;
-                return Color.Lerp(ChaseColor, WarningColor, 0.6f * (1f - stateTimer / windupTime));
-            case State.Lunge:
-                return Color.white;
-            case State.Recover:
-                return RecoverColor;
-            default:
-                return ChaseColor;
-        }
-    }
-
     private void Chase(Vector2 toTarget)
     {
         float distance = Mathf.Abs(toTarget.x);
         bool sameHeight = Mathf.Abs(toTarget.y) <= maxHeightDifference;
+        if (sameHeight && distance <= sightRange && distance > 0.1f) Facing = Mathf.Sign(toTarget.x);
 
         if (!sameHeight || distance > sightRange)
         {
@@ -138,6 +157,7 @@ public class Ashling : Enemy
         if (next == State.Chase) ReleaseAttack();
         state = next;
         stateTimer = duration;
+        stateDuration = duration;
 
         if (next == State.Windup) AnnounceTelegraph();
         if (next == State.Lunge) AnnounceAttack();

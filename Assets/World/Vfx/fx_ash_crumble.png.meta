@@ -1,0 +1,639 @@
+fileFormatVersion: 2
+guid: 6b3df2b29733643cb8b5c0444ee63d1f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3064951551214400811
+    second: fx_ash_crumble_0
+  - first:
+      213: -6555486522847280620
+    second: fx_ash_crumble_1
+  - first:
+      213: -8228096685591029365
+    second: fx_ash_crumble_2
+  - first:
+      213: 2818150025539977395
+    second: fx_ash_crumble_3
+  - first:
+      213: -1967551583348936707
+    second: fx_ash_crumble_4
+  - first:
+      213: 6163691356934276667
+    second: fx_ash_crumble_5
+  - first:
+      213: 3505547326850107850
+    second: fx_ash_crumble_6
+  - first:
+      213: 3144343395856523606
+    second: fx_ash_crumble_7
+  - first:
+      213: -5668035029807554565
+    second: fx_ash_crumble_8
+  - first:
+      213: 1595221474066537837
+    second: fx_ash_crumble_9
+  - first:
+      213: -8308834809844712866
+    second: fx_ash_crumble_10
+  - first:
+      213: -1971665803893238791
+    second: fx_ash_crumble_11
+  - first:
+      213: 3340631071393689763
+    second: fx_ash_crumble_12
+  - first:
+      213: 4364823004316565260
+    second: fx_ash_crumble_13
+  - first:
+      213: 7218459598875178362
+    second: fx_ash_crumble_14
+  - first:
+      213: -8632841692779374647
+    second: fx_ash_crumble_15
+  - first:
+      213: 5565533204203082355
+    second: fx_ash_crumble_16
+  - first:
+      213: 2766523159248162999
+    second: fx_ash_crumble_17
+  - first:
+      213: 5729186548000571023
+    second: fx_ash_crumble_18
+  - first:
+      213: -7710122175904340940
+    second: fx_ash_crumble_19
+  - first:
+      213: -8861188454670732538
+    second: fx_ash_crumble_20
+  - first:
+      213: -7314481256674512766
+    second: fx_ash_crumble_21
+  - first:
+      213: 4450119030086139944
+    second: fx_ash_crumble_22
+  - first:
+      213: 7649509841603701543
+    second: fx_ash_crumble_23
+  - first:
+      213: 7067243111143194969
+    second: fx_ash_crumble_24
+  - first:
+      213: 5248833320717986469
+    second: fx_ash_crumble_25
+  - first:
+      213: -1096486539033583193
+    second: fx_ash_crumble_26
+  - first:
+      213: 8667842299123415798
+    second: fx_ash_crumble_27
+  - first:
+      213: 1014682526355957370
+    second: fx_ash_crumble_28
+  - first:
+      213: 1008531017345373428
+    second: fx_ash_crumble_29
+  - first:
+      213: 5136373295036447429
+    second: fx_ash_crumble_30
+  - first:
+      213: 1219424337846718098
+    second: fx_ash_crumble_31
+  - first:
+      213: -6298591773327628191
+    second: fx_ash_crumble_32
+  - first:
+      213: 8321177989062445260
+    second: fx_ash_crumble_33
+  - first:
+      213: -1342393528308010277
+    second: fx_ash_crumble_34
+  - first:
+      213: -7098006369015401968
+    second: fx_ash_crumble_35
+  - first:
+      213: 9061471887328327740
+    second: fx_ash_crumble_36
+  - first:
+      213: -8022519518273223123
+    second: fx_ash_crumble_37
+  - first:
+      213: 7753248392886287358
+    second: fx_ash_crumble_38
+  - first:
+      213: 1467814422039596488
+    second: fx_ash_crumble_39
+  - first:
+      213: 7893514403128007066
+    second: fx_ash_crumble_40
+  - first:
+      213: 189016182259741246
+    second: fx_ash_crumble_41
+  - first:
+      213: 3274681040669810428
+    second: fx_ash_crumble_42
+  - first:
+      213: 558032931326531587
+    second: fx_ash_crumble_43
+  - first:
+      213: 4578713956921376864
+    second: fx_ash_crumble_44
+  - first:
+      213: 9122421556436672522
+    second: fx_ash_crumble_45
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fx_ash_crumble_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 112
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0e3bbe821eae49cbb259b51897fa3af
+      internalID: 3064951551214400811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ash_crumble_1
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 0
+        width: 112
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6aab88f57eb2642b4b84392513d7e9f7
+      internalID: -6555486522847280620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ash_crumble_2
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 0
+        width: 112
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f723d3bcc1e5a44328f551a490e03bb3
+      internalID: -8228096685591029365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ash_crumble_3
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 112
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8a15f5d6cad34795b3399db51e9cacb
+      internalID: 2818150025539977395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ash_crumble_4
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 112
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16739fb0457514086b81f4e5ad9e6eb0
+      internalID: -1967551583348936707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ash_crumble_5
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 0
+        width: 112
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65eadb853102d494e8faaf51283bbc25
+      internalID: 6163691356934276667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ash_crumble_6
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 0
+        width: 112
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4247dccb041845e2885437c7f89974d
+      internalID: 3505547326850107850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ash_crumble_7
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 0
+        width: 112
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a856a1f47552434f97928b16eccc760
+      internalID: 3144343395856523606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ash_crumble_8
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 112
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67ef23fbcb5e747af920c7318da9346c
+      internalID: -5668035029807554565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ash_crumble_9
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 0
+        width: 112
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d58519d1922445e8b4c9199e25b7139
+      internalID: 1595221474066537837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ash_crumble_10
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 0
+        width: 112
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9381ac988a21d4eabab9549386d56809
+      internalID: -8308834809844712866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ash_crumble_11
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 0
+        width: 112
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff59760d75bd34e1cbe276c344252dc0
+      internalID: -1971665803893238791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ash_crumble_12
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 0
+        width: 112
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9989514f017a54e989b12ee86b0f13b4
+      internalID: 3340631071393689763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ash_crumble_13
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 0
+        width: 112
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e6102500e8b345e8816644c69f87eb4
+      internalID: 4364823004316565260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ash_crumble_14
+      rect:
+        serializedVersion: 2
+        x: 1568
+        y: 0
+        width: 112
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 134b0b8992feb473c862a91e43a79b14
+      internalID: 7218459598875178362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ash_crumble_15
+      rect:
+        serializedVersion: 2
+        x: 1680
+        y: 0
+        width: 112
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf177e87b335242668b8e46688d275b7
+      internalID: -8632841692779374647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 908f698c3e1e348b0919db8ca1a50d57
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      fx_ash_crumble_0: 3064951551214400811
+      fx_ash_crumble_1: -6555486522847280620
+      fx_ash_crumble_10: -8308834809844712866
+      fx_ash_crumble_11: -1971665803893238791
+      fx_ash_crumble_12: 3340631071393689763
+      fx_ash_crumble_13: 4364823004316565260
+      fx_ash_crumble_14: 7218459598875178362
+      fx_ash_crumble_15: -8632841692779374647
+      fx_ash_crumble_2: -8228096685591029365
+      fx_ash_crumble_3: 2818150025539977395
+      fx_ash_crumble_4: -1967551583348936707
+      fx_ash_crumble_5: 6163691356934276667
+      fx_ash_crumble_6: 3505547326850107850
+      fx_ash_crumble_7: 3144343395856523606
+      fx_ash_crumble_8: -5668035029807554565
+      fx_ash_crumble_9: 1595221474066537837
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

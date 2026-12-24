@@ -106,7 +106,7 @@ public class CinderBlob : MonoBehaviour, IStrikeTarget
     {
         if (!gameObject.activeSelf) return;
 
-        EffectPlayer.Play("ember_land", body.position);
+        EffectPlayer.Play(IsHostile ? "ash_burst" : "ember_land", body.position); // yang dipantulkan sudah membara
         gameObject.SetActive(false);
         Destroy(gameObject);
     }

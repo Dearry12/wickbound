@@ -1,0 +1,17 @@
+{
+ "name": "patung_watcher",
+ "cellX": 48,
+ "cellY": 80,
+ "footX": 24,
+ "footY": 4,
+ "clips": [
+  {
+   "name": "diam",
+   "frames": 1,
+   "loop": false,
+   "seconds": 0.0,
+   "stride": 0.0,
+   "hands": []
+  }
+ ]
+}

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Dasar semua musuh: nyawa, kedipan, dorongan, kalah, dan muncul lagi.
-// Musuh baru cukup mengisi Think() dan StateColor().
+// Musuh baru cukup mengisi Think(), lalu Pose dan PoseTint untuk gambarnya.
 [RequireComponent(typeof(Rigidbody2D), typeof(SpriteRenderer), typeof(BoxCollider2D))]
 public abstract class Enemy : MonoBehaviour, IStrikeTarget
 {
@@ -20,6 +20,10 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
 
     // Soot: pukulan yang memantul berkedip gelap, tidak pernah putih, oranye, atau warna celah.
     private static readonly Color DeflectColor = new Color(0.08f, 0.08f, 0.11f);
+
+    // Warna campuran untuk gambar musuh. Alpha adalah kekuatannya, bukan tembus pandang.
+    private static readonly Color DangerTint = new Color(0.85f, 0.87f, 0.89f);
+    private static readonly Color OpenTint = new Color(0.42f, 0.48f, 0.55f, 0.25f);
 
     // Giliran menyerang: hanya satu musuh yang boleh bersiap menyerang pada satu waktu,
     // lalu ada jeda singkat sebelum musuh berikutnya boleh mulai.
@@ -41,6 +45,7 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     private BoxCollider2D box;
     private int health;
     private bool isDead;
+    private bool hasVisual;
     private float knockbackTimer;
     private float knockbackSpeed;
     private float flashTimer;
@@ -67,6 +72,31 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     public int MaxHealth => maxHealth;
     public bool IsDefeated => isDead;
 
+    // Dibaca oleh EnemyVisual: gerakan apa yang ditampilkan, sejauh mana (0 sampai 1), dan menghadap ke mana.
+    // Kemajuan negatif berarti gerakannya diputar dengan waktunya sendiri.
+    public virtual string Pose => "idle";
+    public virtual float PoseProgress => -1f;
+    public virtual bool PlaysDeath => true;
+
+    // Sedang menerjang, menukik, atau menyapu. Dibaca oleh EnemyEffects.
+    public virtual bool IsAttacking => false;
+    public float Facing { get; protected set; } = -1f;
+
+    // Warna yang dicampurkan ke gambarnya. Kedipan saat kena pukul selalu menang.
+    protected virtual Color PoseTint => Color.clear;
+
+    public Color FlashTint(float strength)
+    {
+        if (flashTimer <= 0f) return PoseTint;
+        return new Color(flashColor.r, flashColor.g, flashColor.b, strength);
+    }
+
+    // Putih abu berarti bahaya: samar selama ancang-ancang, kuat saat posisi pemain sudah dikunci.
+    protected static Color Danger(float strength) => new Color(DangerTint.r, DangerTint.g, DangerTint.b, strength);
+    protected static Color Open => OpenTint;
+
+    protected bool IsKnockedBack => knockbackTimer > 0f;
+
     protected Vector2 TargetPosition => target.transform.position;
     protected Bounds BodyBounds => box.bounds;
 
@@ -88,6 +118,10 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
         box = GetComponent<BoxCollider2D>();
         startPosition = transform.position;
         health = maxHealth;
+
+        // Musuh yang sudah punya gambar tidak menampilkan kotaknya.
+        hasVisual = GetComponentInChildren<EnemyVisual>() != null;
+        sprite.enabled = !hasVisual;
     }
 
     private void OnEnable()
@@ -158,10 +192,10 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
 
     private void Update()
     {
+        flashTimer -= Time.deltaTime;
         if (isDead) return;
 
-        flashTimer -= Time.deltaTime;
-        sprite.color = flashTimer > 0f ? flashColor : StateColor();
+        if (!hasVisual) sprite.color = flashTimer > 0f ? flashColor : StateColor();
     }
 
     private void FixedUpdate()
@@ -237,7 +271,8 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     // Dipanggil setiap langkah fisika selama musuh hidup dan tidak terdorong.
     protected abstract void Think();
 
-    protected abstract Color StateColor();
+    // Warna kotak, hanya untuk musuh yang belum punya gambar.
+    protected virtual Color StateColor() => Color.white;
 
     protected abstract void OnBurst();
 
@@ -311,7 +346,7 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
         transform.position = startPosition;
         body.simulated = true;
         body.linearVelocity = Vector2.zero;
-        sprite.enabled = true;
+        sprite.enabled = !hasVisual;
         OnRevive();
     }
 }

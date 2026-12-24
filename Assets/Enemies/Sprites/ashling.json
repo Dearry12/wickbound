@@ -1,0 +1,105 @@
+{
+ "name": "ashling",
+ "cellX": 80,
+ "cellY": 56,
+ "footX": 40,
+ "footY": 6,
+ "clips": [
+  {
+   "name": "idle",
+   "frames": 10,
+   "loop": true,
+   "seconds": 0.8,
+   "stride": 0.0,
+   "hands": []
+  },
+  {
+   "name": "walk",
+   "frames": 10,
+   "loop": true,
+   "seconds": 0.6,
+   "stride": 0.765,
+   "hands": []
+  },
+  {
+   "name": "windup",
+   "frames": 12,
+   "loop": false,
+   "seconds": 0.6,
+   "stride": 0.0,
+   "hands": []
+  },
+  {
+   "name": "lunge",
+   "frames": 10,
+   "loop": false,
+   "seconds": 0.35,
+   "stride": 0.0,
+   "hands": []
+  },
+  {
+   "name": "recover",
+   "frames": 12,
+   "loop": false,
+   "seconds": 0.8,
+   "stride": 0.0,
+   "hands": []
+  },
+  {
+   "name": "hurt",
+   "frames": 4,
+   "loop": false,
+   "seconds": 0.16,
+   "stride": 0.0,
+   "hands": []
+  },
+  {
+   "name": "death",
+   "frames": 12,
+   "loop": false,
+   "seconds": 0.5,
+   "stride": 0.0,
+   "hands": []
+  },
+  {
+   "name": "crust_idle",
+   "frames": 10,
+   "loop": true,
+   "seconds": 0.8,
+   "stride": 0.0,
+   "hands": []
+  },
+  {
+   "name": "crust_walk",
+   "frames": 10,
+   "loop": true,
+   "seconds": 0.6,
+   "stride": 0.765,
+   "hands": []
+  },
+  {
+   "name": "crust_windup",
+   "frames": 12,
+   "loop": false,
+   "seconds": 0.6,
+   "stride": 0.0,
+   "hands": []
+  },
+  {
+   "name": "crust_lunge",
+   "frames": 10,
+   "loop": false,
+   "seconds": 0.35,
+   "stride": 0.0,
+   "hands": []
+  },
+  {
+   "name": "crust_recover",
+   "frames": 12,
+   "loop": false,
+   "seconds": 0.8,
+   "stride": 0.0,
+   "hands": []
+  }
+ ]
+}

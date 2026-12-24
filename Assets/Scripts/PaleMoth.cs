@@ -23,11 +23,10 @@ public class PaleMoth : Enemy
 
     private const float ArriveDistance = 0.3f;
 
-    private static readonly Color CalmColor = new Color(0.50f, 0.47f, 0.43f);
-    private static readonly Color WarningColor = new Color(0.85f, 0.87f, 0.89f);
-    private static readonly Color RecoverColor = new Color(0.42f, 0.48f, 0.55f);
+    private const float TurnSpeed = 0.5f;
 
     private State state;
+    private float stateDuration;
     private KindlerWick wick;
     private Ember lure;
     private Vector2 lockedTarget;
@@ -40,8 +39,57 @@ public class PaleMoth : Enemy
         if (target != null) wick = target.GetComponent<KindlerWick>();
     }
 
+    public override string Pose
+    {
+        get
+        {
+            switch (state)
+            {
+                case State.Perch: return "perch";
+                case State.Windup: return "windup";
+                case State.Dive: return "dive";
+                case State.Recover: return "recover";
+                case State.SeekEmber: return "fly";
+                default: return "hover";
+            }
+        }
+    }
+
+    public override bool IsAttacking => state == State.Dive;
+
+    private bool IsTimedPose => state == State.Windup || state == State.Dive || state == State.Recover;
+
+    public override float PoseProgress => IsTimedPose ? Mathf.Clamp01(1f - stateTimer / stateDuration) : -1f;
+
+    protected override Color PoseTint
+    {
+        get
+        {
+            switch (state)
+            {
+                case State.Windup: return Danger(targetLocked ? 0.75f : 0.3f * PoseProgress);
+                case State.Dive: return Danger(0.45f);
+                case State.Recover: return Open;
+                default: return Color.clear;
+            }
+        }
+    }
+
+    // Saat menyerang menghadap pemain, selain itu menghadap arah terbangnya.
+    private void Turn()
+    {
+        if (state == State.Recover || IsKnockedBack) return;
+
+        bool watchesPlayer = state == State.Hover || (state == State.Windup && !targetLocked);
+        float side = watchesPlayer ? TargetPosition.x - body.position.x : body.linearVelocity.x;
+        if (state == State.Windup && targetLocked) side = lockedTarget.x - body.position.x;
+        if (Mathf.Abs(side) > TurnSpeed) Facing = Mathf.Sign(side);
+    }
+
     protected override void Think()
     {
+        Turn();
+
         switch (state)
         {
             case State.Wander:
@@ -117,22 +165,6 @@ public class PaleMoth : Enemy
     protected override void Push(float speed)
     {
         body.linearVelocity = new Vector2(speed, 0f);
-    }
-
-    protected override Color StateColor()
-    {
-        switch (state)
-        {
-            case State.Windup:
-                if (targetLocked) return Color.white;
-                return Color.Lerp(CalmColor, WarningColor, 0.6f * (1f - stateTimer / windupTime));
-            case State.Dive:
-                return Color.white;
-            case State.Recover:
-                return RecoverColor;
-            default:
-                return CalmColor;
-        }
     }
 
     private void Wander()
@@ -227,6 +259,7 @@ public class PaleMoth : Enemy
         if (!attacking) ReleaseAttack();
         state = next;
         stateTimer = duration;
+        stateDuration = duration;
 
         if (next == State.Windup) AnnounceTelegraph();
         if (next == State.Dive) AnnounceAttack();

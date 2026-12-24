@@ -1,0 +1,65 @@
+{
+ "name": "pale_moth",
+ "cellX": 64,
+ "cellY": 64,
+ "footX": 32,
+ "footY": 32,
+ "clips": [
+  {
+   "name": "fly",
+   "frames": 8,
+   "loop": true,
+   "seconds": 0.24,
+   "stride": 0.0,
+   "hands": []
+  },
+  {
+   "name": "hover",
+   "frames": 10,
+   "loop": true,
+   "seconds": 0.4,
+   "stride": 0.0,
+   "hands": []
+  },
+  {
+   "name": "perch",
+   "frames": 8,
+   "loop": true,
+   "seconds": 0.8,
+   "stride": 0.0,
+   "hands": []
+  },
+  {
+   "name": "windup",
+   "frames": 12,
+   "loop": false,
+   "seconds": 0.5,
+   "stride": 0.0,
+   "hands": []
+  },
+  {
+   "name": "dive",
+   "frames": 10,
+   "loop": false,
+   "seconds": 0.35,
+   "stride": 0.0,
+   "hands": []
+  },
+  {
+   "name": "recover",
+   "frames": 14,
+   "loop": false,
+   "seconds": 0.8,
+   "stride": 0.0,
+   "hands": []
+  },
+  {
+   "name": "death",
+   "frames": 12,
+   "loop": false,
+   "seconds": 0.5,
+   "stride": 0.0,
+   "hands": []
+  }
+ ]
+}

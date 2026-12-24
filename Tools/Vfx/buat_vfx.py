@@ -433,6 +433,106 @@ def _(f, k, N):
     f.paint(val, STONE, [.0, .24, .56])
     Sparks(91, 16, (.2, math.pi - .2), (6, 13), (6, 12), grav=.7, start=0, r0=30, ramp=STONE).draw(f, k)
 
+# ---- Musuh dari abu dan arang: dingin, tanpa jingga. Pivot = tengah badan musuhnya. ----
+ASH = [H("2A303A"), H("4C5767"), H("6B7A8C"), H("8C9AAA")]
+POWDER = [H("3B3A40"), H("74737A"), H("B9B7BB")]
+
+def dust(f, k, blobs, seed, life, ramp=ASH, flat=.6, freq=6):
+    """Kepulan debu rendah. Tiap gumpal: x, y, jari-jari, mulai, dorongan x, dorongan y."""
+    for i, (x, y, r, t0, dx, dy) in enumerate(blobs):
+        q = (k - t0) / life
+        if q < 0 or q >= 1: continue
+        e = ease(q * 1.3); cx, cy, R = x + dx * e, y + dy * e, r * (.8 + .75 * e)
+        d = np.hypot(f.x - cx, (f.y - cy) / flat) / R
+        n = NZ[(seed + i) % 4].fbm(f.x / freq + i * 5, f.y / freq + seed, k * .18)
+        f.paint((1 - d) * 1.15 + (n - .5) * 1.2 - q ** 1.4 * .9, ramp[:3], (.02, .3, .58))
+
+def chips(f, k, seed, n, ang, speed, life, floor, size=(1.4, 4.2), ramp=ASH, at=(0, 0), grav=.75):
+    """Keping arang yang berputar, jatuh, dan berhenti di lantai."""
+    g = np.random.default_rng(seed)
+    for _ in range(n):
+        a = g.uniform(*ang); v = g.uniform(*speed); L = g.uniform(*life); sx, sy = g.uniform(*size), g.uniform(1, 2.3)
+        rot, sp = g.uniform(0, 3), g.uniform(-.8, .8); x, y = at[0] + g.uniform(-12, 12), at[1] + g.uniform(-5, 6)
+        vx, vy = math.cos(a) * v, math.sin(a) * v
+        if k >= L: continue
+        for _ in range(k):
+            x += vx; y += vy; vx *= .87; vy = vy * .92 - grav
+            if y < floor + 1: y, vy, vx, sp = floor + 1, -vy * .3, vx * .6, sp * .5
+        shrink = 1 if k < L * .7 else .6
+        c, d = math.cos(rot + sp * k), math.sin(rot + sp * k); X, Y = f.x - x, f.y - y
+        e = (np.abs(X * c + Y * d) / sx + np.abs(-X * d + Y * c) / sy) / shrink
+        f.a[e < 1.3] = (*ramp[0], 255); f.a[(e < .85) & (Y > -.5)] = (*ramp[min(2, len(ramp) - 1)], 255)
+
+@fx("ash_lunge", 96, 48, 62, 18, 9, note="Ashling menolak lantai. Debu tersembur ke belakang")
+def _(f, k, N):
+    dust(f, k, [(-10, -11, 12, 0, -14, 3), (-16, -12, 9, 1, -24, 1), (-4, -12, 8, 0, -7, 5), (-20, -10, 7, 2, -18, 6)], 1, 8)
+    Sparks(101, 9, (2.3, 3.1), (5, 11), (3, 7), grav=.5, at=(-10, -12), ramp=ASH).draw(f, k)
+    f.a[f.y < -15] = 0
+
+@fx("ash_land", 112, 48, 50, 18, 10, note="Ashling mendarat dan terseret. Debu ke depan dan belakang")
+def _(f, k, N):
+    dust(f, k, [(10, -12, 11, 0, 20, 3), (18, -12, 8, 1, 22, 2), (-8, -12, 10, 0, -16, 3), (2, -12, 9, 1, 5, 6)], 2, 9)
+    Sparks(102, 10, (.15, 1.1), (4, 9), (3, 8), grav=.55, at=(14, -12), ramp=ASH).draw(f, k)
+    f.a[f.y < -15] = 0
+
+@fx("ash_crumble", 112, 72, 56, 18, 16, note="Ashling runtuh menjadi arang dan debu")
+def _(f, k, N):
+    dust(f, k, [(-12, -9, 13, 3, -9, 4), (11, -9, 14, 4, 10, 5), (0, -6, 15, 5, 0, 9), (-3, -11, 10, 7, -14, 2), (16, -11, 9, 7, 13, 2)], 3, 9)
+    chips(f, k, 5, 15, (.5, math.pi - .5), (2.5, 6.5), (9, 16), -15)
+    f.a[f.y < -15] = 0
+
+@fx("ash_crust", 128, 96, 64, 32, 14, note="Kerak Crusted Ashling pecah: lempeng abu terlempar, tanpa api")
+def _(f, k, N):
+    if k >= 1: dust(f, k, [(-15, -6, 15, 1, -12, 5), (14, -4, 16, 1, 13, 6), (0, 8, 15, 2, 2, 11)], 4, 9, flat=.8)
+    chips(f, k, 8, 17, (-.1, math.pi + .1), (4, 9.5), (8, 14), -29, size=(2.4, 6))
+    if k < 2: splat(f, [22, 33][k], 9 + k, ramp=STONE, n=9, core=[.42, .2][k])
+    Sparks(103, 12, (0, TAU), (7, 13), (3, 6), start=1, r0=12, ramp=STONE).draw(f, k)
+
+@fx("moth_trail", 40, 40, 20, 20, 9, note="Serbuk sayap yang tertinggal saat Pale Moth menukik")
+def _(f, k, N):
+    g = np.random.default_rng(6)
+    dust(f, k, [(0, 0, 8, 0, 0, 2)], 5, 6, ramp=POWDER, flat=.9, freq=4)
+    for i in range(11):
+        a, d, L = g.uniform(0, TAU), g.uniform(3, 13), g.uniform(4, 9)
+        if k < L: f.dot(math.cos(a) * d * ease(k / 5), math.sin(a) * d * ease(k / 5) - k * .7, POWDER[2 if k < L * .5 else 1])
+
+@fx("moth_fade", 96, 80, 48, 44, 16, note="Pale Moth hancur menjadi serbuk")
+def _(f, k, N):
+    g = np.random.default_rng(9)
+    dust(f, k, [(-9, 2, 13, 1, -8, 4), (9, 3, 13, 1, 9, 5), (0, -3, 12, 3, 0, -5)], 6, 9, ramp=POWDER, flat=.9, freq=5)
+    for i in range(30):
+        a, d, L = g.uniform(0, TAU), g.uniform(10, 36), g.uniform(7, 16); e = ease(k / 10)
+        if k < L: f.dot(math.cos(a) * d * e + 2 * math.sin(k * .7 + i), math.sin(a) * d * e * .7 - k * k * .09, POWDER[2 if k < L * .55 else 1], 2 if i % 4 == 0 and k < L * .4 else 1)
+
+@fx("hood_sweep", 176, 64, 124, 26, 12, note="Tudung menyapu lantai. Mengikuti tudung, debu tertinggal di belakangnya")
+def _(f, k, N):
+    ax = 52 - f.x; n = NZ[2].fbm((f.x + k * 7) / 9, f.y / 6, k * .2)                # 0 di bibir depan, membesar ke belakang
+    reach = 150 * ease((k + 1) / 5); fade = max(0, (k - 6) / 6)
+    hgt = (8 + 30 * np.clip(ax / 80, 0, 1)) * (1 - np.clip(ax / reach, 0, 1)) * (.35 + n * 1.35) * (1 - fade * .6)
+    u = np.where((ax > 0) & (ax < reach) & (f.y > -24), 1 - (f.y + 24) / np.maximum(hgt, .1), -1)
+    f.paint(u - n * .25 - fade * .8 + .06, ASH[:3], [0, .24, .5])
+    if k < 9: Sparks(104, 12, (1.7, 2.7), (5, 10), (4, 8), grav=.5, at=(46, -22), ramp=ASH, start=k // 3 * 2).draw(f, k)
+
+@fx("ash_spit", 64, 64, 32, 22, 8, note="Cinder Spitter meludah. Pivot di tengah badannya, mulutnya di atas")
+def _(f, k, N):
+    dust(f, k, [(-5, 12, 8, 0, -8, 8), (5, 12, 8, 0, 8, 8), (0, 15, 8, 1, 0, 13)], 7, 7, flat=.9, freq=4)
+    if k < 2: splat(f, [11, 15][k], 5 + k, cy=11, ramp=COLD, n=7, core=.3)
+
+@fx("ash_burst", 72, 64, 36, 32, 10, note="Gumpalan abu pecah mengenai dinding, lantai, atau Kindler")
+def _(f, k, N):
+    dust(f, k, [(-5, 0, 11, 1, -11, 4), (6, 1, 11, 1, 11, 5), (0, 5, 10, 2, 0, 9)], 8, 8, flat=.9, freq=5)
+    if k < 2: splat(f, [16, 21][k], 6 + k, ramp=COLD, n=8, core=[.45, .25][k])
+    chips(f, k, 11, 8, (0, TAU), (3, 7), (5, 9), -26, size=(1.2, 2.6), at=(0, 0))
+
+@fx("snuff_wave", 256, 256, 128, 128, 12, note="Semua api arena padam: gelombang dingin dari tudung")
+def _(f, k, N):
+    r = 22 + 96 * ease((k + 1) / 10); w = 15 * (1 - k / 14)
+    n = NZ[1].fbm(np.cos(f.t) * 5 + 9, np.sin(f.t) * 5 + 9, f.r / 13 - k * .5)
+    side = np.where(f.r > r, (f.r - r) / (w * .35), (r - f.r) / w)                  # tajam di depan, berkabut di belakang
+    f.paint((1 - side) + (n - .5) * 1.5 - k * .06, COLD, [.08, .42, .8 + k * .03])
+    if k < 2: splat(f, [30, 46][k], 15, ramp=COLD, n=13, core=.2)
+    Sparks(105, 26, (0, TAU), (9, 15), (6, 11), grav=0, start=1, r0=26, ramp=COLD).draw(f, k)
+
 def main():
     os.makedirs(OUT, exist_ok=True); meta = {}
     if ONLY: meta = json.load(open(f"{OUT}/vfx.json"))["effects"]
