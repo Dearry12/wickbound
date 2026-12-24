@@ -180,29 +180,86 @@ def write(c, x, y, text, code):
     return x
 
 
-c = Canvas(15, 16)
-c.box(1, 0, 13, 16, INK)
-c.box(0, 1, 15, 14, INK)
-c.box(1, 1, 13, 11, TEXT)
-c.box(1, 12, 13, 2, COLD)
-write(c, 5, 3, "E", INK)
-c.save(UI / "tombol_e.png")
+def key(c, x, w, text):
+    c.box(x + 1, 0, w - 2, 16, INK)
+    c.box(x, 1, w, 14, INK)
+    c.box(x + 1, 1, w - 2, 11, TEXT)
+    c.box(x + 1, 12, w - 2, 2, COLD)
+    width = write(Canvas(1, 1), 0, 0, text, INK) - 1
+    write(c, x + (w - width) // 2, 3, text, INK)
 
-# Controller: empat tombol, yang atas menyala. Berlaku untuk semua merek.
-c = Canvas(15, 16)
-for x, y, on in ((5, 0, True), (0, 5, False), (10, 5, False), (5, 10, False)):
-    for j, row in enumerate([".ooo.", "ooooo", "ooooo", "ooooo", ".ooo."]):
-        for i, o in enumerate(row):
-            if o == "o":
-                c.dot(x + i, y + j, INK)
-    c.box(x + 1, y + 1, 3, 3, CORE if on else COLD)
-c.save(UI / "tombol_atas.png")
 
-for name, text in (("petunjuk_nyalakan", "NYALAKAN"), ("petunjuk_istirahat", "ISTIRAHAT")):
+for name, text, w in (("e", "E", 15), ("j", "J", 15), ("k", "K", 15), ("spasi", "SPASI", 37)):
+    c = Canvas(w, 16)
+    key(c, 0, w, text)
+    c.save(UI / f"tombol_{name}.png")
+c = Canvas(32, 16)
+key(c, 0, 15, "A")
+key(c, 17, 15, "D")
+c.save(UI / "tombol_ad.png")
+
+# Controller: empat tombol, satu yang menyala. Berlaku untuk semua merek.
+PAD = {"atas": (5, 0), "kiri": (0, 5), "kanan": (10, 5), "bawah": (5, 10)}
+for name in PAD:
+    c = Canvas(15, 16)
+    for other, (x, y) in PAD.items():
+        for j, row in enumerate([".ooo.", "ooooo", "ooooo", "ooooo", ".ooo."]):
+            for i, o in enumerate(row):
+                if o == "o":
+                    c.dot(x + i, y + j, CORE if other == name else LIGHT)
+    c.save(UI / f"tombol_{name}.png")
+
+# Stik kiri dengan panah ke dua arah.
+c = Canvas(25, 16)
+c.art(5, 1, ["....ooooooo....", "..oocccccccoo..", ".occcoooooccco.", ".occooooooocco.", "occoollllloocco", "occolllllllocco", "occolllllllocco", "occolllllllocco", "occoollllloocco", ".occooooooocco.", ".occcoooooccco.", "..oocccccccoo..", "....ooooooo...."], {"o": INK, "c": COLD, "l": TEXT})
+for x, step in ((0, 1), (24, -1)):
+    for i in range(4):
+        c.box(x + step * i, 7 - i, 1, 2 * i + 1, TEXT)
+c.save(UI / "stik_kiri.png")
+
+LABELS = (("nyalakan", "NYALAKAN"), ("istirahat", "ISTIRAHAT"), ("gerak", "GERAK"), ("lompat", "LOMPAT"), ("dash", "DASH"), ("strike", "STRIKE"),
+          ("dash_jelaga", "DASH DARI DEKAT JELAGA"), ("strike_bara", "STRIKE SELAGI BARA MENYALA"))
+for name, text in LABELS:
     width = write(Canvas(1, 1), 0, 0, text, TEXT)
     c = Canvas(width + 1, 9)
     for dx in (0, 1, 2):
         for dy in (0, 1, 2):
             write(c, dx, dy, text, INK)
     write(c, 1, 1, text, TEXT)
-    c.save(UI / f"{name}.png")
+    c.save(UI / f"petunjuk_{name}.png")
+
+# ---------- Teks ukiran: warna batu, bukan putih (bahaya) dan bukan jingga (api) ----------
+CARVED = "95A2B1"
+CARVINGS = (("1", ["YANG NAIK MEMBAWA TERANG."]), ("2", ["YANG NAIK TIDAK PERLU BEKAL PULANG."]), ("3", ["LILINNYA DILEBUR LAGI.", "TIDAK ADA YANG TERBUANG."]))
+for name, lines in CARVINGS:
+    widths = [write(Canvas(1, 1), 0, 0, line, CARVED) - 1 for line in lines]
+    c = Canvas(max(widths) + 2 + max(widths) % 2, 11 * len(lines) - 1)
+    for dx, dy, code in [(x, y, INK) for x in (0, 1, 2) for y in (0, 1, 2)] + [(1, 1, CARVED)]:
+        for i, line in enumerate(lines):
+            write(c, (max(widths) - widths[i]) // 2 + dx, 11 * i + dy, line, code)
+    c.save(UI / f"ukiran_{name}.png")
+
+# Ukiran 4 digores tangan The Snuffer: huruf besar yang miring, naik turun, dan goresannya kebablasan.
+r = random.Random(11)
+strokes, x = set(), 4
+for ch in "AKU TIDAK MAU.":
+    if ch == " ":
+        x += 9
+        continue
+    rows, drop, lean = FONT[ch], r.randint(-2, 2), r.choice((-1, 0, 1))
+    for j, row in enumerate(rows):
+        for i, on in enumerate(row):
+            if on == "1":
+                for a in range(2):
+                    for b in range(2):
+                        strokes.add((x + 2 * i + a + lean * (6 - j) // 4, 6 + 2 * j + b + drop))
+                if j in (0, 6) and r.random() < 0.45:
+                    for k in range(r.randint(2, 4)):
+                        strokes.add((x + 2 * i + lean * k // 2, 6 + 2 * j + drop + (k + 1 if j else -k)))
+    x += 2 * len(rows[0]) + r.choice((1, 2, 3))
+c = Canvas(x + 4 + x % 2, 28)
+for i, j in strokes:
+    c.box(i - 1, j - 1, 3, 3, INK)
+for i, j in strokes:
+    c.dot(i, j, CARVED if r.random() > 0.12 else COLD)
+c.save(UI / "ukiran_4.png")
