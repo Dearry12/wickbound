@@ -1,4 +1,4 @@
-# Catatan belajar: arena, latar, efek, UI, dan suara
+# Catatan belajar: arena, latar, efek, UI, suara, animasi, dan simpanan
 
 Catatan untuk 24 Desember 2026. Model, gambar, dan kode di bagian ini dikerjakan Claude atas arahan
 saya. Catatan ini untuk memahami cara kerjanya, supaya saya bisa menjelaskan dan mengubahnya sendiri.
@@ -44,6 +44,15 @@ saya. Catatan ini untuk memahami cara kerjanya, supaya saya bisa menjelaskan dan
 - **Suara berlapis.** Satu pukulan terdiri dari beberapa rekaman pendek, dan ambience mengecil
   sesaat supaya benturannya terdengar.
 
+### Animasi dan simpanan
+
+- **Anchor.** Satu data menyimpan letak kepala, tangan, dan syal untuk 49 frame badan. `KindlerRig`
+  menempelkan bagian-bagian itu di LateUpdate, setelah Animator mengganti gambarnya.
+- **Pose tanpa jaring transisi.** Satu fungsi, `ChoosePose()`, memilih pose dari yang paling penting.
+  Pemain tidak pernah menunggu animasi selesai.
+- **Simpanan yang aman.** Progres ditulis ke file baru dulu, baru menggantikan yang lama. Yang lama
+  menjadi cadangan kalau file utamanya rusak.
+
 ## Masalah yang ditemui
 
 ### Tulisan petunjuk pecah
@@ -67,6 +76,16 @@ saya. Catatan ini untuk memahami cara kerjanya, supaya saya bisa menjelaskan dan
   kurang bertenaga.
 - **Solusi:** memakai rekaman asli berlisensi CC0, lalu melapisi pukulannya. Sumbernya dicatat di
   `Assets/Audio/ASAL_SUARA.md`.
+
+### HUD bergetar saat kamera bergerak
+- **Penyebab:** Pixel Perfect Camera menggambar dari posisi yang dibulatkan ke piksel, sedangkan
+  Canvas mengikuti posisi aslinya.
+- **Solusi:** `HudPixelScale` menggeser balik selisihnya setiap frame.
+
+### The Snuffer terbangun lagi setelah Kindler kalah
+- **Yang terjadi:** boss langsung bertarung lagi padahal Kindler sudah kembali jauh ke checkpoint.
+- **Penyebab:** saat Teleport, posisi yang dibaca script lain belum ikut berpindah di frame itu.
+- **Solusi:** Teleport memindahkan posisinya seketika.
 
 ## Script baru
 
