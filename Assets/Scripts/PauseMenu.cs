@@ -1,8 +1,9 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-// Dipasang di HUD. Esc atau tombol Start menghentikan permainan.
+// Dipasang di HUD. Esc atau tombol Start menghentikan permainan. Controller yang tercabut juga.
 // Berjalan setelah CombatFeel, supaya hit stop yang selesai tidak menjalankan waktu lagi.
 [DefaultExecutionOrder(200)]
 public class PauseMenu : MonoBehaviour
@@ -10,8 +11,13 @@ public class PauseMenu : MonoBehaviour
     [SerializeField] private string menuScene = "MainMenu";
     [SerializeField] private ScreenFade fade;
     [SerializeField] private GameObject panel;
+    [SerializeField] private MenuPanel mainPanel;
+    [SerializeField] private MenuPanel settingsPanel;
+    [SerializeField] private MenuPanel controlsPanel;
     [SerializeField] private Button resumeButton;
+    [SerializeField] private Button settingsButton;
     [SerializeField] private Button menuButton;
+    [SerializeField] private Text controllerLostLabel;
 
     private bool isPaused;
 
@@ -20,21 +26,33 @@ public class PauseMenu : MonoBehaviour
         KindlerInput.IsBlocked = false;
         panel.SetActive(false);
         resumeButton.onClick.AddListener(Resume);
+        settingsButton.onClick.AddListener(() => mainPanel.OpenNext(settingsPanel));
         menuButton.onClick.AddListener(OpenMenu);
+        InputSystem.onDeviceChange += OnDeviceChange;
     }
 
     private void OnDestroy()
     {
+        InputSystem.onDeviceChange -= OnDeviceChange;
         KindlerInput.IsBlocked = false;
         Time.timeScale = 1f;
     }
 
     private void Update()
     {
-        if (!KindlerInput.PausePressed || fade.IsLeaving) return;
+        if (fade.IsLeaving) return;
 
-        if (isPaused) Resume();
-        else Pause();
+        if (!isPaused)
+        {
+            if (KindlerInput.PausePressed) Pause();
+            return;
+        }
+
+        // Tersambung lagi: tulisannya hilang, dan controller langsung bisa dipakai.
+        if (controllerLostLabel.enabled && Gamepad.current != null) controllerLostLabel.enabled = false;
+
+        // Di halaman pertama, tombol kembali melanjutkan permainan. Halaman lain mengurusnya sendiri.
+        if (mainPanel.IsOpen && !MenuPanel.ChangedThisFrame && (KindlerInput.PausePressed || KindlerInput.BackPressed)) Resume();
     }
 
     private void LateUpdate()
@@ -47,8 +65,20 @@ public class PauseMenu : MonoBehaviour
         isPaused = true;
         Time.timeScale = 0f;
         KindlerInput.IsBlocked = true;
+        GamepadRumble.Stop();
         panel.SetActive(true);
-        resumeButton.Select();
+        settingsPanel.Close();
+        controlsPanel.Close();
+        mainPanel.Open();
+    }
+
+    private void OnDeviceChange(InputDevice device, InputDeviceChange change)
+    {
+        bool isLost = change == InputDeviceChange.Removed || change == InputDeviceChange.Disconnected;
+        if (!isLost || device != KindlerInput.ActiveGamepad || !KindlerInput.UsingGamepad || isPaused || fade.IsLeaving) return;
+
+        Pause();
+        controllerLostLabel.enabled = true;
     }
 
     private void Resume()
@@ -57,6 +87,7 @@ public class PauseMenu : MonoBehaviour
 
         isPaused = false;
         Time.timeScale = 1f;
+        controllerLostLabel.enabled = false;
         panel.SetActive(false);
         StartCoroutine(UnblockInput());
     }

@@ -28,6 +28,10 @@ public class AudioManager : MonoBehaviour
     private static AudioManager instance;
 
     [SerializeField, Range(0f, 1f)] private float masterVolume = 0.8f;
+
+    // Pilihan pemain di Settings. Dibaca juga oleh WickSound.
+    public static float EffectsVolume => GameSave.Data.volume;
+    private static float MusicVolume => GameSave.Data.MusicVolume;
     [SerializeField] private int voiceCount = 14;
 
     [Header("Ambience")]
@@ -56,7 +60,7 @@ public class AudioManager : MonoBehaviour
         ambience = CreateSource();
         ambience.clip = ambienceClip;
         ambience.loop = true;
-        ambience.volume = ambienceVolume * masterVolume;
+        ambience.volume = ambienceVolume * masterVolume * MusicVolume;
         ambience.Play();
     }
 
@@ -68,7 +72,7 @@ public class AudioManager : MonoBehaviour
     private void Update()
     {
         duck = Mathf.MoveTowards(duck, 0f, Time.unscaledDeltaTime / duckRecovery);
-        ambience.volume = ambienceVolume * masterVolume * (1f - duck);
+        ambience.volume = ambienceVolume * masterVolume * MusicVolume * (1f - duck);
     }
 
     // Aman dipanggil walaupun scene tidak punya AudioManager.
@@ -92,7 +96,7 @@ public class AudioManager : MonoBehaviour
         AudioSource voice = voices[index];
         voice.clip = ChooseClip(sound.clips);
         voice.bypassEffects = sound.staysClear;
-        voice.volume = sound.volume * masterVolume;
+        voice.volume = sound.volume * masterVolume * EffectsVolume;
         voice.pitch = 1f + Random.Range(-sound.pitchVariation, sound.pitchVariation);
         voice.Play();
     }

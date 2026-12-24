@@ -38,7 +38,7 @@ public static class GameSave
 
     public static void StartNew()
     {
-        data = new SaveData { volume = Data.volume };
+        data = KeepSettings(Data);
         IsTracking = true;
         Write();
     }
@@ -81,7 +81,13 @@ public static class GameSave
 
         // Progres dari level lama tidak dipakai lagi, tetapi pengaturannya tetap.
         oldLevel = saved;
-        return new SaveData { volume = saved.volume };
+        return KeepSettings(saved);
+    }
+
+    // Permainan baru, pengaturan lama.
+    private static SaveData KeepSettings(SaveData old)
+    {
+        return new SaveData { volume = old.volume, musicVolume = old.musicVolume, vibration = old.vibration };
     }
 
     // Dipanggil dari Write, jadi membaca simpanan saja tidak pernah membuat file.
@@ -101,7 +107,10 @@ public static class GameSave
         try
         {
             SaveData result = JsonUtility.FromJson<SaveData>(File.ReadAllText(path));
-            if (result != null) result.volume = Mathf.Clamp01(result.volume);
+            if (result == null) return null;
+
+            result.volume = Mathf.Clamp01(result.volume);
+            result.musicVolume = Mathf.Min(result.musicVolume, 1f);
             return result;
         }
         catch (Exception error) when (error is ArgumentException || error is IOException || error is UnauthorizedAccessException)

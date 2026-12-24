@@ -1,24 +1,19 @@
 using UnityEngine;
 
-// Petunjuk tombol di dunia, di atas Rest Brazier. Ikonnya mengikuti alat yang terakhir dipakai.
+// Petunjuk tombol di atas Rest Brazier.
+[RequireComponent(typeof(HintLine))]
 public class InteractPrompt : MonoBehaviour
 {
-    [SerializeField] private SpriteRenderer icon;
-    [SerializeField] private SpriteRenderer label;
+    private HintLine line;
 
-    [Header("Ikon")]
-    [SerializeField] private Sprite keyboardIcon;
-    [SerializeField] private Sprite gamepadIcon;
-
-    [Header("Tulisan")]
-    [SerializeField] private Sprite lightText;
-    [SerializeField] private Sprite restText;
+    private void Awake()
+    {
+        line = GetComponent<HintLine>();
+    }
 
     public void Show(bool visible, bool isLit)
     {
-        icon.enabled = visible;
-        label.enabled = visible;
-        icon.sprite = KindlerInput.UsingGamepad ? gamepadIcon : keyboardIcon;
-        label.sprite = isLit ? restText : lightText;
+        line.SetLabel(isLit ? TextId.Rest : TextId.Ignite);
+        line.SetAlpha(visible ? 1f : 0f);
     }
 }

@@ -7,43 +7,52 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private string gameScene = "SampleScene";
     [SerializeField] private ScreenFade fade;
 
+    [Header("Halaman")]
+    [SerializeField] private MenuPanel mainPanel;
+    [SerializeField] private MenuPanel settingsPanel;
+    [SerializeField] private MenuPanel startOverPanel;
+
     [Header("Baris menu")]
     [SerializeField] private Button startButton;
-    [SerializeField] private Text startLabel;
     [SerializeField] private Button continueButton;
+    [SerializeField] private Button settingsButton;
     [SerializeField] private Button quitButton;
+
+    [Header("Konfirmasi mulai baru")]
+    [SerializeField] private Button startOverButton;
+    [SerializeField] private Button cancelButton;
 
     [Header("Sumbu")]
     [SerializeField] private Image flame;
 
-    // Mulai baru menghapus progres, jadi harus ditekan dua kali.
-    private bool confirmingNewGame;
-
     private void Start()
     {
         GameSave.StopTracking();
-        AudioListener.volume = GameSave.Data.volume;
         flame.enabled = false;
 
         bool hasProgress = GameSave.Data.hasProgress;
         continueButton.interactable = hasProgress;
-        (hasProgress ? continueButton : startButton).Select();
+        mainPanel.SetFirst(hasProgress ? continueButton : startButton);
+        mainPanel.Open();
 
         startButton.onClick.AddListener(OnStart);
         continueButton.onClick.AddListener(OnContinue);
+        settingsButton.onClick.AddListener(() => mainPanel.OpenNext(settingsPanel));
         quitButton.onClick.AddListener(OnQuit);
+        startOverButton.onClick.AddListener(StartNew);
+        cancelButton.onClick.AddListener(startOverPanel.Back);
     }
 
     private void OnStart()
     {
-        if (fade.IsLeaving) return;
+        // Mulai baru menghapus progres, jadi ditanyakan dulu. Pilihan awalnya batal.
+        if (GameSave.Data.hasProgress) mainPanel.OpenNext(startOverPanel);
+        else StartNew();
+    }
 
-        if (GameSave.Data.hasProgress && !confirmingNewGame)
-        {
-            confirmingNewGame = true;
-            startLabel.text = "HAPUS PROGRES? TEKAN LAGI";
-            return;
-        }
+    private void StartNew()
+    {
+        if (fade.IsLeaving) return;
 
         GameSave.StartNew();
         EnterGame();

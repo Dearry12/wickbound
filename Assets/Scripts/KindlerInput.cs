@@ -1,33 +1,94 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
+using UnityEngine.InputSystem.DualShock;
+using UnityEngine.InputSystem.XInput;
 
 // Satu tempat untuk membaca keyboard dan controller.
 // Script lain cukup bertanya "apakah Dash ditekan?", tanpa tahu tombolnya.
 public static class KindlerInput
 {
-    private const float StickDeadZone = 0.35f;
-    private const float StickUpThreshold = 0.6f;
+    private const float StickDeadZone = 0.2f;
+
+    // Lebih besar dari zona mati, supaya jempol yang sedikit miring saat berjalan
+    // tidak mengubah Strike biasa menjadi Up Strike atau Plunge Strike.
+    private const float VerticalThreshold = 0.5f;
+
+    // Alat lama harus diam selama ini sebelum ikonnya berganti, jadi ikon tidak berkedip.
+    private const float DeviceSwitchDelay = 0.3f;
 
     // Benar selama menu pause terbuka: Kindler tidak menerima tombol apa pun.
     public static bool IsBlocked { get; set; }
 
-    private static bool usingGamepad;
-
     // Alat yang terakhir dipakai pemain, untuk memilih ikon tombol yang benar.
-    public static bool UsingGamepad
+    public static bool UsingGamepad { get; private set; }
+
+    // Merek controller yang terakhir dipakai. Tetap diingat walaupun pemain pindah ke keyboard.
+    public static InputDeviceKind GamepadKind { get; private set; } = InputDeviceKind.OtherGamepad;
+
+    // Controller yang sedang dipakai bermain. Hanya kalau yang ini tercabut permainan berhenti.
+    public static Gamepad ActiveGamepad { get; private set; }
+
+    public static InputDeviceKind Device => UsingGamepad ? GamepadKind : InputDeviceKind.Keyboard;
+
+    private static float keyboardUsedAt;
+    private static float gamepadUsedAt;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void Begin()
     {
-        get
+        IsBlocked = false;
+        UsingGamepad = false;
+        GamepadKind = Gamepad.current != null ? KindOf(Gamepad.current) : InputDeviceKind.OtherGamepad;
+        keyboardUsedAt = gamepadUsedAt = float.NegativeInfinity;
+
+        InputSystem.onAfterUpdate -= TrackDevice;
+        InputSystem.onAfterUpdate += TrackDevice;
+    }
+
+    private static void TrackDevice()
+    {
+        float now = Time.unscaledTime;
+        Gamepad gamepad = Gamepad.current;
+
+        if (Keyboard.current != null && Keyboard.current.anyKey.isPressed) keyboardUsedAt = now;
+        if (gamepad != null && IsUsed(gamepad))
         {
-            if (Keyboard.current != null && Keyboard.current.anyKey.isPressed) usingGamepad = false;
-
-            var gamepad = Gamepad.current;
-            if (gamepad == null) usingGamepad = false;
-            else if (gamepad.leftStick.ReadValue().magnitude > StickDeadZone || gamepad.dpad.IsPressed() ||
-                gamepad.buttonSouth.isPressed || gamepad.buttonEast.isPressed || gamepad.buttonWest.isPressed || gamepad.buttonNorth.isPressed ||
-                gamepad.rightShoulder.isPressed || gamepad.rightTrigger.isPressed) usingGamepad = true;
-
-            return usingGamepad;
+            gamepadUsedAt = now;
+            ActiveGamepad = gamepad;
+            GamepadKind = KindOf(gamepad);
         }
+
+        if (gamepad == null) UsingGamepad = false;
+        else if (UsingGamepad && keyboardUsedAt == now && now - gamepadUsedAt > DeviceSwitchDelay) UsingGamepad = false;
+        else if (!UsingGamepad && gamepadUsedAt == now && now - keyboardUsedAt > DeviceSwitchDelay) UsingGamepad = true;
+    }
+
+    private static bool IsUsed(Gamepad gamepad)
+    {
+        if (Stick(gamepad).magnitude > VerticalThreshold) return true;
+
+        foreach (InputControl control in gamepad.allControls)
+        {
+            if (control is ButtonControl button && !button.synthetic && button.isPressed) return true;
+        }
+
+        return false;
+    }
+
+    // Nilai mentah, supaya zona matinya hanya satu: yang tertulis di atas.
+    private static Vector2 Stick(Gamepad gamepad) => gamepad.leftStick.ReadUnprocessedValue();
+
+    private static InputDeviceKind KindOf(Gamepad gamepad)
+    {
+        if (gamepad is DualShockGamepad) return InputDeviceKind.PlayStation;
+        if (gamepad is XInputController) return InputDeviceKind.Xbox;
+
+        string name = $"{gamepad.layout} {gamepad.description.manufacturer} {gamepad.description.product}".ToLowerInvariant();
+        if (name.Contains("switch") || name.Contains("nintendo") || name.Contains("joy-con") || name.Contains("pro controller")) return InputDeviceKind.Nintendo;
+        if (name.Contains("xbox")) return InputDeviceKind.Xbox;
+        if (name.Contains("dualsense") || name.Contains("dualshock") || name.Contains("sony")) return InputDeviceKind.PlayStation;
+        return InputDeviceKind.OtherGamepad;
     }
 
     // -1 ke kiri, 0 diam, 1 ke kanan.
@@ -48,7 +109,7 @@ public static class KindlerInput
             var gamepad = Gamepad.current;
             if (gamepad != null && move == 0f)
             {
-                float x = gamepad.leftStick.x.ReadValue() + gamepad.dpad.x.ReadValue();
+                float x = Stick(gamepad).x + gamepad.dpad.x.ReadValue();
                 if (Mathf.Abs(x) > StickDeadZone) move = Mathf.Sign(x);
             }
 
@@ -58,11 +119,11 @@ public static class KindlerInput
 
     public static bool UpHeld => !IsBlocked && (
         (Keyboard.current != null && Keyboard.current.wKey.isPressed) ||
-        (Gamepad.current != null && (Gamepad.current.leftStick.y.ReadValue() > StickUpThreshold || Gamepad.current.dpad.up.isPressed)));
+        (Gamepad.current != null && (Stick(Gamepad.current).y > VerticalThreshold || Gamepad.current.dpad.up.isPressed)));
 
     public static bool DownHeld => !IsBlocked && (
         (Keyboard.current != null && Keyboard.current.sKey.isPressed) ||
-        (Gamepad.current != null && (Gamepad.current.leftStick.y.ReadValue() < -StickUpThreshold || Gamepad.current.dpad.down.isPressed)));
+        (Gamepad.current != null && (Stick(Gamepad.current).y < -VerticalThreshold || Gamepad.current.dpad.down.isPressed)));
 
     public static bool JumpHeld => !IsBlocked && (
         (Keyboard.current != null && Keyboard.current.spaceKey.isPressed) ||
@@ -96,8 +157,12 @@ public static class KindlerInput
         (Keyboard.current != null && Keyboard.current.iKey.wasPressedThisFrame) ||
         (Gamepad.current != null && Gamepad.current.rightTrigger.wasPressedThisFrame));
 
-    // Tidak ikut diblokir, karena dipakai juga untuk menutup menu pause.
+    // Dua tombol menu ini tidak ikut diblokir, karena dipakai saat menu terbuka.
     public static bool PausePressed =>
         (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) ||
         (Gamepad.current != null && Gamepad.current.startButton.wasPressedThisFrame);
+
+    public static bool BackPressed =>
+        (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) ||
+        (Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame);
 }

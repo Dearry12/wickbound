@@ -51,8 +51,8 @@ public class WickSound : MonoBehaviour
         // Telinga mendengar nada secara berlipat, jadi perpindahannya juga berlipat.
         muffler.cutoffFrequency = OpenCutoff * Mathf.Pow(muffledCutoff / OpenCutoff, muffle);
 
-        breath.volume = breathVolume * muffle;
-        crackle.volume = crackleVolume * Ember.Glow;
+        breath.volume = breathVolume * muffle * AudioManager.EffectsVolume;
+        crackle.volume = crackleVolume * Ember.Glow * AudioManager.EffectsVolume;
     }
 
     private AudioSource CreateLoop(AudioClip clip)

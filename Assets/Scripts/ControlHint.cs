@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 // Petunjuk tombol di tempat aksinya pertama kali dibutuhkan. Hilang untuk seterusnya
@@ -6,15 +5,6 @@ using UnityEngine;
 public class ControlHint : MonoBehaviour
 {
     private enum Lesson { Move, Jump, Dash, Strike, BreakKnot, EmberThrow, Wildfire }
-
-    // Satu baris petunjuk: ikonnya mengikuti alat yang terakhir dipakai.
-    [Serializable]
-    private struct Row
-    {
-        public SpriteRenderer icon;
-        public Sprite keyboardIcon;
-        public Sprite gamepadIcon;
-    }
 
     [SerializeField] private Lesson lesson;
     [SerializeField] private KindlerMovement player;
@@ -27,10 +17,11 @@ public class ControlHint : MonoBehaviour
     [SerializeField] private Vector2 areaSize = new Vector2(8f, 6f);
 
     [Header("Tampilan")]
-    [SerializeField] private Row[] rows;
-    [SerializeField] private FadingSprites sprites;
+    [SerializeField] private HintLine[] lines;
+    [SerializeField] private float fadeTime = 0.3f;
 
     private bool isLearned;
+    private float alpha;
 
     private bool TeachesSkill => lesson == Lesson.EmberThrow || lesson == Lesson.Wildfire;
     private Skill TaughtSkill => lesson == Lesson.EmberThrow ? Skill.EmberThrow : Skill.Wildfire;
@@ -58,13 +49,9 @@ public class ControlHint : MonoBehaviour
 
         // Petunjuk kemampuan baru muncul setelah kemampuannya didapat.
         bool isAvailable = !TeachesSkill || skills.Has(TaughtSkill);
-        sprites.Fade(!isLearned && isAvailable && PlayerIsInside());
-        if (!sprites.IsVisible) return;
-
-        foreach (Row row in rows)
-        {
-            row.icon.sprite = KindlerInput.UsingGamepad ? row.gamepadIcon : row.keyboardIcon;
-        }
+        bool isVisible = !isLearned && isAvailable && PlayerIsInside();
+        alpha = Mathf.MoveTowards(alpha, isVisible ? 1f : 0f, Time.deltaTime / fadeTime);
+        foreach (HintLine line in lines) line.SetAlpha(alpha);
     }
 
     private void Learn()

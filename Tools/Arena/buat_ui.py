@@ -127,28 +127,28 @@ for x in (1, 253):
     c.art(x, 1, BELL, {"i": INK, "l": LIGHT, "c": CLOTH, "d": DARK})
 c.save(UI / "hud_boss_bingkai.png")
 
-# ---------- Papan menu jeda ----------
-W, H = 232, 148
-c = Canvas(W, H)
-c.box(2, 2, W - 4, H - 4, INK)
-c.box(4, 4, W - 8, H - 8, LIGHT)
-c.box(5, 5, W - 10, H - 10, CLOTH)
-c.box(6, 6, W - 12, H - 12, INK)
-c.box(7, 7, W - 14, H - 14, "17131A")
-for x, y in ((0, 0), (W - 12, 0), (0, H - 12), (W - 12, H - 12)):
-    c.box(x, y, 12, 12, INK)
-    c.box(x + 1, y + 1, 10, 10, CLOTH)
-    c.box(x + 1, y + 1, 10, 1, LIGHT)
-    c.box(x + 4, y + 4, 4, 4, INK)
-    c.box(x + 5, y + 5, 2, 2, COLD)
-r = random.Random(4)
-x = 16
-while x < W - 18:
-    n = r.choice([2, 3, 4, 6, 9])
-    c.box(x, 6, 2, n, CLOTH)
-    c.dot(x, 6 + n, LIGHT)
-    x += r.choice([4, 7, 11, 19])
-c.save(UI / "menu_papan.png")
+# ---------- Papan menu: jeda, pengaturan, daftar tombol, dan pertanyaan ----------
+for name, W, H in (("menu_papan", 232, 148), ("menu_papan_pengaturan", 232, 216), ("menu_papan_tombol", 400, 312), ("menu_papan_tanya", 288, 124)):
+    c = Canvas(W, H)
+    c.box(2, 2, W - 4, H - 4, INK)
+    c.box(4, 4, W - 8, H - 8, LIGHT)
+    c.box(5, 5, W - 10, H - 10, CLOTH)
+    c.box(6, 6, W - 12, H - 12, INK)
+    c.box(7, 7, W - 14, H - 14, "17131A")
+    for x, y in ((0, 0), (W - 12, 0), (0, H - 12), (W - 12, H - 12)):
+        c.box(x, y, 12, 12, INK)
+        c.box(x + 1, y + 1, 10, 10, CLOTH)
+        c.box(x + 1, y + 1, 10, 1, LIGHT)
+        c.box(x + 4, y + 4, 4, 4, INK)
+        c.box(x + 5, y + 5, 2, 2, COLD)
+    r = random.Random(4)
+    x = 16
+    while x < W - 18:
+        n = r.choice([2, 3, 4, 6, 9])
+        c.box(x, 6, 2, n, CLOTH)
+        c.dot(x, 6 + n, LIGHT)
+        x += r.choice([4, 7, 11, 19])
+    c.save(UI / f"{name}.png")
 
 # Bingkai penggeser volume, lubang 78 x 2 di (3, 3).
 c = Canvas(84, 8)
@@ -161,7 +161,7 @@ c.save(UI / "menu_volume_bingkai.png")
 
 # ---------- Ikon tombol dan petunjuk ----------
 FONT = {}
-for line in Path(__file__).with_name("huruf.txt").read_text().splitlines():
+for line in (UI.parent / "Resources" / "huruf.txt").read_text().splitlines():
     parts = line.split()
     if parts:
         FONT[parts[0]] = parts[1:]
@@ -189,7 +189,11 @@ def key(c, x, w, text):
     write(c, x + (w - width) // 2, 3, text, INK)
 
 
-for name, text, w in (("e", "E", 15), ("j", "J", 15), ("k", "K", 15), ("l", "L", 15), ("i", "I", 15), ("r1", "R1", 19), ("r2", "R2", 19), ("spasi", "SPASI", 37)):
+# Tombol berhuruf: lebarnya mengikuti tulisannya.
+KEYS = {"e": "E", "j": "J", "k": "K", "l": "L", "i": "I", "w": "W", "s": "S", "spasi": "SPACE", "esc": "ESC", "r1": "R1", "r2": "R2",
+        "rb": "RB", "rt": "RT", "r": "R", "zr": "ZR", "menu": "MENU", "options": "OPTIONS", "plus": "+", "start": "START"}
+for name, text in KEYS.items():
+    w = max(15, write(Canvas(1, 1), 0, 0, text, INK) - 1 + 8)
     c = Canvas(w, 16)
     key(c, 0, w, text)
     c.save(UI / f"tombol_{name}.png")
@@ -209,25 +213,32 @@ for name in PAD:
                     c.dot(x + i, y + j, CORE if other == name else LIGHT)
     c.save(UI / f"tombol_{name}.png")
 
-# Stik kiri dengan panah ke dua arah.
-c = Canvas(25, 16)
-c.art(5, 1, ["....ooooooo....", "..oocccccccoo..", ".occcoooooccco.", ".occooooooocco.", "occoollllloocco", "occolllllllocco", "occolllllllocco", "occolllllllocco", "occoollllloocco", ".occooooooocco.", ".occcoooooccco.", "..oocccccccoo..", "....ooooooo...."], {"o": INK, "c": COLD, "l": TEXT})
-for x, step in ((0, 1), (24, -1)):
-    for i in range(4):
-        c.box(x + step * i, 7 - i, 1, 2 * i + 1, TEXT)
-c.save(UI / "stik_kiri.png")
+# Tombol bulat: huruf untuk Xbox dan Nintendo, bentuk untuk PlayStation.
+ROUND = ["....ooooooo....", "..ooaaaaaaaoo..", ".oaaaaaaaaaaao.", ".oaaaaaaaaaaao.", "oaaaaaaaaaaaaao", "oaaaaaaaaaaaaao", "oaaaaaaaaaaaaao", "oaaaaaaaaaaaaao", "oaaaaaaaaaaaaao", "oaaaaaaaaaaaaao", "obaaaaaaaaaaabo", ".obaaaaaaaaabo.", ".obbaaaaaaabbo.", "..oobbbbbbboo..", "....ooooooo...."]
+SHAPES = {"silang": ["1.....1", ".1...1.", "..1.1..", "...1...", "..1.1..", ".1...1.", "1.....1"], "bulat": ["..111..", ".1...1.", "1.....1", "1.....1", "1.....1", ".1...1.", "..111.."],
+          "kotak": ["1111111", "1.....1", "1.....1", "1.....1", "1.....1", "1.....1", "1111111"], "segitiga": ["...1...", "...1...", "..1.1..", "..1.1..", ".1...1.", "1.....1", "1111111"]}
+for name in list("abxy") + list(SHAPES):
+    c = Canvas(15, 16)
+    c.art(0, 0, ROUND, {"o": INK, "a": TEXT, "b": COLD})
+    if name in SHAPES:
+        c.art(4, 4, SHAPES[name], {"1": INK})
+        c.save(UI / f"tombol_ps_{name}.png")
+    else:
+        write(c, 5, 4, name.upper(), INK)
+        c.save(UI / f"tombol_huruf_{name}.png")
 
-LABELS = (("nyalakan", "NYALAKAN"), ("istirahat", "ISTIRAHAT"), ("gerak", "GERAK"), ("lompat", "LOMPAT"), ("dash", "DASH"), ("strike", "STRIKE"),
-          ("dash_jelaga", "DASH DARI DEKAT JELAGA"), ("strike_bara", "STRIKE SELAGI BARA MENYALA"),
-          ("ember_throw", "EMBER THROW: LEMPAR BARA"), ("wildfire", "WILDFIRE: BAKAR SEMUA WICK"))
-for name, text in LABELS:
-    width = write(Canvas(1, 1), 0, 0, text, TEXT)
-    c = Canvas(width + 1, 9)
-    for dx in (0, 1, 2):
-        for dy in (0, 1, 2):
-            write(c, dx, dy, text, INK)
-    write(c, 1, 1, text, TEXT)
-    c.save(UI / f"petunjuk_{name}.png")
+# Stik kiri dengan panah: ke samping untuk berjalan, ke atas atau bawah untuk Strike berarah.
+STICK = ["....ooooooo....", "..oocccccccoo..", ".occcoooooccco.", ".occooooooocco.", "occoollllloocco", "occolllllllocco", "occolllllllocco", "occolllllllocco", "occoollllloocco", ".occooooooocco.", ".occcoooooccco.", "..oocccccccoo..", "....ooooooo...."]
+for name in ("kiri", "atas", "bawah"):
+    c = Canvas(25 if name == "kiri" else 15, 16 if name == "kiri" else 18)
+    c.art(5 if name == "kiri" else 0, {"kiri": 1, "atas": 5, "bawah": 0}[name], STICK, {"o": INK, "c": COLD, "l": TEXT})
+    for i in range(4):
+        if name == "kiri":
+            c.box(i, 7 - i, 1, 2 * i + 1, TEXT)
+            c.box(24 - i, 7 - i, 1, 2 * i + 1, TEXT)
+        else:
+            c.box(7 - i, i if name == "atas" else 17 - i, 2 * i + 1, 1, TEXT)
+    c.save(UI / f"stik_{name}.png")
 
 # ---------- Ikon kemampuan di HUD ----------
 SKILL = {"o": INK, "d": DEEP, "e": EMBER, "g": GOLD, "c": CORE}
@@ -239,38 +250,11 @@ for name, rows in ICONS.items():
     c.art(0, 0, rows, SKILL)
     c.save(UI / f"ikon_{name}.png")
 
-# ---------- Teks ukiran: warna batu, bukan putih (bahaya) dan bukan jingga (api) ----------
-CARVED = "95A2B1"
-CARVINGS = (("1", ["YANG NAIK MEMBAWA TERANG."]), ("2", ["YANG NAIK TIDAK PERLU BEKAL PULANG."]), ("3", ["LILINNYA DILEBUR LAGI.", "TIDAK ADA YANG TERBUANG."]))
-for name, lines in CARVINGS:
-    widths = [write(Canvas(1, 1), 0, 0, line, CARVED) - 1 for line in lines]
-    c = Canvas(max(widths) + 2 + max(widths) % 2, 11 * len(lines) - 1)
-    for dx, dy, code in [(x, y, INK) for x in (0, 1, 2) for y in (0, 1, 2)] + [(1, 1, CARVED)]:
-        for i, line in enumerate(lines):
-            write(c, (max(widths) - widths[i]) // 2 + dx, 11 * i + dy, line, code)
-    c.save(UI / f"ukiran_{name}.png")
-
-# Ukiran 4 digores tangan The Snuffer: huruf besar yang miring, naik turun, dan goresannya kebablasan.
-r = random.Random(11)
-strokes, x = set(), 4
-for ch in "AKU TIDAK MAU.":
-    if ch == " ":
-        x += 9
-        continue
-    rows, drop, lean = FONT[ch], r.randint(-2, 2), r.choice((-1, 0, 1))
+# ---------- Font untuk teks menu: kotak 8 x 10, dua baris terbawah untuk ekor g j p q y ----------
+c = Canvas(8 * len(FONT), 10)
+for i, rows in enumerate(FONT.values()):
     for j, row in enumerate(rows):
-        for i, on in enumerate(row):
+        for x, on in enumerate(row):
             if on == "1":
-                for a in range(2):
-                    for b in range(2):
-                        strokes.add((x + 2 * i + a + lean * (6 - j) // 4, 6 + 2 * j + b + drop))
-                if j in (0, 6) and r.random() < 0.45:
-                    for k in range(r.randint(2, 4)):
-                        strokes.add((x + 2 * i + lean * k // 2, 6 + 2 * j + drop + (k + 1 if j else -k)))
-    x += 2 * len(rows[0]) + r.choice((1, 2, 3))
-c = Canvas(x + 4 + x % 2, 28)
-for i, j in strokes:
-    c.box(i - 1, j - 1, 3, 3, INK)
-for i, j in strokes:
-    c.dot(i, j, CARVED if r.random() > 0.12 else COLD)
-c.save(UI / "ukiran_4.png")
+                c.dot(8 * i + x, j, "FFFFFF")
+c.save(UI / "font_wickbound_8x10.png")

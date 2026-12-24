@@ -18,5 +18,9 @@ public class SaveData
     public bool bossDefeated;
 
     // Pengaturan, bukan progres: tetap sama saat memulai permainan baru.
-    public float volume = 0.8f;
+    public float volume = 0.8f; // efek suara. Namanya tetap, supaya simpanan lama terbaca.
+    public float musicVolume = -1f; // -1: belum pernah diatur, jadi mengikuti volume
+    public bool vibration = true;
+
+    public float MusicVolume => musicVolume < 0f ? volume : musicVolume;
 }

@@ -14,7 +14,6 @@ public class GameProgress : MonoBehaviour
     // Start, bukan Awake: semua objek dunia sudah siap.
     private void Start()
     {
-        AudioListener.volume = GameSave.Data.volume;
         if (!GameSave.IsTracking) return;
 
         Restore();
