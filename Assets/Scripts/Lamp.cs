@@ -37,7 +37,7 @@ public class Lamp : MonoBehaviour, IStrikeTarget
     }
 
     // Strike biasa tidak menyalakannya, tetapi tetap memulihkan Wick seperti pukulan lain.
-    public bool TakeHit(int damage, float direction, float knockbackDistance, bool isBurst)
+    public bool TakeHit(int damage, float direction, float knockbackDistance, bool isBurst, HitKind kind = HitKind.Strike)
     {
         if (IsLit || !isBurst) return false;
 

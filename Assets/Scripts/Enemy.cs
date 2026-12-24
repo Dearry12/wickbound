@@ -56,6 +56,9 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     // Pukulan tidak mempan. Didengarkan oleh suara.
     public event Action Deflected;
 
+    // Pelindungnya pecah. Didengarkan oleh suara.
+    public event Action ArmorBroken;
+
     // Didengarkan oleh simpanan dan suara.
     public event Action Defeated;
 
@@ -72,8 +75,11 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     protected virtual bool StaysDefeated => false;
 
     // Boss bisa menolak pukulan tertentu, dan bisa punya fase berikutnya saat nyawanya habis.
-    protected virtual bool CanBeHurtBy(int damage, bool isBurst) => true;
+    protected virtual bool CanBeHurtBy(bool isBurst, HitKind kind) => true;
     protected virtual bool TryStartNextPhase() => false;
+
+    // Pukulan yang memecahkan pelindung tidak ikut melukai.
+    protected virtual bool TryBreakArmor(bool isBurst, HitKind kind) => false;
 
     protected virtual void Awake()
     {
@@ -173,11 +179,20 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
         Think();
     }
 
-    public bool TakeHit(int damage, float direction, float knockbackDistance, bool isBurst)
+    public bool TakeHit(int damage, float direction, float knockbackDistance, bool isBurst, HitKind kind = HitKind.Strike)
     {
         if (isDead) return true;
 
-        if (!CanBeHurtBy(damage, isBurst))
+        if (TryBreakArmor(isBurst, kind))
+        {
+            flashColor = Color.white;
+            flashTimer = flashDuration;
+            StartKnockback(direction, knockbackDistance);
+            ArmorBroken?.Invoke();
+            return true;
+        }
+
+        if (!CanBeHurtBy(isBurst, kind))
         {
             flashColor = DeflectColor;
             flashTimer = flashDuration;
@@ -204,15 +219,19 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
             return true;
         }
 
-        if (CanBeKnockedBack)
-        {
-            knockbackSpeed = direction * knockbackDistance / knockbackDuration;
-            knockbackTimer = knockbackDuration;
-        }
+        StartKnockback(direction, knockbackDistance);
 
         // Hanya Burst yang cukup kuat untuk membatalkan serangan musuh.
         if (isBurst) OnBurst();
         return true;
+    }
+
+    private void StartKnockback(float direction, float distance)
+    {
+        if (!CanBeKnockedBack) return;
+
+        knockbackSpeed = direction * distance / knockbackDuration;
+        knockbackTimer = knockbackDuration;
     }
 
     // Dipanggil setiap langkah fisika selama musuh hidup dan tidak terdorong.

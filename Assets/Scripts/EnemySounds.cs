@@ -12,6 +12,7 @@ public class EnemySounds : MonoBehaviour
     [SerializeField] private Sound hit;
     [SerializeField] private Sound defeat;
     [SerializeField] private Sound deflect; // pukulan tidak mempan
+    [SerializeField] private Sound armorBroken; // hanya Crusted Ashling
 
     private Enemy enemy;
     private Snuffer snuffer; // null untuk musuh biasa
@@ -29,6 +30,7 @@ public class EnemySounds : MonoBehaviour
         enemy.Damaged += OnDamaged;
         enemy.Defeated += OnDefeated;
         enemy.Deflected += OnDeflected;
+        enemy.ArmorBroken += OnArmorBroken;
         if (snuffer != null) snuffer.Slammed += OnSlammed;
     }
 
@@ -39,6 +41,7 @@ public class EnemySounds : MonoBehaviour
         enemy.Damaged -= OnDamaged;
         enemy.Defeated -= OnDefeated;
         enemy.Deflected -= OnDeflected;
+        enemy.ArmorBroken -= OnArmorBroken;
         if (snuffer != null) snuffer.Slammed -= OnSlammed;
     }
 
@@ -47,5 +50,6 @@ public class EnemySounds : MonoBehaviour
     private void OnDamaged() => AudioManager.Play(hit);
     private void OnDefeated() => AudioManager.Play(defeat);
     private void OnDeflected() => AudioManager.Play(deflect);
+    private void OnArmorBroken() => AudioManager.Play(armorBroken);
     private void OnSlammed() => AudioManager.Play(slam);
 }

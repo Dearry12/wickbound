@@ -64,7 +64,7 @@ public class SootKnot : MonoBehaviour, IStrikeTarget
     }
 
     // Strike biasa hanya membuatnya membara sesaat: petunjuk bahwa ia butuh api yang lebih besar.
-    public bool TakeHit(int damage, float direction, float knockbackDistance, bool isBurst)
+    public bool TakeHit(int damage, float direction, float knockbackDistance, bool isBurst, HitKind kind = HitKind.Strike)
     {
         if (isBroken) return true;
 

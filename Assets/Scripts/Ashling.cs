@@ -143,6 +143,12 @@ public class Ashling : Enemy
         if (next == State.Lunge) AnnounceAttack();
     }
 
+    // Terpental tanpa bisa menyerang selama waktu ini.
+    protected void Stagger(float duration)
+    {
+        Enter(State.Recover, duration);
+    }
+
     private void SetHorizontalSpeed(float speed)
     {
         body.linearVelocity = new Vector2(speed, body.linearVelocity.y);

@@ -141,6 +141,9 @@ public class KindlerStrike : MonoBehaviour
         Collider2D burning = FindBurning(targets, out Ember ember);
         Vector2 blast = burning != null ? (Vector2)ember.transform.position : Vector2.zero;
 
+        HitKind kind = IsHeavy ? HitKind.Heavy : HitKind.Strike;
+        bool anyWorked = false;
+
         foreach (Collider2D hit in targets)
         {
             // Musuh di sekitar bara sudah ditangani ledakannya.
@@ -148,7 +151,8 @@ public class KindlerStrike : MonoBehaviour
 
             bool isBurst = hit == burning;
             Vector2 contact = hit.ClosestPoint(transform.position);
-            bool worked = isBurst || hit.GetComponent<IStrikeTarget>().TakeHit(damage, movement.Facing, knockback, false);
+            bool worked = isBurst || hit.GetComponent<IStrikeTarget>().TakeHit(damage, movement.Facing, knockback, false, kind);
+            anyWorked |= worked;
 
             if (worked) Hit?.Invoke(contact, isBurst);
             else Blocked?.Invoke(contact);
@@ -156,7 +160,7 @@ public class KindlerStrike : MonoBehaviour
 
         // Terakhir, supaya tebasan tidak mengenai musuh yang sudah terlempar.
         if (burning != null) ignition.Explode(ember, burning.GetComponent<IStrikeTarget>(), movement.Facing);
-        else if (targets.Count > 0) wick.Model.GainStrike(); // Sekali per pukulan, berapa pun musuhnya.
+        else if (targets.Count > 0) wick.Model.GainStrike(!anyWorked); // Sekali per pukulan, berapa pun musuhnya.
 
         PlayFeel(targets.Count > 0, burning != null);
         Struck?.Invoke(targets.Count > 0);

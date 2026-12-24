@@ -69,7 +69,7 @@ public class KindlerPlunge : MonoBehaviour
             if (!hit.TryGetComponent(out IStrikeTarget target)) continue;
             if (Feet.y < hit.bounds.max.y - HeadDepth) continue; // Hanya kena kalau datang dari atas.
 
-            target.TakeHit(tuning.plungeDamage, movement.Facing, tuning.strikeKnockback, false);
+            target.TakeHit(tuning.plungeDamage, movement.Facing, tuning.strikeKnockback, false, HitKind.Plunge);
             hitSomething = true;
         }
 

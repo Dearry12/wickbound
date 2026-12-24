@@ -49,9 +49,11 @@ public class WickModel
         return leavesEmber;
     }
 
-    public void GainStrike()
+    // isBlocked: pukulan yang memantul hanya memulihkan setengahnya.
+    public void GainStrike(bool isBlocked = false)
     {
         float multiplier = State == WickState.Fading ? tuning.fadingStrikeMultiplier : 1f;
+        if (isBlocked) multiplier *= 0.5f;
         Add(tuning.strikeGain * multiplier);
     }
 

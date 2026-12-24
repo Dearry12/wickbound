@@ -37,7 +37,6 @@ public class Snuffer : Enemy
     [SerializeField] private float darkPauseScale = 0.85f; // jeda lebih pendek, aba-aba tetap sama
     [SerializeField] private float collapseTime = 0.5f;    // sebelum benar-benar bisa dilukai
     [SerializeField] private float kneelTime = 4f;
-    [SerializeField] private int finishingDamage = 3;      // Heavy Strike
     [SerializeField] private float recoilSpeed = 5f;
     [SerializeField] private float recoilTime = 0.06f;
 
@@ -332,10 +331,10 @@ public class Snuffer : Enemy
     }
 
     // Selama gelap ia kebal. Hanya saat berlutut Burst atau Heavy Strike bisa menembusnya.
-    protected override bool CanBeHurtBy(int damage, bool isBurst)
+    protected override bool CanBeHurtBy(bool isBurst, HitKind kind)
     {
         if (!isDark) return true;
-        return state == State.Kneel && (isBurst || damage >= finishingDamage);
+        return state == State.Kneel && (isBurst || kind == HitKind.Heavy);
     }
 
     // Strike memantul: Kindler terdorong sedikit. Di udara tidak, supaya Plunge tetap memantul ke atas.

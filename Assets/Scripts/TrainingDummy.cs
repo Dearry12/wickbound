@@ -49,7 +49,7 @@ public class TrainingDummy : MonoBehaviour, IStrikeTarget
         body.linearVelocity = new Vector2(speed, body.linearVelocity.y);
     }
 
-    public bool TakeHit(int damage, float direction, float knockbackDistance, bool isBurst)
+    public bool TakeHit(int damage, float direction, float knockbackDistance, bool isBurst, HitKind kind = HitKind.Strike)
     {
         health -= damage;
         Debug.Log($"{(isBurst ? "IGNITION BURST" : "Strike")}: -{damage}, sisa {Mathf.Max(health, 0)}");
