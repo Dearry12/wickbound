@@ -14,6 +14,17 @@ public class Ember : MonoBehaviour
     private Vector3 startScale;
     private float age;
 
+    // Sisa umur bara yang paling baru: 1 baru muncul, 0 tidak ada bara. Didengarkan oleh suara.
+    public static float Glow
+    {
+        get
+        {
+            float glow = 0f;
+            foreach (Ember ember in active) glow = Mathf.Max(glow, 1f - ember.age / ember.lifetime);
+            return glow;
+        }
+    }
+
     private void Awake()
     {
         startScale = transform.localScale;

@@ -7,12 +7,16 @@ using Random = UnityEngine.Random;
 [Serializable]
 public class Sound
 {
-    public AudioClip clip;
+    // Beberapa rekaman untuk satu kejadian, dipilih acak supaya tidak terdengar berulang.
+    public AudioClip[] clips;
     [Range(0f, 1f)] public float volume = 0.6f;
     [Range(0f, 0.3f)] public float pitchVariation = 0.06f;
 
-    // Jeda minimum sebelum clip yang sama boleh berbunyi lagi.
+    // Jeda minimum sebelum suara yang sama boleh berbunyi lagi.
     public float minInterval = 0.05f;
+
+    // Tetap jelas saat Fading meredam suara lain. Dipakai musuh, supaya aba-abanya terdengar.
+    public bool staysClear;
 }
 
 // Satu tempat untuk memutar semua suara. Script lain cukup memanggil AudioManager.Play(sound).
@@ -31,7 +35,10 @@ public class AudioManager : MonoBehaviour
     private AudioSource[] voices;
     private float[] voiceStart;
     private AudioSource ambience;
+
+    // Dikenali dari rekaman pertamanya, jadi dua Ashling tidak membunyikan suara yang sama bersamaan.
     private readonly Dictionary<AudioClip, float> lastPlayed = new Dictionary<AudioClip, float>();
+    private readonly Dictionary<AudioClip, int> lastVariation = new Dictionary<AudioClip, int>();
 
     private void Awake()
     {
@@ -62,24 +69,38 @@ public class AudioManager : MonoBehaviour
     // Aman dipanggil walaupun scene tidak punya AudioManager.
     public static void Play(Sound sound)
     {
-        if (instance != null && sound.clip != null) instance.PlaySound(sound);
+        if (instance != null && sound.clips.Length > 0) instance.PlaySound(sound);
     }
 
     private void PlaySound(Sound sound)
     {
         // Waktu tanpa skala, karena hit stop menghentikan Time.time.
         float now = Time.unscaledTime;
-        if (lastPlayed.TryGetValue(sound.clip, out float last) && now - last < sound.minInterval) return;
-        lastPlayed[sound.clip] = now;
+        if (lastPlayed.TryGetValue(sound.clips[0], out float last) && now - last < sound.minInterval) return;
+        lastPlayed[sound.clips[0]] = now;
 
         int index = FindVoice();
         voiceStart[index] = now;
 
         AudioSource voice = voices[index];
-        voice.clip = sound.clip;
+        voice.clip = ChooseClip(sound.clips);
+        voice.bypassEffects = sound.staysClear;
         voice.volume = sound.volume * masterVolume;
         voice.pitch = 1f + Random.Range(-sound.pitchVariation, sound.pitchVariation);
         voice.Play();
+    }
+
+    // Acak, tetapi tidak pernah rekaman yang sama dua kali berturut-turut.
+    private AudioClip ChooseClip(AudioClip[] clips)
+    {
+        int index = Random.Range(0, clips.Length);
+        if (clips.Length > 1 && lastVariation.TryGetValue(clips[0], out int last) && index == last)
+        {
+            index = (index + 1) % clips.Length;
+        }
+
+        lastVariation[clips[0]] = index;
+        return clips[index];
     }
 
     // Yang sedang diam, atau yang paling lama berbunyi kalau semuanya terpakai.

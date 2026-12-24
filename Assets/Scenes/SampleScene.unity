@@ -6321,20 +6321,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySounds
   telegraph:
-    clip: {fileID: 8300000, guid: 582cfe1e5a8ae4635b9e30acb1e023da, type: 3}
+    clips:
+    - {fileID: 8300000, guid: 582cfe1e5a8ae4635b9e30acb1e023da, type: 3}
     volume: 0.55
     pitchVariation: 0.04
     minInterval: 0.1
+    staysClear: 1
   attack:
-    clip: {fileID: 8300000, guid: 4022db0c3b8354faca682a3cdb5fafbe, type: 3}
+    clips:
+    - {fileID: 8300000, guid: 745a400fbfca94bd4aede03b1b5c34e4, type: 3}
+    - {fileID: 8300000, guid: bdb370ab8102643ab92f4e8fb189c271, type: 3}
     volume: 0.55
     pitchVariation: 0.06
     minInterval: 0.1
+    staysClear: 1
   slam:
-    clip: {fileID: 0}
+    clips: []
     volume: 0.6
     pitchVariation: 0.06
     minInterval: 0.05
+    staysClear: 0
 --- !u!1 &384595252
 GameObject:
   m_ObjectHideFlags: 0
@@ -10399,55 +10405,87 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KindlerSounds
   jump:
-    clip: {fileID: 8300000, guid: bdf9cf86b8aaf4118a0c403a30bbbf26, type: 3}
+    clips:
+    - {fileID: 8300000, guid: 81bde36481f614a209120f9f58d0d075, type: 3}
+    - {fileID: 8300000, guid: 381c3460048ea4bf1b83514a923fc202, type: 3}
+    - {fileID: 8300000, guid: 4b8765917f32b43dbb686c56d0c01632, type: 3}
     volume: 0.45
     pitchVariation: 0.06
     minInterval: 0.05
+    staysClear: 0
   land:
-    clip: {fileID: 8300000, guid: 1a0cf81363f574c1eacb64530227c57f, type: 3}
+    clips:
+    - {fileID: 8300000, guid: 48b96901d578c493fbd4fdddd70a52db, type: 3}
+    - {fileID: 8300000, guid: 47f92f19623e6422483e5a1434da3b0d, type: 3}
+    - {fileID: 8300000, guid: d1f4de6ed35e6473d81b167fc014034c, type: 3}
     volume: 0.45
     pitchVariation: 0.08
     minInterval: 0.08
+    staysClear: 0
   dash:
-    clip: {fileID: 8300000, guid: 6fe873cee4b6c4d64ac70338479d54b7, type: 3}
+    clips:
+    - {fileID: 8300000, guid: deac4a449638c4f85ae4034203747e81, type: 3}
+    - {fileID: 8300000, guid: e7706718947f44b87a4b1d5f59e2c911, type: 3}
+    - {fileID: 8300000, guid: d4700421ced8f4dee9798774d2234ae0, type: 3}
     volume: 0.55
     pitchVariation: 0.05
     minInterval: 0.05
+    staysClear: 0
   strike:
-    clip: {fileID: 8300000, guid: 98fe6e520c79244daa25889610a81891, type: 3}
+    clips:
+    - {fileID: 8300000, guid: b89a6efe4f8b4432bbb90d2ee3034e49, type: 3}
+    - {fileID: 8300000, guid: 1acadefe1ed694a9a99e8eac9de7b307, type: 3}
+    - {fileID: 8300000, guid: 35c0fb9a89ca043bfa940e4af6dbd223, type: 3}
     volume: 0.35
     pitchVariation: 0.08
     minInterval: 0.05
+    staysClear: 0
   strikeHit:
-    clip: {fileID: 8300000, guid: 70e2d98b76a5c4d11b6fc3c23dcb07ca, type: 3}
+    clips:
+    - {fileID: 8300000, guid: 8733460481354453aafa2ed596728be6, type: 3}
+    - {fileID: 8300000, guid: 162d95486ba324f859ec227519aeb2b4, type: 3}
+    - {fileID: 8300000, guid: a0d8a3f494e7f47bfb04b3ffa273e4ea, type: 3}
     volume: 0.6
     pitchVariation: 0.08
     minInterval: 0.05
+    staysClear: 0
   burst:
-    clip: {fileID: 8300000, guid: 837f5fc0b8108455a924c5ece68eac1c, type: 3}
+    clips:
+    - {fileID: 8300000, guid: 837f5fc0b8108455a924c5ece68eac1c, type: 3}
     volume: 0.8
     pitchVariation: 0.03
     minInterval: 0.1
+    staysClear: 0
   hurt:
-    clip: {fileID: 8300000, guid: 02505a2e474de48ffb88102dd1714e26, type: 3}
+    clips:
+    - {fileID: 8300000, guid: 4cb5d670ae4624e6f967a3a8d5c06520, type: 3}
+    - {fileID: 8300000, guid: a1d94f4a111ec4a089a3586fe3dba784, type: 3}
+    - {fileID: 8300000, guid: 9543e4fa2dead4e60bc0d36c858d802d, type: 3}
     volume: 0.65
     pitchVariation: 0.05
     minInterval: 0.1
+    staysClear: 0
   death:
-    clip: {fileID: 8300000, guid: d10a0b229465e41b5b9a2df68e579879, type: 3}
+    clips:
+    - {fileID: 8300000, guid: d10a0b229465e41b5b9a2df68e579879, type: 3}
     volume: 0.75
     pitchVariation: 0.02
     minInterval: 0.2
+    staysClear: 0
   form:
-    clip: {fileID: 8300000, guid: df030561ce2ee4b50ae32b6dd90b9a3d, type: 3}
+    clips:
+    - {fileID: 8300000, guid: df030561ce2ee4b50ae32b6dd90b9a3d, type: 3}
     volume: 0.6
     pitchVariation: 0.02
     minInterval: 0.2
+    staysClear: 0
   rest:
-    clip: {fileID: 8300000, guid: e13ec5cf5e0f046c2aeb1baa1557c16c, type: 3}
+    clips:
+    - {fileID: 8300000, guid: e13ec5cf5e0f046c2aeb1baa1557c16c, type: 3}
     volume: 0.6
     pitchVariation: 0
     minInterval: 1
+    staysClear: 0
 --- !u!1 &616091848
 GameObject:
   m_ObjectHideFlags: 0
@@ -13903,15 +13941,19 @@ MonoBehaviour:
   - {fileID: 261161932}
   furnace: {fileID: 1259512404}
   knotBroken:
-    clip: {fileID: 8300000, guid: b60a2c7801ce948a9ad8123e20a6c361, type: 3}
+    clips:
+    - {fileID: 8300000, guid: b60a2c7801ce948a9ad8123e20a6c361, type: 3}
     volume: 0.7
     pitchVariation: 0.02
     minInterval: 0.1
+    staysClear: 0
   furnaceLit:
-    clip: {fileID: 8300000, guid: aa8a9bbd1b9e4486a9ccf7dc9f73ff18, type: 3}
+    clips:
+    - {fileID: 8300000, guid: aa8a9bbd1b9e4486a9ccf7dc9f73ff18, type: 3}
     volume: 0.8
     pitchVariation: 0
     minInterval: 1
+    staysClear: 0
 --- !u!114 &975133022
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13926,8 +13968,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   masterVolume: 0.8
   voiceCount: 10
-  ambienceClip: {fileID: 8300000, guid: f1f31933c10f647f2b377b7933633c76, type: 3}
-  ambienceVolume: 0.25
+  ambienceClip: {fileID: 8300000, guid: f0dbfe078a3234b5b9b6c0f65c35d3fd, type: 3}
+  ambienceVolume: 0.5
 --- !u!4 &975133023
 Transform:
   m_ObjectHideFlags: 0
@@ -13940,7 +13982,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1848378895}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &979869957
@@ -23457,20 +23500,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySounds
   telegraph:
-    clip: {fileID: 8300000, guid: e018883afaf0041fc857460f00fa341a, type: 3}
+    clips:
+    - {fileID: 8300000, guid: e018883afaf0041fc857460f00fa341a, type: 3}
     volume: 0.65
     pitchVariation: 0.04
     minInterval: 0.1
+    staysClear: 1
   attack:
-    clip: {fileID: 8300000, guid: c285ffaa2c8ff4441a7d62382ac8ffe3, type: 3}
+    clips:
+    - {fileID: 8300000, guid: c285ffaa2c8ff4441a7d62382ac8ffe3, type: 3}
     volume: 0.55
     pitchVariation: 0.06
     minInterval: 0.1
+    staysClear: 1
   slam:
-    clip: {fileID: 8300000, guid: 6711bf1e60d1d439aabf2483dff580c1, type: 3}
+    clips:
+    - {fileID: 8300000, guid: 6711bf1e60d1d439aabf2483dff580c1, type: 3}
     volume: 0.75
     pitchVariation: 0.04
     minInterval: 0.1
+    staysClear: 1
 --- !u!1 &1669935781
 GameObject:
   m_ObjectHideFlags: 0
@@ -24145,20 +24194,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySounds
   telegraph:
-    clip: {fileID: 8300000, guid: 67027164c96584818a781de54fc6e02b, type: 3}
+    clips:
+    - {fileID: 8300000, guid: 67027164c96584818a781de54fc6e02b, type: 3}
     volume: 0.55
     pitchVariation: 0.04
     minInterval: 0.1
+    staysClear: 1
   attack:
-    clip: {fileID: 8300000, guid: f3138d5d179ff4a719686475d33cafeb, type: 3}
+    clips:
+    - {fileID: 8300000, guid: a7d864e6da26d4d27b6ad873eabc2f40, type: 3}
+    - {fileID: 8300000, guid: 0281eeb5e04eb4b02ad5d769e4eae5a9, type: 3}
     volume: 0.55
     pitchVariation: 0.06
     minInterval: 0.1
+    staysClear: 1
   slam:
-    clip: {fileID: 0}
+    clips: []
     volume: 0.6
     pitchVariation: 0.06
     minInterval: 0.05
+    staysClear: 0
 --- !u!1 &1751984584
 GameObject:
   m_ObjectHideFlags: 0
@@ -24251,6 +24306,59 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1848378894
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1848378895}
+  - component: {fileID: 1848378896}
+  m_Layer: 0
+  m_Name: WickSound
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1848378895
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1848378894}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 975133023}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1848378896
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1848378894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d3321700573c48e4b2593668bae320b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WickSound
+  wick: {fileID: 563684430}
+  audioManager: {fileID: 975133022}
+  emberCrackle: {fileID: 8300000, guid: 421ccce4e01094109bf9510cd40e55f3, type: 3}
+  fireBreath: {fileID: 8300000, guid: abbc9933d669f45f489edf2e601d9030, type: 3}
+  crackleVolume: 0.5
+  breathVolume: 0.45
+  muffledCutoff: 1100
+  muffleTime: 0.8
+  openTime: 0.15
 --- !u!1 &1869300094
 GameObject:
   m_ObjectHideFlags: 0

@@ -550,9 +550,9 @@ Camera:
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
-    y: 0
+    y: 0.125
     width: 1
-    height: 1
+    height: 0.75000006
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -938,8 +938,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   masterVolume: 0.8
   voiceCount: 10
-  ambienceClip: {fileID: 8300000, guid: f1f31933c10f647f2b377b7933633c76, type: 3}
-  ambienceVolume: 0.25
+  ambienceClip: {fileID: 8300000, guid: f0dbfe078a3234b5b9b6c0f65c35d3fd, type: 3}
+  ambienceVolume: 0.5
 --- !u!4 &548228584
 Transform:
   m_ObjectHideFlags: 0
