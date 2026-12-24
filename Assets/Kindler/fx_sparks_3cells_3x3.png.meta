@@ -48,7 +48,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 32
@@ -120,18 +120,62 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 9
+        width: 3
         height: 3
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 41b62f94470e880b0800000000000000
+      spriteID: b4f6567b097aa492db0b8c1ed5a2da8e
       internalID: -5726080136140133612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_sparks_3cells_3x3_1
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 0
+        width: 3
+        height: 3
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08b998cce443f43e698307196f399ec8
+      internalID: 1981845278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_sparks_3cells_3x3_2
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 0
+        width: 3
+        height: 3
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af0031431578247bbb0eed5cce610c3c
+      internalID: 1587324975
       vertices: []
       indices: 
       edges: []
@@ -140,7 +184,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 9001eae199d674a0c948c44c19a09bce
     internalID: 0
     vertices: []
     indices: 
@@ -151,6 +195,8 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       fx_sparks_3cells_3x3_0: -5726080136140133612
+      fx_sparks_3cells_3x3_1: 1981845278
+      fx_sparks_3cells_3x3_2: 1587324975
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

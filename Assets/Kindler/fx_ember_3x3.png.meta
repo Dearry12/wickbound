@@ -48,7 +48,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 32
@@ -120,18 +120,40 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 6
+        width: 3
         height: 3
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0863a1964e53b48e0800000000000000
+      spriteID: cf92eb919b2f24638901cfc93399ca95
       internalID: -1708212378524830080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ember_3x3_1
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 0
+        width: 3
+        height: 3
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2a25589b51204d5d80efb374e38ccbc
+      internalID: 1011163197
       vertices: []
       indices: 
       edges: []
@@ -140,7 +162,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: d1ffd1ba4cae743518ab7e7b59e806b7
     internalID: 0
     vertices: []
     indices: 
@@ -151,6 +173,7 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       fx_ember_3x3_0: -1708212378524830080
+      fx_ember_3x3_1: 1011163197
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
