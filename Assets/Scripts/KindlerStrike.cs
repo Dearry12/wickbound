@@ -42,7 +42,12 @@ public class KindlerStrike : MonoBehaviour
     private KindlerWick wick;
     private Ignition ignition;
     private KindlerPlunge plunge;
+    private KindlerMelt melt;
     private bool isHolding;
+    private bool isRising;
+    private float reflectTimer;
+    private Vector2 reflectOffset;
+    private Vector2 reflectSize;
     private float nextStrikeTime;
     private float lastStrikeTime = float.NegativeInfinity;
 
@@ -57,12 +62,15 @@ public class KindlerStrike : MonoBehaviour
         wick = GetComponent<KindlerWick>();
         ignition = GetComponent<Ignition>();
         plunge = GetComponent<KindlerPlunge>();
+        melt = GetComponent<KindlerMelt>();
     }
 
     private void Update()
     {
-        // Dash, terluka parah, dan menu jeda membatalkan pengisian.
-        if (health.IsDying || movement.IsDashing || movement.IsPlunging || KindlerInput.IsBlocked)
+        if (movement.IsMelted && KindlerInput.StrikePressed && melt.TryRisingStrike()) return;
+
+        // Dash, terluka parah, gerakan khusus, dan menu jeda membatalkan pengisian.
+        if (health.IsDying || movement.IsDashing || movement.IsPlunging || movement.IsTaken || KindlerInput.IsBlocked)
         {
             CancelCharge();
             return;
@@ -70,6 +78,7 @@ public class KindlerStrike : MonoBehaviour
 
         if (KindlerInput.StrikePressed) OnPressed();
         UpdateCharge();
+        UpdateReflect();
     }
 
     private void OnPressed()
@@ -101,6 +110,16 @@ public class KindlerStrike : MonoBehaviour
         IsOpening = true;
         Strike(weapons.Current.openingDamage, tuning.openingKnockback, weapons.Current.openingReach);
         IsOpening = false;
+    }
+
+    // Keluar dari Melt sambil menebas ke atas.
+    public void StrikeRising()
+    {
+        ComboStep = ComboLength - 1;
+        IsHeavy = false;
+        isRising = true;
+        Strike(weapons.Current.comboDamage[ComboStep], tuning.strikeKnockback, 0f);
+        isRising = false;
     }
 
     private void UpdateCharge()
@@ -136,11 +155,18 @@ public class KindlerStrike : MonoBehaviour
         WeaponData weapon = weapons.Current;
         nextStrikeTime = Time.time + weapon.cooldown;
         lastStrikeTime = Time.time;
-        IsUpward = KindlerInput.UpHeld;
+        IsUpward = KindlerInput.UpHeld || isRising;
 
         Vector2 aim = IsUpward ? Vector2.up : Vector2.right * movement.Facing;
         Vector2 center = (Vector2)transform.position + aim * weapon.hitboxOffset;
         Vector2 size = IsUpward ? new Vector2(weapon.hitboxSize.y, weapon.hitboxSize.x) : weapon.hitboxSize;
+
+        // Tebasan naik mulai dari lantai di depan Kindler.
+        if (isRising)
+        {
+            size += new Vector2(1f, 0.8f);
+            center += new Vector2(movement.Facing * 0.6f, -0.4f);
+        }
         if (!IsUpward)
         {
             size.x += extraReach;
@@ -180,8 +206,30 @@ public class KindlerStrike : MonoBehaviour
         if (burning != null) ignition.Explode(ember, burning.GetComponent<IStrikeTarget>(), movement.Facing);
         else if (targets.Count > 0) wick.Model.GainStrike(!anyWorked); // Sekali per pukulan, berapa pun musuhnya.
 
+        reflectTimer = tuning.reflectTime;
+        reflectOffset = center - (Vector2)transform.position;
+        reflectSize = size;
+
         PlayFeel(targets.Count > 0, burning != null);
         Struck?.Invoke(targets.Count > 0);
+    }
+
+    // Musuh hanya kena di saat tombol ditekan. Gumpal abu bergerak cepat dan datang miring,
+    // jadi tebasannya tetap berlaku sebentar. Tanpa ini Strike yang tampak tepat bisa meleset.
+    private void UpdateReflect()
+    {
+        if (reflectTimer <= 0f) return;
+
+        reflectTimer -= Time.deltaTime;
+        foreach (Collider2D hit in Physics2D.OverlapBoxAll((Vector2)transform.position + reflectOffset, reflectSize, 0f, enemyLayer))
+        {
+            if (!hit.TryGetComponent(out CinderBlob blob) || !blob.IsHostile) continue;
+
+            blob.TakeHit(1, movement.Facing, 0f, false);
+            wick.Model.GainStrike(false);
+            PlayFeel(true, false);
+            Hit?.Invoke(blob.transform.position, false);
+        }
     }
 
     private Collider2D FindBurning(List<Collider2D> targets, out Ember ember)

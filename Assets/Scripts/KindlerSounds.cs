@@ -32,6 +32,12 @@ public class KindlerSounds : MonoBehaviour
     [SerializeField] private Sound pass;
     [SerializeField] private Sound perfectPass;
 
+    [Header("Melt, Wickline, dan Fuse Ride")]
+    [SerializeField] private Sound melt;
+    [SerializeField] private Sound lineThrow;
+    [SerializeField] private Sound lineRelease;
+    [SerializeField] private Sound fuseRide;
+
     [Header("Nyawa")]
     [SerializeField] private Sound hurt;
     [SerializeField] private Sound death;
@@ -45,6 +51,9 @@ public class KindlerSounds : MonoBehaviour
     private KindlerPlunge plunge;
     private KindlerSkills skills;
     private KindlerPass passer;
+    private KindlerMelt melting;
+    private KindlerWickline wickline;
+    private KindlerFuse fuse;
 
     private void Awake()
     {
@@ -55,6 +64,9 @@ public class KindlerSounds : MonoBehaviour
         plunge = GetComponent<KindlerPlunge>();
         skills = GetComponent<KindlerSkills>();
         passer = GetComponent<KindlerPass>();
+        melting = GetComponent<KindlerMelt>();
+        wickline = GetComponent<KindlerWickline>();
+        fuse = GetComponent<KindlerFuse>();
     }
 
     private void OnEnable()
@@ -74,6 +86,10 @@ public class KindlerSounds : MonoBehaviour
         skills.Failed += OnSkillFailed;
         skills.EmberLanded += OnEmberLanded;
         passer.Passed += OnPassed;
+        melting.Started += OnMelted;
+        wickline.Thrown += OnLineThrown;
+        wickline.Released += OnLineReleased;
+        fuse.Started += OnFuseStarted;
         health.Hurt += OnHurt;
         health.Died += OnDied;
         health.Respawned += OnRespawned;
@@ -97,6 +113,10 @@ public class KindlerSounds : MonoBehaviour
         skills.Failed -= OnSkillFailed;
         skills.EmberLanded -= OnEmberLanded;
         passer.Passed -= OnPassed;
+        melting.Started -= OnMelted;
+        wickline.Thrown -= OnLineThrown;
+        wickline.Released -= OnLineReleased;
+        fuse.Started -= OnFuseStarted;
         health.Hurt -= OnHurt;
         health.Died -= OnDied;
         health.Respawned -= OnRespawned;
@@ -126,6 +146,11 @@ public class KindlerSounds : MonoBehaviour
     private void OnEmberLanded() => AudioManager.Play(emberLand);
 
     private void OnPassed(Vector2 from, bool isPerfect) => AudioManager.Play(isPerfect ? perfectPass : pass);
+
+    private void OnMelted() => AudioManager.Play(melt);
+    private void OnLineThrown() => AudioManager.Play(lineThrow);
+    private void OnLineReleased() => AudioManager.Play(lineRelease);
+    private void OnFuseStarted() => AudioManager.Play(fuseRide);
 
     private void OnHurt() => AudioManager.Play(hurt);
     private void OnDied() => AudioManager.Play(death);

@@ -32,6 +32,7 @@ public class KindlerAnimator : MonoBehaviour
     private KindlerStrike strike;
     private KindlerSkills skills;
     private KindlerPass passer;
+    private KindlerWickline wickline;
     private float poseTimer;
     private bool wasAirborne;
     private bool isLanding;
@@ -47,6 +48,7 @@ public class KindlerAnimator : MonoBehaviour
         strike = GetComponentInParent<KindlerStrike>();
         skills = GetComponentInParent<KindlerSkills>();
         passer = GetComponentInParent<KindlerPass>();
+        wickline = GetComponentInParent<KindlerWickline>();
     }
 
     private void OnEnable()
@@ -112,7 +114,7 @@ public class KindlerAnimator : MonoBehaviour
         Vector2 velocity = movement.Velocity;
         float speed = Mathf.Abs(velocity.x);
 
-        if (movement.IsDashing) return KindlerPose.Dash;
+        if (movement.IsDashing || wickline.IsPulling) return KindlerPose.Dash;
         if (velocity.y > MovingSpeed) return KindlerPose.Jump;
         if (!movement.IsGrounded) return KindlerPose.Fall;
         if (speed < MovingSpeed) return KindlerPose.Idle;

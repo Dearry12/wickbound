@@ -42,6 +42,7 @@ public class Ashling : Enemy
     }
 
     public override bool IsAttacking => state == State.Lunge;
+    public override bool IsLight => true;
 
     public override float PoseProgress =>
         state == State.Chase || Pose == "hurt" ? -1f : Mathf.Clamp01(1f - stateTimer / stateDuration);

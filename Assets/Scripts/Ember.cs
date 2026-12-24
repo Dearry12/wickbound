@@ -9,6 +9,8 @@ public class Ember : MonoBehaviour
     // Daftar semua bara yang sedang menyala, dari yang tertua.
     private static readonly List<Ember> active = new List<Ember>();
 
+    public static IReadOnlyList<Ember> Active => active;
+
     [SerializeField] private float lifetime = 2f;
 
     [Header("Gambar api, dari besar ke kecil")]

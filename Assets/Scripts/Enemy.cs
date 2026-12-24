@@ -114,6 +114,10 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     protected virtual bool StaysDefeated => false;
     protected virtual bool CanBeSlowed => CanBeKnockedBack;
 
+    // Cukup ringan untuk ditangkap Wickline.
+    public virtual bool IsLight => false;
+    public static IReadOnlyList<Enemy> All => all;
+
     // Boss bisa menolak pukulan tertentu, dan bisa punya fase berikutnya saat nyawanya habis.
     protected virtual bool CanBeHurtBy(bool isBurst, HitKind kind) => true;
     protected virtual bool TryStartNextPhase() => false;

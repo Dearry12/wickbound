@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9621ebfef38c74e0b9fcfdd6ca334283, type: 3}
+  m_Name: TraversalTuning
+  m_EditorClassIdentifier: Assembly-CSharp::TraversalTuning
+  airDrag: 5
+  airDragIdle: 14
+  brake: 45
+  meltSize: {x: 1, y: 0.5}
+  meltStartSpeed: 12.5
+  meltEndSpeed: 5.5
+  meltTime: 0.55
+  meltSafeTime: 0.15
+  meltCooldown: 0.2
+  meltSlopeGain: 22
+  meltMaxSpeed: 18
+  meltRiseHeight: 1.6
+  lineReach: 7
+  lineBurnTime: 1.6
+  lineTapTime: 0.15
+  lineBuffer: 0.12
+  lineShorten: 0.8
+  linePush: 26
+  lineMaxSpeed: 16
+  lineLaunch: 1.2
+  lineLaunchLift: 3.5
+  pullSpeed: 22
+  pullTime: 0.6
+  pullExitSpeed: 12
+  pullExitLift: 8
+  pullArrive: 0.7
+  markerButtonUses: 3
+  fuseCatch: 0.9
+  fuseSpeed: 17
+  fuseBodySize: 0.5
+  fuseDamage: 1
+  fuseHitRadius: 0.7
+  fuseExitSpeed: 13
+  fuseRegrowTime: 4
+  cameraLead: 0.16
+  cameraLeadMax: 2.5

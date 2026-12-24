@@ -5,7 +5,7 @@ using UnityEngine;
 public enum Lesson
 {
     Move, Jump, Dash, Strike, EmberBurst, Rest, BreakKnot, EmberThrow, UpStrike, ReturnCinder,
-    PlungeStrike, HeavyStrike, Wildfire, FlashDash, LightsOut, LightLamps, PassFlame
+    PlungeStrike, HeavyStrike, Wildfire, FlashDash, LightsOut, LightLamps, PassFlame, Melt, Wickline, FuseRide
 }
 
 // Mencatat gerakan yang sudah pernah dilakukan pemain, dengan sengaja ataupun tidak.
@@ -30,6 +30,9 @@ public class LessonLog : MonoBehaviour
     private KindlerHealth health;
     private Ignition ignition;
     private KindlerWeapons weapons;
+    private KindlerMelt melt;
+    private KindlerWickline wickline;
+    private KindlerFuse fuse;
     private bool firstEnemyFell;
     private int hitsTaken;
     private float darkTime;
@@ -42,6 +45,9 @@ public class LessonLog : MonoBehaviour
         health = player.GetComponent<KindlerHealth>();
         ignition = player.GetComponent<Ignition>();
         weapons = player.GetComponent<KindlerWeapons>();
+        melt = player.GetComponent<KindlerMelt>();
+        wickline = player.GetComponent<KindlerWickline>();
+        fuse = player.GetComponent<KindlerFuse>();
     }
 
     private void Start()
@@ -64,6 +70,9 @@ public class LessonLog : MonoBehaviour
         health.Hurt += OnHurt;
         health.Rested += OnRested;
         weapons.Passed += OnPassed;
+        melt.Started += OnMelted;
+        wickline.Thrown += OnLineThrown;
+        fuse.Started += OnFuseStarted;
         knot.Broken += OnKnotBroken;
         firstEnemy.Defeated += OnFirstEnemyFell;
         CinderBlob.Returned += OnCinderReturned;
@@ -82,6 +91,9 @@ public class LessonLog : MonoBehaviour
         health.Hurt -= OnHurt;
         health.Rested -= OnRested;
         weapons.Passed -= OnPassed;
+        melt.Started -= OnMelted;
+        wickline.Thrown -= OnLineThrown;
+        fuse.Started -= OnFuseStarted;
         knot.Broken -= OnKnotBroken;
         firstEnemy.Defeated -= OnFirstEnemyFell;
         CinderBlob.Returned -= OnCinderReturned;
@@ -125,6 +137,9 @@ public class LessonLog : MonoBehaviour
     private void OnPlunged() => Finish(Lesson.PlungeStrike);
     private void OnExploded(Vector2 position, bool isHot) => Finish(Lesson.EmberBurst);
     private void OnHurt() => hitsTaken++;
+    private void OnMelted() => Finish(Lesson.Melt);
+    private void OnLineThrown() => Finish(Lesson.Wickline);
+    private void OnFuseStarted() => Finish(Lesson.FuseRide);
     private void OnPassed() => Finish(Lesson.PassFlame);
     private void OnRested() => Finish(Lesson.Rest);
     private void OnKnotBroken() => Finish(Lesson.BreakKnot);

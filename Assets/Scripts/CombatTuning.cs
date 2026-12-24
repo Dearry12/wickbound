@@ -17,6 +17,7 @@ public class CombatTuning : ScriptableObject
 
     [Header("Ignition Burst")]
     public float igniteRadius = 1.5f;
+    public float reflectTime = 0.12f; // tebasan masih memantulkan gumpal abu yang datang sedikit terlambat
     public int burstDamage = 4;
     public float burstKnockback = 3f;
     public int splashDamage = 2;

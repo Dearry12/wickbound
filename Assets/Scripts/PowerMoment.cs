@@ -142,7 +142,8 @@ public class PowerMoment : MonoBehaviour
     {
         if (KindlerInput.IsPaused) return;
 
-        float step = Time.unscaledDeltaTime;
+        // Satu frame yang tersendat tidak boleh menelan seluruh momennya.
+        float step = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
         if (isPlaying) Advance(step);
 
         dimAlpha = Mathf.MoveTowards(dimAlpha, isPlaying ? dimStrength : 0f, step / FadeTime);

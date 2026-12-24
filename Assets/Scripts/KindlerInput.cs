@@ -172,6 +172,15 @@ public static class KindlerInput
         (Keyboard.current != null && Keyboard.current.qKey.isPressed) ||
         (Gamepad.current != null && Gamepad.current.leftShoulder.isPressed));
 
+    // Wickline: ketuk untuk ditarik, tahan untuk berayun.
+    public static bool LinePressed => !IsBlocked && !IsChoosing && (
+        (Keyboard.current != null && Keyboard.current.uKey.wasPressedThisFrame) ||
+        (Gamepad.current != null && Gamepad.current.leftTrigger.wasPressedThisFrame));
+
+    public static bool LineHeld => !IsBlocked && (
+        (Keyboard.current != null && Keyboard.current.uKey.isPressed) ||
+        (Gamepad.current != null && Gamepad.current.leftTrigger.isPressed));
+
     // Arah yang ditunjuk pemain, atau nol. Dipakai saat memilih senjata.
     public static Vector2 Aim
     {

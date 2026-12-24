@@ -1,0 +1,52 @@
+using UnityEngine;
+
+// Semua angka Melt, Wickline, dan Fuse Ride di satu aset.
+[CreateAssetMenu(menuName = "Wickbound/Traversal Tuning")]
+public class TraversalTuning : ScriptableObject
+{
+    [Header("Momentum: lebih cepat dari lari")]
+    public float airDrag = 5f;       // pengurangan kecepatan per detik di udara
+    public float airDragIdle = 14f;  // tanpa menekan arah
+    public float brake = 45f;        // di lantai, atau saat menekan arah sebaliknya
+
+    [Header("Melt: bawah + Dash di lantai")]
+    public Vector2 meltSize = new Vector2(1f, 0.5f);
+    public float meltStartSpeed = 12.5f;
+    public float meltEndSpeed = 5.5f;
+    public float meltTime = 0.55f;     // kira-kira 5 unit
+    public float meltSafeTime = 0.15f; // kebal hanya di awal
+    public float meltCooldown = 0.2f;
+    public float meltSlopeGain = 22f;  // tambahan kecepatan per detik di turunan
+    public float meltMaxSpeed = 18f;
+    public float meltRiseHeight = 1.6f; // Strike saat keluar mengangkat Kindler
+
+    [Header("Wickline: sumbu sebagai tali")]
+    public float lineReach = 7f;
+    public float lineBurnTime = 1.6f;
+    public float lineTapTime = 0.15f;   // lebih singkat dari ini: ditarik langsung ke jangkarnya
+    public float lineBuffer = 0.12f;
+    public float lineShorten = 0.8f;    // talinya memendek sedikit supaya kaki lepas dari lantai
+    public float linePush = 26f;        // dorongan arah saat berayun
+    public float lineMaxSpeed = 16f;
+    public float lineLaunch = 1.2f;     // kecepatan saat dilepas
+    public float lineLaunchLift = 3.5f;
+    public float pullSpeed = 22f;
+    public float pullTime = 0.6f;       // paling lama
+    public float pullExitSpeed = 12f;
+    public float pullExitLift = 8f;
+    public float pullArrive = 0.7f;
+    public int markerButtonUses = 3;    // ikon tombolnya tampil selama pemakaian pertama
+
+    [Header("Fuse Ride: menjadi api di sepanjang sumbu ledak")]
+    public float fuseCatch = 0.9f;
+    public float fuseSpeed = 17f;
+    public float fuseBodySize = 0.5f;
+    public int fuseDamage = 1;
+    public float fuseHitRadius = 0.7f;
+    public float fuseExitSpeed = 13f;
+    public float fuseRegrowTime = 4f;
+
+    [Header("Kamera mendahului gerakan cepat")]
+    public float cameraLead = 0.16f;  // detik ke depan
+    public float cameraLeadMax = 2.5f;
+}

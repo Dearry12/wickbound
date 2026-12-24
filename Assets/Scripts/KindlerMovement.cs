@@ -26,6 +26,9 @@ public class KindlerMovement : MonoBehaviour
     [SerializeField] private Ember emberPrefab;
     [SerializeField] private CombatTuning combat;
 
+    [Header("Melt, Wickline, dan Fuse Ride")]
+    [SerializeField] private TraversalTuning traversal;
+
     // Timer dianggap habis di bawah angka ini, supaya pembulatan float
     // tidak menambah satu langkah Dash.
     private const float TimerEpsilon = 0.001f;
@@ -43,10 +46,13 @@ public class KindlerMovement : MonoBehaviour
     private BoxCollider2D box;
     private KindlerWick wick;
     private KindlerWeapons weapons;
+    private KindlerMelt melt;
+    private KindlerFuse fuse;
 
     // Input: diisi di Update, dipakai di FixedUpdate.
     private float moveInput;
     private bool upHeld;
+    private bool downHeld;
     private bool jumpHeld;
     private float jumpBufferTimer;
     private float dashBufferTimer;
@@ -65,6 +71,8 @@ public class KindlerMovement : MonoBehaviour
     private float plungeSpeed;
     private float plungeControl;
     private float fallSpeed;
+    private IKindlerMove takenBy; // gerakan khusus yang sedang memegang kendali
+    private float momentum;       // kecepatan mendatar yang melebihi lari, 0 kalau tidak ada
 
     // Dibaca oleh script lain, hanya bisa diubah dari sini.
     public float Facing => facing;
@@ -74,18 +82,30 @@ public class KindlerMovement : MonoBehaviour
     public Vector2 Velocity => body.linearVelocity;
     public Vector2 DashDirection => dashVelocity.normalized;
 
+    // Dipakai gerakan khusus.
+    public bool IsTaken => takenBy != null;
+    public bool IsMelted => melt.IsMelted;
+    public bool IsFast => takenBy != null || momentum != 0f; // dibaca kamera
+    public bool IsUntouchable => isDashing || melt.IsSafe || fuse.IsRiding;
+    public float Gravity => Mathf.Abs(Physics2D.gravity.y) * gravityScale;
+    public float FallGravity => gravityScale * fallMultiplier;
+    public float JumpSpeed => SpeedForHeight(jumpHeight);
+
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
         box = GetComponent<BoxCollider2D>();
         wick = GetComponent<KindlerWick>();
         weapons = GetComponent<KindlerWeapons>();
+        melt = GetComponent<KindlerMelt>();
+        fuse = GetComponent<KindlerFuse>();
     }
 
     private void Update()
     {
         moveInput = KindlerInput.Move;
         upHeld = KindlerInput.UpHeld;
+        downHeld = KindlerInput.DownHeld;
         jumpHeld = KindlerInput.JumpHeld;
 
         jumpBufferTimer -= Time.deltaTime;
@@ -104,7 +124,7 @@ public class KindlerMovement : MonoBehaviour
         IsGrounded = TouchesGround();
         CheckLanding(velocity.y);
 
-        if (moveInput != 0f) facing = Mathf.Sign(moveInput);
+        if (moveInput != 0f && takenBy == null) facing = Mathf.Sign(moveInput);
 
         coyoteTimer -= Time.fixedDeltaTime;
         dashCooldownTimer -= Time.fixedDeltaTime;
@@ -122,15 +142,36 @@ public class KindlerMovement : MonoBehaviour
             canDash = true;
         }
 
+        if (takenBy != null)
+        {
+            takenBy.Step(Time.fixedDeltaTime);
+            return;
+        }
+
         if (!isDashing && dashBufferTimer > 0f && canDash && dashCooldownTimer <= 0f)
         {
-            StartDash();
+            // Bawah + Dash di lantai: Melt. Di udara, bawah + Strike tetap Plunge.
+            if (downHeld && IsGrounded)
+            {
+                if (melt.CanBegin)
+                {
+                    dashBufferTimer = 0f;
+                    melt.Begin();
+                    return;
+                }
+            }
+            else
+            {
+                StartDash();
+            }
         }
 
         if (isDashing)
         {
             if (dashTimer > TimerEpsilon)
             {
+                if (fuse.TryCatch(dashVelocity)) return;
+
                 dashTimer -= Time.fixedDeltaTime;
                 if (owesEmber && dashTimer <= dashDuration * 0.5f)
                 {
@@ -154,15 +195,82 @@ public class KindlerMovement : MonoBehaviour
         }
 
         IsPlunging = false;
-        velocity.x = moveInput * runSpeed;
+        velocity.x = ApplyMomentum(velocity.x);
         velocity.y = ApplyJump(velocity.y);
 
         body.gravityScale = velocity.y < 0f ? gravityScale * fallMultiplier : gravityScale;
         body.linearVelocity = velocity;
     }
 
+    // Lebih cepat dari lari hanya setelah Melt, Wickline, atau Fuse Ride, lalu mereda.
+    private float ApplyMomentum(float currentSpeed)
+    {
+        float run = moveInput * runSpeed;
+        if (momentum == 0f) return run;
+
+        // Menabrak dinding menghabiskannya.
+        if (Mathf.Abs(currentSpeed) < Mathf.Abs(momentum) * 0.3f)
+        {
+            momentum = 0f;
+            return run;
+        }
+
+        bool isOpposed = moveInput * momentum < 0f;
+        float drag = IsGrounded || isOpposed ? traversal.brake : moveInput == 0f ? traversal.airDragIdle : traversal.airDrag;
+        momentum = Mathf.MoveTowards(momentum, run, drag * Time.fixedDeltaTime);
+
+        float speed = momentum;
+        if (Mathf.Approximately(momentum, run)) momentum = 0f;
+        return speed;
+    }
+
+    // Sebuah gerakan khusus mengambil kendali. Dash dan yang lain berhenti.
+    public void TakeOver(IKindlerMove move)
+    {
+        if (takenBy != null && takenBy != move) takenBy.Stop();
+        takenBy = move;
+        isDashing = false;
+        isJumping = false;
+        IsPlunging = false;
+        momentum = 0f;
+        fallSpeed = 0f;
+    }
+
+    public void Release(IKindlerMove move, Vector2 velocity)
+    {
+        if (takenBy != move) return;
+
+        takenBy = null;
+        momentum = velocity.x;
+        coyoteTimer = velocity.y <= JumpSpeed * 0.9f ? coyoteTime : 0f; // masih boleh melompat sesaat setelah lepas
+        body.gravityScale = gravityScale;
+        body.linearVelocity = velocity;
+    }
+
+    // Tombol lompat yang baru ditekan dipakai oleh gerakan khusus.
+    public bool TryUseJump()
+    {
+        if (jumpBufferTimer <= 0f) return false;
+
+        jumpBufferTimer = 0f;
+        Jumped?.Invoke();
+        return true;
+    }
+
+    public void Face(float direction)
+    {
+        facing = direction;
+    }
+
     public void Knockback(Vector2 velocity, float duration)
     {
+        if (takenBy != null)
+        {
+            if (!takenBy.TryStop()) return; // tetap meleleh di celah, atau tetap menjadi api
+            takenBy = null;
+        }
+
+        momentum = 0f;
         isDashing = false;
         isJumping = false;
         IsPlunging = false;
@@ -182,6 +290,7 @@ public class KindlerMovement : MonoBehaviour
     // Terlontar ke atas setinggi height unit, dan Dash udara kembali.
     public void Bounce(float height)
     {
+        momentum = 0f;
         IsPlunging = false;
         isJumping = false;
         fallSpeed = 0f;
@@ -197,6 +306,9 @@ public class KindlerMovement : MonoBehaviour
 
     public void Teleport(Vector2 position)
     {
+        takenBy?.Stop();
+        takenBy = null;
+        momentum = 0f;
         isDashing = false;
         isJumping = false;
         IsPlunging = false;
@@ -219,6 +331,7 @@ public class KindlerMovement : MonoBehaviour
         bool isFlash = Enemy.AnyThreatens(box.bounds, combat.flashWindow);
         bool leavesEmber = wick.Model.SpendDash(isFlash);
 
+        momentum = 0f;
         isDashing = true;
         isJumping = false;
         IsPlunging = false;
@@ -272,7 +385,7 @@ public class KindlerMovement : MonoBehaviour
         return velocityY;
     }
 
-    private float SpeedForHeight(float height)
+    public float SpeedForHeight(float height)
     {
         float gravity = Mathf.Abs(Physics2D.gravity.y) * gravityScale;
         return Mathf.Sqrt(2f * gravity * height);

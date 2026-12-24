@@ -322,3 +322,23 @@ for x in range(224):
     c.box(x, max(top, 0), 1, 2, "F2C069")
     c.box(x, 12, 1, 2, "7C4526")
 c.save(WORLD / "genangan_lilin.png")
+
+# ---------- Wickline: cincin yang menandai semua jangkar. Fuse Ride: percikan dan sumbunya. ----------
+c = Canvas(24, 24)
+for y in range(24):
+    for x in range(24):
+        r = math.hypot(x - 11.5, y - 11.5)
+        if 7 <= r < 11:
+            c.dot(x, y, GOLD if 8 <= r < 10 else INK)
+c.save(WORLD / "cincin_jangkar.png")
+
+c = Canvas(4 * 12, 12)
+for i, arms in enumerate((5, 3, 4, 2)):
+    for d in range(-arms, arms + 1):
+        color = CORE if abs(d) < 2 else GOLD if abs(d) < 4 else EMBER
+        if i % 2 == 0:
+            c.dot(12 * i + 6 + d, 6, color); c.dot(12 * i + 6, 6 + d, color)
+        else:
+            c.dot(12 * i + 6 + d, 6 + d, color); c.dot(12 * i + 6 + d, 6 - d, color)
+    c.box(12 * i + 5, 5, 3, 3, CORE)
+c.save(WORLD / "percikan_sumbu_4x12.png")

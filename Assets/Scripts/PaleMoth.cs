@@ -56,6 +56,7 @@ public class PaleMoth : Enemy
     }
 
     public override bool IsAttacking => state == State.Dive;
+    public override bool IsLight => true;
 
     private bool IsTimedPose => state == State.Windup || state == State.Dive || state == State.Recover;
 

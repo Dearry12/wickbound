@@ -104,3 +104,36 @@ data = json.loads((DST / "kindler_anchors.json").read_text())
 data = {k: v for k, v in data.items() if not k.startswith(("eyes_", "scarf_"))}
 data.update(anchors)
 (DST / "kindler_anchors.json").write_text("{\n" + ",\n".join(f" {json.dumps(k)}: {json.dumps(v)}" for k, v in data.items()) + "\n}\n")
+
+
+# ---------- Melt: genangan lilin, 2 frame menyusut lalu 4 frame meluncur. Sel 96 x 32, kakinya di dasar. ----------
+WAX = ["2A1410", "B5541F", "DE7F2A", "F5A53C", "FBC96F", "FFE9B0"]
+
+
+def puddle(phase, half, height):
+    cell = np.zeros((32, 96, 4), np.uint8)
+    top = np.zeros(96)
+    for x in range(96):
+        t = (x - 50) / half  # -1 ekornya, 1 bagian depannya
+        if abs(t) >= 1:
+            continue
+        body = math.sqrt(1 - t * t) if t > 0 else (1 - t * t) ** 1.6
+        top[x] = max(3, height * body * (0.8 + 0.2 * t) + 1.4 * math.sin(phase + x * 0.33) * (1 - abs(t)))
+    for x in range(96):
+        for y in range(int(round(top[x]))):
+            light = y / max(top[x], 1) + 0.15 * math.sin(phase + x * 0.2)
+            code = WAX[1] if y < 2 else WAX[2] if light < 0.35 else WAX[3] if light < 0.62 else WAX[4] if light < 0.86 else WAX[5]
+            cell[31 - y, x] = rgb(code)
+    solid = cell[..., 3] > 0
+    near = solid.copy()
+    near[1:] |= solid[:-1]; near[:-1] |= solid[1:]; near[:, 1:] |= solid[:, :-1]; near[:, :-1] |= solid[:, 1:]
+    cell[near & ~solid] = rgb(WAX[0])
+    # Mata yang masih terbuka di dalam lilinnya.
+    if height < 20:
+        for x in (62, 63, 64, 68, 69, 70):
+            cell[31 - int(height * 0.55), x] = rgb("FFF7D8")
+            cell[30 - int(height * 0.55), x] = rgb("8E3516")
+    return cell
+
+
+save("melt_6x96.png", np.hstack([puddle(0, 24, 27), puddle(1, 32, 19)] + [puddle(i * math.pi / 2, 40, 14) for i in range(4)]))

@@ -56,7 +56,7 @@ public class KindlerSkills : MonoBehaviour
 
     private void Update()
     {
-        if (health.IsDying || movement.IsDashing || movement.IsPlunging) return;
+        if (health.IsDying || movement.IsDashing || movement.IsPlunging || movement.IsTaken) return;
 
         if (KindlerInput.ThrowPressed && Time.time >= nextThrowTime && CanUse(Skill.EmberThrow)) ThrowEmber();
         if (KindlerInput.WildfirePressed && CanUse(Skill.Wildfire)) LightWildfire();

@@ -29,7 +29,10 @@ public enum TextId
     Carving1, Carving2, Carving3, Carving4, Ending,
 
     // Pass the Flame
-    PassTheFlame, PassTheFlameHow, PerfectPass, PerfectPassHow
+    PassTheFlame, PassTheFlameHow, PerfectPass, PerfectPassHow,
+
+    // Melt, Wickline, dan Fuse Ride
+    Melt, MeltHow, StoryMelt, Wickline, WicklineHow, StoryWickline, FuseRide, FuseRideHow, StoryFuseRide
 }
 
 public static class GameText
@@ -120,7 +123,17 @@ public static class GameText
         { TextId.PassTheFlame, "PASS THE FLAME" },
         { TextId.PassTheFlameHow, "Swap weapons. The old one keeps burning." },
         { TextId.PerfectPass, "PERFECT PASS" },
-        { TextId.PerfectPassHow, "Swap right as your strike lands." }
+        { TextId.PerfectPassHow, "Swap right as your strike lands." },
+
+        { TextId.Melt, "MELT" },
+        { TextId.MeltHow, "Slide under low gaps." },
+        { TextId.StoryMelt, "Wax finds a way through." },
+        { TextId.Wickline, "WICKLINE" },
+        { TextId.WicklineHow, "Swing from any flame." },
+        { TextId.StoryWickline, "Hold on to any light you can find." },
+        { TextId.FuseRide, "FUSE RIDE" },
+        { TextId.FuseRideHow, "Dash into a fuse to ride it." },
+        { TextId.StoryFuseRide, "Become only the flame." }
     };
 
     public static string Get(TextId id) => id == TextId.None ? "" : Texts[id];

@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 // Urutannya sama dengan urutan gambar di ButtonIcons.asset.
-public enum GameAction { Move, Up, Down, Jump, Dash, Strike, Interact, EmberThrow, Wildfire, Pause, Pass }
+public enum GameAction { Move, Up, Down, Jump, Dash, Strike, Interact, EmberThrow, Wildfire, Pause, Pass, Line }
 
 public enum InputDeviceKind { Keyboard, Xbox, PlayStation, Nintendo, OtherGamepad }
 

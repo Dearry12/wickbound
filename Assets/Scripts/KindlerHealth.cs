@@ -74,7 +74,7 @@ public class KindlerHealth : MonoBehaviour
     public bool TryTakeHit(float direction)
     {
         // Dash menembus serangan. Inilah yang membuat "tembus" berani dilakukan.
-        if (IsDying || IsProtected || movement.IsDashing || invulnerableTimer > 0f) return false;
+        if (IsDying || IsProtected || movement.IsUntouchable || invulnerableTimer > 0f) return false;
 
         seals--;
         invulnerableTimer = invulnerableTime;
