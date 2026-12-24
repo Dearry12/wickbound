@@ -17,6 +17,9 @@ public class RestBrazier : MonoBehaviour
     private bool isLit;
     private float lightTimer;
 
+    // Dibaca oleh simpanan.
+    public bool IsLit => isLit;
+
     private bool PlayerIsNear =>
         target != null && Vector2.Distance(transform.position, target.transform.position) <= interactRange;
 
@@ -38,6 +41,12 @@ public class RestBrazier : MonoBehaviour
 
         isLit = true;
         target.Rest(target.transform.position);
+    }
+
+    // Sudah dinyalakan di permainan sebelumnya.
+    public void RestoreLit()
+    {
+        isLit = true;
     }
 
     private void SetFire(float progress)

@@ -8,12 +8,16 @@ public static class KindlerInput
     private const float StickDeadZone = 0.35f;
     private const float StickUpThreshold = 0.6f;
 
+    // Benar selama menu pause terbuka: Kindler tidak menerima tombol apa pun.
+    public static bool IsBlocked { get; set; }
+
     // -1 ke kiri, 0 diam, 1 ke kanan.
     public static float Move
     {
         get
         {
             float move = 0f;
+            if (IsBlocked) return move;
 
             var keyboard = Keyboard.current;
             if (keyboard != null)
@@ -33,27 +37,32 @@ public static class KindlerInput
         }
     }
 
-    public static bool UpHeld =>
+    public static bool UpHeld => !IsBlocked && (
         (Keyboard.current != null && Keyboard.current.wKey.isPressed) ||
-        (Gamepad.current != null && (Gamepad.current.leftStick.y.ReadValue() > StickUpThreshold || Gamepad.current.dpad.up.isPressed));
+        (Gamepad.current != null && (Gamepad.current.leftStick.y.ReadValue() > StickUpThreshold || Gamepad.current.dpad.up.isPressed)));
 
-    public static bool JumpHeld =>
+    public static bool JumpHeld => !IsBlocked && (
         (Keyboard.current != null && Keyboard.current.spaceKey.isPressed) ||
-        (Gamepad.current != null && Gamepad.current.buttonSouth.isPressed);
+        (Gamepad.current != null && Gamepad.current.buttonSouth.isPressed));
 
-    public static bool JumpPressed =>
+    public static bool JumpPressed => !IsBlocked && (
         (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame) ||
-        (Gamepad.current != null && Gamepad.current.buttonSouth.wasPressedThisFrame);
+        (Gamepad.current != null && Gamepad.current.buttonSouth.wasPressedThisFrame));
 
-    public static bool DashPressed =>
+    public static bool DashPressed => !IsBlocked && (
         (Keyboard.current != null && Keyboard.current.kKey.wasPressedThisFrame) ||
-        (Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame);
+        (Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame));
 
-    public static bool InteractPressed =>
+    public static bool InteractPressed => !IsBlocked && (
         (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame) ||
-        (Gamepad.current != null && Gamepad.current.buttonNorth.wasPressedThisFrame);
+        (Gamepad.current != null && Gamepad.current.buttonNorth.wasPressedThisFrame));
 
-    public static bool StrikePressed =>
+    public static bool StrikePressed => !IsBlocked && (
         (Keyboard.current != null && Keyboard.current.jKey.wasPressedThisFrame) ||
-        (Gamepad.current != null && Gamepad.current.buttonWest.wasPressedThisFrame);
+        (Gamepad.current != null && Gamepad.current.buttonWest.wasPressedThisFrame));
+
+    // Tidak ikut diblokir, karena dipakai juga untuk menutup menu pause.
+    public static bool PausePressed =>
+        (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) ||
+        (Gamepad.current != null && Gamepad.current.startButton.wasPressedThisFrame);
 }

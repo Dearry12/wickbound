@@ -1,0 +1,92 @@
+using System;
+using System.IO;
+using UnityEngine;
+
+// Satu tempat untuk membaca dan menulis file simpanan.
+// Simpanan sebelumnya disimpan sebagai cadangan, dan dipakai kalau file utamanya rusak.
+public static class GameSave
+{
+    private const string FileName = "progres.json";
+
+    private static SaveData data;
+
+    public static string Folder { get; set; }
+
+    // Benar kalau permainan dimulai dari menu. Scene yang dibuka langsung dari Editor
+    // tidak membaca atau mengubah progres, jadi aman untuk latihan.
+    public static bool IsTracking { get; private set; }
+
+    public static SaveData Data => data ??= Load();
+
+    private static string FilePath => Path.Combine(Folder, FileName);
+    private static string BackupPath => FilePath + ".cadangan";
+    private static string TempPath => FilePath + ".baru";
+
+    // Nilai static tidak ikut kosong saat Play ditekan lagi di Editor, jadi dikosongkan di sini.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void Clear()
+    {
+        Folder = Application.persistentDataPath;
+        data = null;
+        IsTracking = false;
+    }
+
+    public static void StartNew()
+    {
+        data = new SaveData { volume = Data.volume };
+        IsTracking = true;
+        Write();
+    }
+
+    public static void Continue()
+    {
+        IsTracking = true;
+    }
+
+    public static void StopTracking()
+    {
+        IsTracking = false;
+    }
+
+    // Ditulis ke file baru dulu, baru menggantikan yang lama. Kalau game mati di tengah jalan,
+    // simpanan lama tetap utuh.
+    public static void Write()
+    {
+        try
+        {
+            Directory.CreateDirectory(Folder);
+            File.WriteAllText(TempPath, JsonUtility.ToJson(Data, true));
+
+            if (File.Exists(FilePath)) File.Replace(TempPath, FilePath, BackupPath);
+            else File.Move(TempPath, FilePath);
+        }
+        catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
+        {
+            // Game tetap jalan walaupun disk penuh atau folder tidak bisa ditulis.
+            Debug.LogWarning($"Progres tidak tersimpan: {error.Message}");
+        }
+    }
+
+    private static SaveData Load()
+    {
+        return Read(FilePath) ?? Read(BackupPath) ?? new SaveData();
+    }
+
+    // null kalau filenya tidak ada atau isinya rusak.
+    private static SaveData Read(string path)
+    {
+        if (!File.Exists(path)) return null;
+
+        try
+        {
+            SaveData result = JsonUtility.FromJson<SaveData>(File.ReadAllText(path));
+            if (result != null) result.volume = Mathf.Clamp01(result.volume);
+            return result;
+        }
+        catch (Exception error) when (error is ArgumentException || error is IOException || error is UnauthorizedAccessException)
+        {
+            Debug.LogWarning($"Simpanan {Path.GetFileName(path)} tidak terbaca: {error.Message}");
+            return null;
+        }
+    }
+}

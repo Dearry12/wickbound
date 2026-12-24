@@ -1,0 +1,1095 @@
+fileFormatVersion: 2
+guid: 336c1edecd543446689bc882826bf7bc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7925748267796235846
+    second: font_wickbound_8x8_0
+  - first:
+      213: -1908871084190259016
+    second: font_wickbound_8x8_1
+  - first:
+      213: 4426827109715971298
+    second: font_wickbound_8x8_2
+  - first:
+      213: -1606208560378775180
+    second: font_wickbound_8x8_3
+  - first:
+      213: 8210162688809029124
+    second: font_wickbound_8x8_4
+  - first:
+      213: 3997810335847296555
+    second: font_wickbound_8x8_5
+  - first:
+      213: -116910315687265216
+    second: font_wickbound_8x8_6
+  - first:
+      213: 5676669980309543246
+    second: font_wickbound_8x8_7
+  - first:
+      213: -6549270674913732359
+    second: font_wickbound_8x8_8
+  - first:
+      213: 4609591361834392985
+    second: font_wickbound_8x8_9
+  - first:
+      213: 4110690702873581090
+    second: font_wickbound_8x8_10
+  - first:
+      213: 5962387134853237218
+    second: font_wickbound_8x8_11
+  - first:
+      213: -8817523146270538918
+    second: font_wickbound_8x8_12
+  - first:
+      213: -8447582439340307576
+    second: font_wickbound_8x8_13
+  - first:
+      213: 7657257782785932008
+    second: font_wickbound_8x8_14
+  - first:
+      213: -4773461986088357000
+    second: font_wickbound_8x8_15
+  - first:
+      213: -3078569424676248877
+    second: font_wickbound_8x8_16
+  - first:
+      213: 2900740134934480477
+    second: font_wickbound_8x8_17
+  - first:
+      213: 139925204465188795
+    second: font_wickbound_8x8_18
+  - first:
+      213: 5277056244366918139
+    second: font_wickbound_8x8_19
+  - first:
+      213: -4328150446258940052
+    second: font_wickbound_8x8_20
+  - first:
+      213: -666537773137981907
+    second: font_wickbound_8x8_21
+  - first:
+      213: 6998663498206818076
+    second: font_wickbound_8x8_22
+  - first:
+      213: -117785057141184470
+    second: font_wickbound_8x8_23
+  - first:
+      213: 2674292991386702283
+    second: font_wickbound_8x8_24
+  - first:
+      213: 6709515401690127552
+    second: font_wickbound_8x8_25
+  - first:
+      213: -6982462786524888063
+    second: font_wickbound_8x8_26
+  - first:
+      213: 85679087798494633
+    second: font_wickbound_8x8_27
+  - first:
+      213: 8333356049541489894
+    second: font_wickbound_8x8_28
+  - first:
+      213: 2206136210518967934
+    second: font_wickbound_8x8_29
+  - first:
+      213: -5326094899293507817
+    second: font_wickbound_8x8_30
+  - first:
+      213: 5964416191347578150
+    second: font_wickbound_8x8_31
+  - first:
+      213: 3308972371753783692
+    second: font_wickbound_8x8_32
+  - first:
+      213: -5562176161929506365
+    second: font_wickbound_8x8_33
+  - first:
+      213: 5199042471544531237
+    second: font_wickbound_8x8_34
+  - first:
+      213: 4704591258622091927
+    second: font_wickbound_8x8_35
+  - first:
+      213: 6947671342298887544
+    second: font_wickbound_8x8_36
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: font_wickbound_8x8_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6468921ae0aedfd60800000000000000
+      internalID: 7925748267796235846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_1
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b823d0dcd35285e0800000000000000
+      internalID: -1908871084190259016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_2
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ec80bc4dcf3f6d30800000000000000
+      internalID: 4426827109715971298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_3
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4797e6b03d995b9e0800000000000000
+      internalID: -1606208560378775180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_4
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40ec0a6577b50f170800000000000000
+      internalID: 8210162688809029124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_5
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2e2093b1531b7730800000000000000
+      internalID: 3997810335847296555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_6
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04cb1e2ffa6a06ef0800000000000000
+      internalID: -116910315687265216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_7
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 0
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e495973554597ce40800000000000000
+      internalID: 5676669980309543246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_8
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f852eb45015c15a0800000000000000
+      internalID: -6549270674913732359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_9
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99d19d1cbee88ff30800000000000000
+      internalID: 4609591361834392985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_10
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 226d7463a6b1c0930800000000000000
+      internalID: 4110690702873581090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_11
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e949425287aeb250800000000000000
+      internalID: 5962387134853237218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_12
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5382cb6a6dd1a580800000000000000
+      internalID: -8817523146270538918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_13
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88b0b44578824ca80800000000000000
+      internalID: -8447582439340307576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_14
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8eafc80326b044a60800000000000000
+      internalID: 7657257782785932008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_15
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8737f525d9141cdb0800000000000000
+      internalID: -4773461986088357000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_16
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d22bc15b69b645d0800000000000000
+      internalID: -3078569424676248877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_17
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d560d70b8cf714820800000000000000
+      internalID: 2900740134934480477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_18
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbf754b6b3d11f100800000000000000
+      internalID: 139925204465188795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_19
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf14f39f1bedb3940800000000000000
+      internalID: 5277056244366918139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_20
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c679944c9125fe3c0800000000000000
+      internalID: -4328150446258940052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_21
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2e0bb24d6bffb6f0800000000000000
+      internalID: -666537773137981907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_22
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1f2c110f5f302160800000000000000
+      internalID: 6998663498206818076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_23
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2820455d1b8d5ef0800000000000000
+      internalID: -117785057141184470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_24
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc1dbe08e4ffc1520800000000000000
+      internalID: 2674292991386702283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_25
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 0
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cc90c495bcfc1d50800000000000000
+      internalID: 6709515401690127552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_26
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 104cccf171f491f90800000000000000
+      internalID: -6982462786524888063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_27
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a5a8e82da4603100800000000000000
+      internalID: 85679087798494633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_28
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e4e5cfcc2706a370800000000000000
+      internalID: 8333356049541489894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_29
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e760c12e135cd9e10800000000000000
+      internalID: 2206136210518967934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_30
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71f279f68e8e516b0800000000000000
+      internalID: -5326094899293507817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_31
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6255cd9dcecd5c250800000000000000
+      internalID: 5964416191347578150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_32
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8157f527d4dbed20800000000000000
+      internalID: 3308972371753783692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_33
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 0
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c1db0a104e2fc2b0800000000000000
+      internalID: -5562176161929506365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_34
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 0
+        width: 31
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 529a4980595b62840800000000000000
+      internalID: 5199042471544531237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_35
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 0
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 792e39fd2d01a4140800000000000000
+      internalID: 4704591258622091927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: font_wickbound_8x8_36
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 0
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 875f2e586461b6060800000000000000
+      internalID: 6947671342298887544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      font_wickbound_8x8_0: 7925748267796235846
+      font_wickbound_8x8_1: -1908871084190259016
+      font_wickbound_8x8_10: 4110690702873581090
+      font_wickbound_8x8_11: 5962387134853237218
+      font_wickbound_8x8_12: -8817523146270538918
+      font_wickbound_8x8_13: -8447582439340307576
+      font_wickbound_8x8_14: 7657257782785932008
+      font_wickbound_8x8_15: -4773461986088357000
+      font_wickbound_8x8_16: -3078569424676248877
+      font_wickbound_8x8_17: 2900740134934480477
+      font_wickbound_8x8_18: 139925204465188795
+      font_wickbound_8x8_19: 5277056244366918139
+      font_wickbound_8x8_2: 4426827109715971298
+      font_wickbound_8x8_20: -4328150446258940052
+      font_wickbound_8x8_21: -666537773137981907
+      font_wickbound_8x8_22: 6998663498206818076
+      font_wickbound_8x8_23: -117785057141184470
+      font_wickbound_8x8_24: 2674292991386702283
+      font_wickbound_8x8_25: 6709515401690127552
+      font_wickbound_8x8_26: -6982462786524888063
+      font_wickbound_8x8_27: 85679087798494633
+      font_wickbound_8x8_28: 8333356049541489894
+      font_wickbound_8x8_29: 2206136210518967934
+      font_wickbound_8x8_3: -1606208560378775180
+      font_wickbound_8x8_30: -5326094899293507817
+      font_wickbound_8x8_31: 5964416191347578150
+      font_wickbound_8x8_32: 3308972371753783692
+      font_wickbound_8x8_33: -5562176161929506365
+      font_wickbound_8x8_34: 5199042471544531237
+      font_wickbound_8x8_35: 4704591258622091927
+      font_wickbound_8x8_36: 6947671342298887544
+      font_wickbound_8x8_4: 8210162688809029124
+      font_wickbound_8x8_5: 3997810335847296555
+      font_wickbound_8x8_6: -116910315687265216
+      font_wickbound_8x8_7: 5676669980309543246
+      font_wickbound_8x8_8: -6549270674913732359
+      font_wickbound_8x8_9: 4609591361834392985
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

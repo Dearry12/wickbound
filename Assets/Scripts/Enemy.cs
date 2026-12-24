@@ -40,9 +40,13 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     public event Action Telegraphed;
     public event Action Attacked;
 
+    // Didengarkan oleh simpanan.
+    public event Action Defeated;
+
     // Dibaca oleh UI.
     public int Health => health;
     public int MaxHealth => maxHealth;
+    public bool IsDefeated => isDead;
 
     protected Vector2 TargetPosition => target.transform.position;
     protected Bounds BodyBounds => box.bounds;
@@ -128,6 +132,7 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
         if (health <= 0)
         {
             Die();
+            Defeated?.Invoke();
             return;
         }
 
@@ -166,6 +171,13 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
         if (Physics2D.OverlapBox(center, size, 0f, playerLayer) == null) return;
 
         target.TryTakeHit(direction >= 0f ? 1f : -1f);
+    }
+
+    // Sudah dikalahkan di permainan sebelumnya. Untuk boss yang tidak muncul lagi.
+    public void RestoreDefeated()
+    {
+        health = 0;
+        Die();
     }
 
     private void Die()

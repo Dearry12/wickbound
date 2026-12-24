@@ -94,6 +94,13 @@ public class KindlerHealth : MonoBehaviour
         Rested?.Invoke();
     }
 
+    // Dipanggil saat melanjutkan simpanan: mulai dari checkpoint terakhir.
+    public void StartAt(Vector2 position)
+    {
+        checkpoint = position;
+        movement.Teleport(position);
+    }
+
     // Wax Seals habis: api padam dulu, baru Kindler terbentuk lagi di checkpoint.
     private void Die()
     {

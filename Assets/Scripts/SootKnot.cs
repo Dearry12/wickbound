@@ -20,6 +20,9 @@ public class SootKnot : MonoBehaviour, IStrikeTarget
     // Didengarkan oleh suara.
     public event Action Broken;
 
+    // Dibaca oleh simpanan.
+    public bool IsBroken => isBroken;
+
     private SpriteRenderer sprite;
     private Collider2D knotCollider;
     private Color normalColor;
@@ -56,7 +59,16 @@ public class SootKnot : MonoBehaviour, IStrikeTarget
         if (isBroken) return;
 
         flashTimer = flashDuration;
-        if (isBurst) Break();
+        if (!isBurst) return;
+
+        Break();
+        Broken?.Invoke();
+    }
+
+    // Sudah dipecahkan di permainan sebelumnya: jalan terbuka tanpa suara.
+    public void RestoreBroken()
+    {
+        Break();
     }
 
     private void Break()
@@ -64,7 +76,6 @@ public class SootKnot : MonoBehaviour, IStrikeTarget
         isBroken = true;
         sprite.enabled = false;
         knotCollider.enabled = false;
-        Broken?.Invoke();
 
         foreach (GameObject item in removeOnBreak)
         {
