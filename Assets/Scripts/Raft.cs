@@ -19,12 +19,13 @@ public class Raft : MonoBehaviour
     [SerializeField] private float speed = 3.2f;
     [SerializeField] private float returnSpeed = 7f;
     [SerializeField] private float rideMemory = 0.15f; // lompatan kecil tidak menghentikannya
-    [SerializeField] private float leaveDistance = 9f;
+    [SerializeField] private float leaveDistance = 4.5f;
 
     private Rigidbody2D body;
     private Collider2D deck;
     private float startX;
     private float rideTimer;
+    private bool isReturning;
 
     public Vector2 Velocity => body.linearVelocity;
 
@@ -50,11 +51,17 @@ public class Raft : MonoBehaviour
     private float NextSpeed()
     {
         float x = body.position.x;
-        if (rideTimer > 0f) return x < Limit() ? speed : 0f;
+        if (rideTimer > 0f)
+        {
+            isReturning = false;
+            return x < Limit() ? speed : 0f;
+        }
 
-        // Ditinggal di belakang: kembali ke dermaga.
-        bool isLeft = player.position.x < x - leaveDistance;
-        return isLeft && x > startX ? -returnSpeed : 0f;
+        // Ditinggal di belakang: kembali sampai ke dermaga. Tidak boleh berhenti di tengah jalan,
+        // karena dari dermaga jaraknya terlalu jauh untuk dilompati.
+        if (player.position.x < x - leaveDistance) isReturning = true;
+        if (x <= startX) isReturning = false;
+        return isReturning ? -returnSpeed : 0f;
     }
 
     private float Limit()

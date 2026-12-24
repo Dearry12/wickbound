@@ -92080,7 +92080,7 @@ MonoBehaviour:
   speed: 3.2
   returnSpeed: 7
   rideMemory: 0.15
-  leaveDistance: 9
+  leaveDistance: 4.5
 --- !u!61 &1073304495
 BoxCollider2D:
   m_ObjectHideFlags: 0
