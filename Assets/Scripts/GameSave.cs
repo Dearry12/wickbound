@@ -10,6 +10,9 @@ public static class GameSave
 
     private static SaveData data;
 
+    // Progres dari level lama, menunggu disalin sebelum filenya ditimpa.
+    private static SaveData oldLevel;
+
     public static string Folder { get; set; }
 
     // Benar kalau permainan dimulai dari menu. Scene yang dibuka langsung dari Editor
@@ -29,6 +32,7 @@ public static class GameSave
     {
         Folder = Application.persistentDataPath;
         data = null;
+        oldLevel = null;
         IsTracking = false;
     }
 
@@ -57,6 +61,7 @@ public static class GameSave
         {
             Data.level = SaveData.CurrentLevel;
             Directory.CreateDirectory(Folder);
+            KeepOldLevel();
             File.WriteAllText(TempPath, JsonUtility.ToJson(Data, true));
 
             if (File.Exists(FilePath)) File.Replace(TempPath, FilePath, BackupPath);
@@ -74,21 +79,18 @@ public static class GameSave
         SaveData saved = Read(FilePath) ?? Read(BackupPath) ?? new SaveData();
         if (!saved.hasProgress || saved.level == SaveData.CurrentLevel) return saved;
 
-        // Progres dari level lama disimpan terpisah, lalu mulai dari awal. Pengaturan tetap.
-        KeepOldLevel(saved);
+        // Progres dari level lama tidak dipakai lagi, tetapi pengaturannya tetap.
+        oldLevel = saved;
         return new SaveData { volume = saved.volume };
     }
 
-    private static void KeepOldLevel(SaveData saved)
+    // Dipanggil dari Write, jadi membaca simpanan saja tidak pernah membuat file.
+    private static void KeepOldLevel()
     {
-        try
-        {
-            if (!File.Exists(OldLevelPath)) File.WriteAllText(OldLevelPath, JsonUtility.ToJson(saved, true));
-        }
-        catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
-        {
-            Debug.LogWarning($"Simpanan lama tidak bisa disalin: {error.Message}");
-        }
+        if (oldLevel == null) return;
+
+        if (!File.Exists(OldLevelPath)) File.WriteAllText(OldLevelPath, JsonUtility.ToJson(oldLevel, true));
+        oldLevel = null;
     }
 
     // null kalau filenya tidak ada atau isinya rusak.
