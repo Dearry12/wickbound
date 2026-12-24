@@ -10336,7 +10336,7 @@ MonoBehaviour:
     - {fileID: 8709620071247201999, guid: 122cdf190ed98419497f63272cf57bc4, type: 3}
     fps: 30
     loopFrom: -1
-    sortingOrder: -1
+    sortingOrder: 8
     useRealTime: 0
 --- !u!1 &386650011
 GameObject:

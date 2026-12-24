@@ -82,7 +82,8 @@ public class KindlerStrike : MonoBehaviour
         ComboStep = Time.time - lastStrikeTime < comboReset ? (ComboStep + 1) % ComboLength : 0;
         bool isThird = ComboStep == ComboLength - 1;
         IsHeavy = false;
-        Strike(tuning.strikeDamage, isThird ? tuning.thirdStrikeKnockback : tuning.strikeKnockback);
+        if (isThird) Strike(tuning.strikeDamage, tuning.thirdStrikeKnockback, tuning.thirdStrikeReach);
+        else Strike(tuning.strikeDamage, tuning.strikeKnockback, 0f);
     }
 
     private void UpdateCharge()
@@ -103,7 +104,7 @@ public class KindlerStrike : MonoBehaviour
 
         ComboStep = ComboLength - 1; // Memakai tebasan paling berat.
         IsHeavy = true;
-        Strike(tuning.heavyDamage, tuning.heavyKnockback);
+        Strike(tuning.heavyDamage, tuning.heavyKnockback, tuning.heavyReach);
     }
 
     private void CancelCharge()
@@ -112,15 +113,23 @@ public class KindlerStrike : MonoBehaviour
         ChargeTime = 0f;
     }
 
-    private void Strike(int damage, float knockback)
+    // extraReach: seberapa jauh hitbox diperpanjang ke depan. Strike ke atas tidak berubah.
+    private void Strike(int damage, float knockback, float extraReach)
     {
         nextStrikeTime = Time.time + cooldown;
         lastStrikeTime = Time.time;
         IsUpward = KindlerInput.UpHeld;
 
+        Vector2 center = HitboxCenter();
         Vector2 size = IsUpward ? new Vector2(hitboxSize.y, hitboxSize.x) : hitboxSize;
+        if (!IsUpward)
+        {
+            size.x += extraReach;
+            center.x += movement.Facing * extraReach * 0.5f;
+        }
+
         var targets = new List<Collider2D>();
-        foreach (Collider2D hit in Physics2D.OverlapBoxAll(HitboxCenter(), size, 0f, enemyLayer))
+        foreach (Collider2D hit in Physics2D.OverlapBoxAll(center, size, 0f, enemyLayer))
         {
             if (hit.TryGetComponent(out IStrikeTarget _)) targets.Add(hit);
         }

@@ -8,11 +8,13 @@ public class CombatTuning : ScriptableObject
     public int strikeDamage = 1;
     public float strikeKnockback = 0.4f;
     public float thirdStrikeKnockback = 2f;
+    public float thirdStrikeReach = 0.4f; // tambahan jangkauan ke depan, supaya sama dengan gambarnya
 
     [Header("Heavy Strike: tahan, lalu lepas")]
     public float heavyChargeTime = 0.5f;
     public int heavyDamage = 3;
     public float heavyKnockback = 3f;
+    public float heavyReach = 0.8f;
 
     [Header("Ignition Burst")]
     public float igniteRadius = 1.5f;

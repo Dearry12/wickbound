@@ -1,17 +1,25 @@
 """VFX pixel art Wickbound. 32 pixel per unit, 30 fps, warna dikunci ke palet game.
-Jalankan: python3 buat_vfx.py <folder keluaran>
+Jalankan: python3 buat_vfx.py <folder keluaran> [nama efek ...]
+Tanpa nama, semua efek dibuat ulang. Hanya butuh numpy, misalnya Python bawaan Blender.
 Setiap efek menjadi satu sheet mendatar. vfx.json menyimpan ukuran sel, pivot, fps, dan loop."""
-import json, math, os, sys
+import json, math, os, struct, sys, zlib
 import numpy as np
-from PIL import Image
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "sheets"
+ONLY = sys.argv[2:]
 H = lambda s: tuple(int(s[i:i+2], 16) for i in (0, 2, 4))
 FIRE = [H("5A2A22"), H("B5451B"), H("F59A23"), H("FFD68A"), H("FFF3C4")]   # gelap ke inti
 SOOT = [H("3A3440"), H("4F4255"), H("6E6075")]
 STONE = [H("3A4250"), H("55616F"), H("8C9AAA")]
 COLD = [H("3A4250"), H("6B7A8C"), H("D9DEE3")]                          # putih pucat: hanya serangan musuh
 TAU = math.tau
+
+def save_png(pixels, path):
+    h, w = pixels.shape[:2]
+    chunk = lambda kind, data: struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+    raw = b"".join(b"\0" + row.tobytes() for row in pixels)
+    with open(path, "wb") as out:
+        out.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
 
 def ease(t): t = min(max(t, 0), 1); return 1 - (1 - t) ** 3
 
@@ -398,22 +406,24 @@ def _(f, k, N):
 # ---- The Snuffer: dingin, tanpa jingga ----
 @fx("snuffer_slam", 256, 104, 128, 16, 11, note="Tudung menghantam lantai. Putih pucat karena ini serangan musuh")
 def _(f, k, N):
-    ax = np.abs(f.x); n = NZ[1].fbm(f.x / 7, (f.y - k * 3) / 8, k * .25); front = 30 + 86 * ease((k + .6) / 7)
+    ax = np.abs(f.x); n = NZ[1].fbm(f.x / 7, (f.y - k * 3) / 8, k * .25); front = 22 + 34 * ease((k + .6) / 7)
+    half = 64                                             # setengah lebar tudung: debu tidak boleh melewati area yang melukai
     if k >= 1:                                            # gelombang debu rendah yang tersambung ke pusat
-        hgt = (9 * (1 - k / 9) + 44 * np.exp(-((ax - front + 12) / 17) ** 2) * (1 - k / 13)) * (.25 + n * 1.5)
-        jag = (NZ[2].fbm(f.y / 5 + 9 * (f.x > 0), k * .6, 0) - .5) * 26; ax = ax + jag
-        back = max(0, (k - 3) * 17); u = np.where((ax < front + 6) & (ax > back) & (f.y > -5), 1 - (f.y + 5) / np.maximum(hgt, .1), -1)
+        hgt = (9 * (1 - k / 9) + 40 * np.exp(-((ax - front + 9) / 12) ** 2) * (1 - k / 13)) * (.25 + n * 1.5)
+        jag = (NZ[2].fbm(f.y / 5 + 9 * (f.x > 0), k * .6, 0) - .5) * 16; ax = ax + jag
+        back = max(0, (k - 3) * 8); u = np.where((ax < front + 6) & (ax > back) & (f.y > -5), 1 - (f.y + 5) / np.maximum(hgt, .1), -1)
         f.paint(u - n * (.2 + k * .075) + .06, STONE, [0, .2, .42])
     if k < 2:
-        splat(f, [58, 92][k], 12, stretch=1.35, ramp=COLD, n=11, core=[.4, .2][k]); f.a[f.y < -5] = 0
+        splat(f, [40, 52][k], 12, stretch=1.2, ramp=COLD, n=11, core=[.4, .2][k]); f.a[f.y < -5] = 0
     if k < 8:                                             # retakan lantai yang meredup
         g = np.random.default_rng(3)
         for sg in (-1, 1):
             x, y = sg * 4, -5.5
-            for i in range(int(52 * min(1, (k + 1) / 2))):
+            for i in range(int(38 * min(1, (k + 1) / 2))):
                 f.dot(x, y, COLD[2 if k < 2 else 1 if k < 5 else 0]); f.dot(x, y - 1, COLD[1 if k < 3 else 0])
                 x += sg * 1.5; y += g.choice([-1, 0, 0, 1]); y = min(max(y, -13), -5)
-    Sparks(91, 20, (.35, math.pi - .35), (8, 16), (5, 10), grav=.8, start=1, r0=14, ramp=STONE).draw(f, k)
+    Sparks(91, 20, (.35, math.pi - .35), (6, 11), (5, 10), grav=.6, start=1, r0=12, ramp=STONE).draw(f, k)
+    f.a[np.abs(f.x) > half] = 0
 
 def _(f, k, N):
     ax = np.abs(f.x); c = 26 + 58 * ease((k + 1) / 8); n = NZ[1].fbm(f.x / 7, (f.y - k * 2) / 7, k * .22)
@@ -425,7 +435,9 @@ def _(f, k, N):
 
 def main():
     os.makedirs(OUT, exist_ok=True); meta = {}
+    if ONLY: meta = json.load(open(f"{OUT}/vfx.json"))["effects"]
     for name, (w, h, px, py, n, fps, loop, layer, note, fn) in FX.items():
+        if ONLY and name not in ONLY: continue
         sheet = np.zeros((h, w * n, 4), np.uint8)
         for k in range(n):
             f = Frame(w, h, px, py); fn(f, k, n); sheet[:, k * w:(k + 1) * w] = f.a
@@ -433,7 +445,7 @@ def main():
         sheet = sheet[:, :n * w]
         rim = [k for k in range(n) for c in [sheet[:, k * w:(k + 1) * w, 3]] if (c[0].sum() + c[:, 0].sum() + c[:, -1].sum()) > 255 * 12]
         if rim: print("menyentuh tepi:", name, rim)
-        Image.fromarray(sheet).save(f"{OUT}/fx_{name}.png")
+        save_png(sheet, f"{OUT}/fx_{name}.png")
         meta[name] = dict(file=f"fx_{name}.png", cell=[w, h], frames=n, fps=fps, loop=loop, pivotPixels=[px, py],
                           pivot=[round(px / w, 5), round(py / h, 5)], seconds=round(n / fps, 3), note=note)
     json.dump(dict(pixelsPerUnit=32, facing="right", effects=meta), open(f"{OUT}/vfx.json", "w"), indent=1, ensure_ascii=False)
