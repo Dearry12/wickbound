@@ -84,7 +84,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 64
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -107,7 +107,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 4096
+    maxTextureSize: 8192
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -153,8 +153,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 80
-        height: 56
+        width: 160
+        height: 112
       alignment: 9
       pivot: {x: 0.5, y: 0.10714286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -173,10 +173,10 @@ TextureImporter:
       name: ashling_recover_1
       rect:
         serializedVersion: 2
-        x: 80
+        x: 160
         y: 0
-        width: 80
-        height: 56
+        width: 160
+        height: 112
       alignment: 9
       pivot: {x: 0.5, y: 0.10714286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -195,10 +195,10 @@ TextureImporter:
       name: ashling_recover_2
       rect:
         serializedVersion: 2
-        x: 160
+        x: 320
         y: 0
-        width: 80
-        height: 56
+        width: 160
+        height: 112
       alignment: 9
       pivot: {x: 0.5, y: 0.10714286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -217,10 +217,10 @@ TextureImporter:
       name: ashling_recover_3
       rect:
         serializedVersion: 2
-        x: 240
+        x: 480
         y: 0
-        width: 80
-        height: 56
+        width: 160
+        height: 112
       alignment: 9
       pivot: {x: 0.5, y: 0.10714286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -239,10 +239,10 @@ TextureImporter:
       name: ashling_recover_4
       rect:
         serializedVersion: 2
-        x: 320
+        x: 640
         y: 0
-        width: 80
-        height: 56
+        width: 160
+        height: 112
       alignment: 9
       pivot: {x: 0.5, y: 0.10714286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -261,10 +261,10 @@ TextureImporter:
       name: ashling_recover_5
       rect:
         serializedVersion: 2
-        x: 400
+        x: 800
         y: 0
-        width: 80
-        height: 56
+        width: 160
+        height: 112
       alignment: 9
       pivot: {x: 0.5, y: 0.10714286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -283,10 +283,10 @@ TextureImporter:
       name: ashling_recover_6
       rect:
         serializedVersion: 2
-        x: 480
+        x: 960
         y: 0
-        width: 80
-        height: 56
+        width: 160
+        height: 112
       alignment: 9
       pivot: {x: 0.5, y: 0.10714286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -305,10 +305,10 @@ TextureImporter:
       name: ashling_recover_7
       rect:
         serializedVersion: 2
-        x: 560
+        x: 1120
         y: 0
-        width: 80
-        height: 56
+        width: 160
+        height: 112
       alignment: 9
       pivot: {x: 0.5, y: 0.10714286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -327,10 +327,10 @@ TextureImporter:
       name: ashling_recover_8
       rect:
         serializedVersion: 2
-        x: 640
+        x: 1280
         y: 0
-        width: 80
-        height: 56
+        width: 160
+        height: 112
       alignment: 9
       pivot: {x: 0.5, y: 0.10714286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -349,10 +349,10 @@ TextureImporter:
       name: ashling_recover_9
       rect:
         serializedVersion: 2
-        x: 720
+        x: 1440
         y: 0
-        width: 80
-        height: 56
+        width: 160
+        height: 112
       alignment: 9
       pivot: {x: 0.5, y: 0.10714286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -371,10 +371,10 @@ TextureImporter:
       name: ashling_recover_10
       rect:
         serializedVersion: 2
-        x: 800
+        x: 1600
         y: 0
-        width: 80
-        height: 56
+        width: 160
+        height: 112
       alignment: 9
       pivot: {x: 0.5, y: 0.10714286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -393,10 +393,10 @@ TextureImporter:
       name: ashling_recover_11
       rect:
         serializedVersion: 2
-        x: 880
+        x: 1760
         y: 0
-        width: 80
-        height: 56
+        width: 160
+        height: 112
       alignment: 9
       pivot: {x: 0.5, y: 0.10714286}
       border: {x: 0, y: 0, z: 0, w: 0}

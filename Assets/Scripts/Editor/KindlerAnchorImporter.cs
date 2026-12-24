@@ -14,9 +14,10 @@ public static class KindlerAnchorImporter
     private const string Folder = "Assets/Kindler/";
     private const string JsonPath = Folder + "kindler_anchors.json";
     private const string DataPath = Folder + "KindlerAnchors.asset";
-    private const float PixelsPerUnit = 32f;
+    private const float PixelsPerUnit = PixelArt.Detail;
 
-    private const int BodyCell = 64;
+    private const int BodyCell = 128;
+    private const float BodyHalf = BodyCell / 2f;
 
     // Satu gerakan badan: frame ke berapa saja dari lembarnya, dan pada detik ke berapa masing-masing tampil.
     private class Motion
@@ -60,6 +61,9 @@ public static class KindlerAnchorImporter
         foreach (string path in Directory.GetFiles(Folder, "body_*.png")) SliceBody(path);
         SetPivots(json, "weapon_", "weapons_", "Grip");
         SetPivots(json, "scarf_tail_", "scarf_tail_", "Base");
+        SetPivots(json, "eyes_", "eyes_", "pivot");
+        SetPivots(json, "head_", "head_", null);
+        foreach (string path in Directory.GetFiles(Folder, "fx_fire_*.png")) SliceFire(path);
 
         var bodies = new List<BodyAnchor>();
         var heads = new List<HeadAnchor>();
@@ -92,14 +96,16 @@ public static class KindlerAnchorImporter
         string sheet = name.Substring(0, name.LastIndexOf('f'));
         Vector2 head = Pixel(value["HeadAnchor"]);
         Vector2 hand = Pixel(value["HandAnchor"]);
+        Vector2 off = Pixel(value["OffAnchor"]);
         JToken angle = value["weapon_angle"];
 
-        // Kanvas badan 64 x 64 dengan pivot tengah bawah. Y di JSON dihitung dari atas.
+        // Kanvas badan 128 x 128 dengan pivot tengah bawah. Y di JSON dihitung dari atas.
         return new BodyAnchor
         {
             sprite = FindSprite(sheet, value["cell"]),
-            head = new Vector2(head.x - 32f, 60f - head.y) / PixelsPerUnit,
-            hand = new Vector2(hand.x - 31.5f, 63.5f - hand.y) / PixelsPerUnit,
+            head = new Vector2(head.x - BodyHalf, BodyCell - 8f - head.y) / PixelsPerUnit,
+            hand = Center(hand),
+            offHand = Center(off),
             hasWeaponAngle = angle != null,
             weaponAngle = angle != null ? (float)angle : 0f,
             headAngle = value["head_angle"] != null ? (float)value["head_angle"] : 0f,
@@ -107,7 +113,13 @@ public static class KindlerAnchorImporter
         };
     }
 
-    // Memotong satu lembar badan menjadi kotak 64 x 64 dengan pivot tengah bawah.
+    // Tengah piksel, dihitung dari pivot tengah bawah.
+    private static Vector2 Center(Vector2 pixel)
+    {
+        return new Vector2(pixel.x + 0.5f - BodyHalf, BodyCell - 0.5f - pixel.y) / PixelsPerUnit;
+    }
+
+    // Memotong satu lembar badan menjadi kotak 128 x 128 dengan pivot tengah bawah.
     private static void SliceBody(string path)
     {
         AssetDatabase.ImportAsset(path);
@@ -118,6 +130,7 @@ public static class KindlerAnchorImporter
         importer.filterMode = FilterMode.Point;
         importer.textureCompression = TextureImporterCompression.Uncompressed;
         importer.mipmapEnabled = false;
+        importer.maxTextureSize = 8192; // lembar tebasan selebar 24 frame
 
         var factories = new SpriteDataProviderFactories();
         factories.Init();
@@ -184,37 +197,69 @@ public static class KindlerAnchorImporter
         Vector2 eyes = Pixel(value["EyeAnchor"]);
         Vector2 wick = Pixel(value["WickTip"]);
 
-        // Kanvas kepala 32 x 32 dengan pivot tengah bawah.
+        // Kanvas kepala 64 x 64 dengan pivot tengah bawah.
         return new HeadAnchor
         {
             sprite = FindSprite("head_", value["cell"]),
-            eyes = new Vector2(eyes.x - 16f, 31.5f - eyes.y) / PixelsPerUnit,
-            wickTip = new Vector2(wick.x - 16f, 31f - wick.y) / PixelsPerUnit
+            eyes = new Vector2(eyes.x + 0.5f - 32f, 63.5f - eyes.y) / PixelsPerUnit,
+            wickTip = new Vector2(wick.x + 0.5f - 32f, 62f - wick.y) / PixelsPerUnit
         };
     }
 
+    // Kotak potongannya mengikuti "cell" di JSON. Nomor spritenya tetap, supaya referensi di scene tidak putus.
     // Memindahkan pivot ke titik pegangan, supaya sprite menempel dan berputar di titik itu.
     private static void SetPivots(JObject json, string entryPrefix, string filePrefix, string pointName)
     {
         string path = Directory.GetFiles(Folder, filePrefix + "*.png").Single();
+        AssetDatabase.ImportAsset(path);
         var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+        importer.spritePixelsPerUnit = PixelsPerUnit;
         var factories = new SpriteDataProviderFactories();
         factories.Init();
         ISpriteEditorDataProvider provider = factories.GetSpriteEditorDataProviderFromObject(importer);
         provider.InitSpriteEditorDataProvider();
-        SpriteRect[] rects = provider.GetSpriteRects();
+        SpriteRect[] rects = provider.GetSpriteRects().OrderBy(item => item.rect.x).ToArray();
+        JProperty[] entries = json.Properties().Where(item => item.Name.StartsWith(entryPrefix))
+            .OrderBy(item => (float)item.Value["cell"][0]).ToArray();
+        if (rects.Length != entries.Length) throw new InvalidDataException($"{path}: {rects.Length} potongan, {entries.Length} di JSON");
 
-        foreach (JProperty entry in json.Properties().Where(item => item.Name.StartsWith(entryPrefix)))
+        for (int i = 0; i < entries.Length; i++)
         {
-            float x = (float)entry.Value["cell"][0];
-            SpriteRect rect = rects.Single(item => Mathf.Approximately(item.rect.x, x));
-            Vector2 point = Pixel(entry.Value[pointName]);
+            JToken cell = entries[i].Value["cell"];
+            SpriteRect rect = rects[i];
+            rect.rect = new Rect((float)cell[0], 0f, (float)cell[2], (float)cell[3]);
+            if (pointName == null) continue; // pivotnya sudah benar, di tengah bawah
+
+            Vector2 point = Pixel(entries[i].Value[pointName]);
 
             // Tengah piksel (+0,5), dan Y dibalik karena JSON menghitung dari atas.
             rect.alignment = SpriteAlignment.Custom;
             rect.pivot = new Vector2(
                 (point.x + 0.5f) / rect.rect.width,
                 (rect.rect.height - point.y - 0.5f) / rect.rect.height);
+        }
+
+        provider.SetSpriteRects(rects);
+        provider.Apply();
+        importer.SaveAndReimport();
+    }
+
+    // Lembar api selalu 4 x 2 potongan, jadi kotaknya cukup dihitung dari ukuran gambarnya.
+    private static void SliceFire(string path)
+    {
+        AssetDatabase.ImportAsset(path);
+        var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+        importer.spritePixelsPerUnit = PixelsPerUnit;
+        var factories = new SpriteDataProviderFactories();
+        factories.Init();
+        ISpriteEditorDataProvider provider = factories.GetSpriteEditorDataProviderFromObject(importer);
+        provider.InitSpriteEditorDataProvider();
+        SpriteRect[] rects = provider.GetSpriteRects().OrderByDescending(item => item.rect.y).ThenBy(item => item.rect.x).ToArray();
+        importer.GetSourceTextureWidthAndHeight(out int width, out int height);
+
+        for (int i = 0; i < rects.Length; i++)
+        {
+            rects[i].rect = new Rect(i % 4 * width / 4, i < 4 ? height / 2 : 0, width / 4, height / 2);
         }
 
         provider.SetSpriteRects(rects);

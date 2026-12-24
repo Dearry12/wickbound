@@ -5,8 +5,6 @@ using UnityEngine;
 [RequireComponent(typeof(SpriteRenderer))]
 public class EnemyVisual : MonoBehaviour
 {
-    private const float PixelsPerUnit = 32f;
-
     [SerializeField] private Enemy enemy;
     [SerializeField] private EnemyClips clips;
 
@@ -127,8 +125,6 @@ public class EnemyVisual : MonoBehaviour
 
         Vector2 point = enemy.transform.position;
         if (standsOnGround) point.y -= size.y * 0.5f;
-        point.x = Mathf.Round(point.x * PixelsPerUnit) / PixelsPerUnit;
-        point.y = Mathf.Round(point.y * PixelsPerUnit) / PixelsPerUnit;
-        transform.position = point;
+        transform.position = PixelArt.Snap(point);
     }
 }

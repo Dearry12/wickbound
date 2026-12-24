@@ -105,7 +105,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 64
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -128,7 +128,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 16384
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -174,8 +174,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 80
-        height: 176
+        width: 160
+        height: 352
       alignment: 9
       pivot: {x: 0.5, y: 0.06818}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -194,10 +194,10 @@ TextureImporter:
       name: fx_ember_hop_1
       rect:
         serializedVersion: 2
-        x: 80
+        x: 160
         y: 0
-        width: 80
-        height: 176
+        width: 160
+        height: 352
       alignment: 9
       pivot: {x: 0.5, y: 0.06818}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -216,10 +216,10 @@ TextureImporter:
       name: fx_ember_hop_2
       rect:
         serializedVersion: 2
-        x: 160
+        x: 320
         y: 0
-        width: 80
-        height: 176
+        width: 160
+        height: 352
       alignment: 9
       pivot: {x: 0.5, y: 0.06818}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -238,10 +238,10 @@ TextureImporter:
       name: fx_ember_hop_3
       rect:
         serializedVersion: 2
-        x: 240
+        x: 480
         y: 0
-        width: 80
-        height: 176
+        width: 160
+        height: 352
       alignment: 9
       pivot: {x: 0.5, y: 0.06818}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -260,10 +260,10 @@ TextureImporter:
       name: fx_ember_hop_4
       rect:
         serializedVersion: 2
-        x: 320
+        x: 640
         y: 0
-        width: 80
-        height: 176
+        width: 160
+        height: 352
       alignment: 9
       pivot: {x: 0.5, y: 0.06818}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -282,10 +282,10 @@ TextureImporter:
       name: fx_ember_hop_5
       rect:
         serializedVersion: 2
-        x: 400
+        x: 800
         y: 0
-        width: 80
-        height: 176
+        width: 160
+        height: 352
       alignment: 9
       pivot: {x: 0.5, y: 0.06818}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -304,10 +304,10 @@ TextureImporter:
       name: fx_ember_hop_6
       rect:
         serializedVersion: 2
-        x: 480
+        x: 960
         y: 0
-        width: 80
-        height: 176
+        width: 160
+        height: 352
       alignment: 9
       pivot: {x: 0.5, y: 0.06818}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -326,10 +326,10 @@ TextureImporter:
       name: fx_ember_hop_7
       rect:
         serializedVersion: 2
-        x: 560
+        x: 1120
         y: 0
-        width: 80
-        height: 176
+        width: 160
+        height: 352
       alignment: 9
       pivot: {x: 0.5, y: 0.06818}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -348,10 +348,10 @@ TextureImporter:
       name: fx_ember_hop_8
       rect:
         serializedVersion: 2
-        x: 640
+        x: 1280
         y: 0
-        width: 80
-        height: 176
+        width: 160
+        height: 352
       alignment: 9
       pivot: {x: 0.5, y: 0.06818}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -370,10 +370,10 @@ TextureImporter:
       name: fx_ember_hop_9
       rect:
         serializedVersion: 2
-        x: 720
+        x: 1440
         y: 0
-        width: 80
-        height: 176
+        width: 160
+        height: 352
       alignment: 9
       pivot: {x: 0.5, y: 0.06818}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -392,10 +392,10 @@ TextureImporter:
       name: fx_ember_hop_10
       rect:
         serializedVersion: 2
-        x: 800
+        x: 1600
         y: 0
-        width: 80
-        height: 176
+        width: 160
+        height: 352
       alignment: 9
       pivot: {x: 0.5, y: 0.06818}
       border: {x: 0, y: 0, z: 0, w: 0}

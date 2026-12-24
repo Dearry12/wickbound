@@ -366,7 +366,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 64
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -389,7 +389,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 16384
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -435,8 +435,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 256
-        height: 256
+        width: 512
+        height: 512
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -455,10 +455,10 @@ TextureImporter:
       name: fx_burst_hot_1
       rect:
         serializedVersion: 2
-        x: 256
+        x: 512
         y: 0
-        width: 256
-        height: 256
+        width: 512
+        height: 512
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -477,10 +477,10 @@ TextureImporter:
       name: fx_burst_hot_2
       rect:
         serializedVersion: 2
-        x: 512
+        x: 1024
         y: 0
-        width: 256
-        height: 256
+        width: 512
+        height: 512
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -499,10 +499,10 @@ TextureImporter:
       name: fx_burst_hot_3
       rect:
         serializedVersion: 2
-        x: 768
+        x: 1536
         y: 0
-        width: 256
-        height: 256
+        width: 512
+        height: 512
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -521,10 +521,10 @@ TextureImporter:
       name: fx_burst_hot_4
       rect:
         serializedVersion: 2
-        x: 1024
+        x: 2048
         y: 0
-        width: 256
-        height: 256
+        width: 512
+        height: 512
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -543,10 +543,10 @@ TextureImporter:
       name: fx_burst_hot_5
       rect:
         serializedVersion: 2
-        x: 1280
+        x: 2560
         y: 0
-        width: 256
-        height: 256
+        width: 512
+        height: 512
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -565,10 +565,10 @@ TextureImporter:
       name: fx_burst_hot_6
       rect:
         serializedVersion: 2
-        x: 1536
+        x: 3072
         y: 0
-        width: 256
-        height: 256
+        width: 512
+        height: 512
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -587,10 +587,10 @@ TextureImporter:
       name: fx_burst_hot_7
       rect:
         serializedVersion: 2
-        x: 1792
+        x: 3584
         y: 0
-        width: 256
-        height: 256
+        width: 512
+        height: 512
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -609,10 +609,10 @@ TextureImporter:
       name: fx_burst_hot_8
       rect:
         serializedVersion: 2
-        x: 2048
+        x: 4096
         y: 0
-        width: 256
-        height: 256
+        width: 512
+        height: 512
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -631,10 +631,10 @@ TextureImporter:
       name: fx_burst_hot_9
       rect:
         serializedVersion: 2
-        x: 2304
+        x: 4608
         y: 0
-        width: 256
-        height: 256
+        width: 512
+        height: 512
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -653,10 +653,10 @@ TextureImporter:
       name: fx_burst_hot_10
       rect:
         serializedVersion: 2
-        x: 2560
+        x: 5120
         y: 0
-        width: 256
-        height: 256
+        width: 512
+        height: 512
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -675,10 +675,10 @@ TextureImporter:
       name: fx_burst_hot_11
       rect:
         serializedVersion: 2
-        x: 2816
+        x: 5632
         y: 0
-        width: 256
-        height: 256
+        width: 512
+        height: 512
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -697,10 +697,10 @@ TextureImporter:
       name: fx_burst_hot_12
       rect:
         serializedVersion: 2
-        x: 3072
+        x: 6144
         y: 0
-        width: 256
-        height: 256
+        width: 512
+        height: 512
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -719,10 +719,10 @@ TextureImporter:
       name: fx_burst_hot_13
       rect:
         serializedVersion: 2
-        x: 3328
+        x: 6656
         y: 0
-        width: 256
-        height: 256
+        width: 512
+        height: 512
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}

@@ -339,7 +339,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 64
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -362,7 +362,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 16384
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -408,8 +408,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 416
-        height: 176
+        width: 832
+        height: 352
       alignment: 9
       pivot: {x: 0.5, y: 0.13636}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -428,10 +428,10 @@ TextureImporter:
       name: fx_wildfire_1
       rect:
         serializedVersion: 2
-        x: 416
+        x: 832
         y: 0
-        width: 416
-        height: 176
+        width: 832
+        height: 352
       alignment: 9
       pivot: {x: 0.5, y: 0.13636}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -450,10 +450,10 @@ TextureImporter:
       name: fx_wildfire_2
       rect:
         serializedVersion: 2
-        x: 832
+        x: 1664
         y: 0
-        width: 416
-        height: 176
+        width: 832
+        height: 352
       alignment: 9
       pivot: {x: 0.5, y: 0.13636}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -472,10 +472,10 @@ TextureImporter:
       name: fx_wildfire_3
       rect:
         serializedVersion: 2
-        x: 1248
+        x: 2496
         y: 0
-        width: 416
-        height: 176
+        width: 832
+        height: 352
       alignment: 9
       pivot: {x: 0.5, y: 0.13636}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -494,10 +494,10 @@ TextureImporter:
       name: fx_wildfire_4
       rect:
         serializedVersion: 2
-        x: 1664
+        x: 3328
         y: 0
-        width: 416
-        height: 176
+        width: 832
+        height: 352
       alignment: 9
       pivot: {x: 0.5, y: 0.13636}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -516,10 +516,10 @@ TextureImporter:
       name: fx_wildfire_5
       rect:
         serializedVersion: 2
-        x: 2080
+        x: 4160
         y: 0
-        width: 416
-        height: 176
+        width: 832
+        height: 352
       alignment: 9
       pivot: {x: 0.5, y: 0.13636}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -538,10 +538,10 @@ TextureImporter:
       name: fx_wildfire_6
       rect:
         serializedVersion: 2
-        x: 2496
+        x: 4992
         y: 0
-        width: 416
-        height: 176
+        width: 832
+        height: 352
       alignment: 9
       pivot: {x: 0.5, y: 0.13636}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -560,10 +560,10 @@ TextureImporter:
       name: fx_wildfire_7
       rect:
         serializedVersion: 2
-        x: 2912
+        x: 5824
         y: 0
-        width: 416
-        height: 176
+        width: 832
+        height: 352
       alignment: 9
       pivot: {x: 0.5, y: 0.13636}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -582,10 +582,10 @@ TextureImporter:
       name: fx_wildfire_8
       rect:
         serializedVersion: 2
-        x: 3328
+        x: 6656
         y: 0
-        width: 416
-        height: 176
+        width: 832
+        height: 352
       alignment: 9
       pivot: {x: 0.5, y: 0.13636}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -604,10 +604,10 @@ TextureImporter:
       name: fx_wildfire_9
       rect:
         serializedVersion: 2
-        x: 3744
+        x: 7488
         y: 0
-        width: 416
-        height: 176
+        width: 832
+        height: 352
       alignment: 9
       pivot: {x: 0.5, y: 0.13636}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -626,10 +626,10 @@ TextureImporter:
       name: fx_wildfire_10
       rect:
         serializedVersion: 2
-        x: 4160
+        x: 8320
         y: 0
-        width: 416
-        height: 176
+        width: 832
+        height: 352
       alignment: 9
       pivot: {x: 0.5, y: 0.13636}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -648,10 +648,10 @@ TextureImporter:
       name: fx_wildfire_11
       rect:
         serializedVersion: 2
-        x: 4576
+        x: 9152
         y: 0
-        width: 416
-        height: 176
+        width: 832
+        height: 352
       alignment: 9
       pivot: {x: 0.5, y: 0.13636}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -670,10 +670,10 @@ TextureImporter:
       name: fx_wildfire_12
       rect:
         serializedVersion: 2
-        x: 4992
+        x: 9984
         y: 0
-        width: 416
-        height: 176
+        width: 832
+        height: 352
       alignment: 9
       pivot: {x: 0.5, y: 0.13636}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -692,10 +692,10 @@ TextureImporter:
       name: fx_wildfire_13
       rect:
         serializedVersion: 2
-        x: 5408
+        x: 10816
         y: 0
-        width: 416
-        height: 176
+        width: 832
+        height: 352
       alignment: 9
       pivot: {x: 0.5, y: 0.13636}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -714,10 +714,10 @@ TextureImporter:
       name: fx_wildfire_14
       rect:
         serializedVersion: 2
-        x: 5824
+        x: 11648
         y: 0
-        width: 416
-        height: 176
+        width: 832
+        height: 352
       alignment: 9
       pivot: {x: 0.5, y: 0.13636}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -736,10 +736,10 @@ TextureImporter:
       name: fx_wildfire_15
       rect:
         serializedVersion: 2
-        x: 6240
+        x: 12480
         y: 0
-        width: 416
-        height: 176
+        width: 832
+        height: 352
       alignment: 9
       pivot: {x: 0.5, y: 0.13636}
       border: {x: 0, y: 0, z: 0, w: 0}

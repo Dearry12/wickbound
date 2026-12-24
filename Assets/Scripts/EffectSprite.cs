@@ -4,8 +4,6 @@ using UnityEngine;
 [RequireComponent(typeof(SpriteRenderer))]
 public class EffectSprite : MonoBehaviour
 {
-    private const float PixelsPerUnit = 32f;
-
     private SpriteRenderer sprite;
     private EffectSheet sheet;
     private Transform follow;
@@ -84,8 +82,6 @@ public class EffectSprite : MonoBehaviour
 
         // Dibulatkan ke piksel, supaya gambar tidak bergetar.
         Vector2 point = follow != null ? (Vector2)follow.position : position;
-        point.x = Mathf.Round(point.x * PixelsPerUnit) / PixelsPerUnit;
-        point.y = Mathf.Round(point.y * PixelsPerUnit) / PixelsPerUnit;
-        transform.position = point;
+        transform.position = PixelArt.Snap(point);
     }
 }

@@ -16,6 +16,10 @@ MonoBehaviour:
   title: 46
   trait: 50
   inHand: {fileID: 1282122532, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
+  inOffHand: {fileID: 0}
+  carryAngle: 156
+  offHandAngle: 0
+  carriedBehind: 1
   picture: {fileID: 21300000, guid: 6b13daddf41524554b05bbf2b9394d67, type: 3}
   slash: ladle
   hitboxSize: {x: 1.8, y: 1.5}

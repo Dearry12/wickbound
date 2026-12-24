@@ -7,7 +7,6 @@ public class SnufferFarewell : MonoBehaviour
 {
     private enum Step { Hidden, Rise, ToFurnace, Block, Aside, Done }
 
-    private const float PixelsPerUnit = 32f;
 
     [SerializeField] private EnemyClips clips;
     [SerializeField] private float bodyHeight = 4f;
@@ -103,6 +102,6 @@ public class SnufferFarewell : MonoBehaviour
     {
         Sprite[] frames = clips.Find(clipName).frames;
         sprite.sprite = frames[Mathf.Min((int)(progress * frames.Length), frames.Length - 1)];
-        transform.position = new Vector2(Mathf.Round(x * PixelsPerUnit), Mathf.Round(floorY * PixelsPerUnit)) / PixelsPerUnit;
+        transform.position = PixelArt.Snap(new Vector2(x, floorY));
     }
 }

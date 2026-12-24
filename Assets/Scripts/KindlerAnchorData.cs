@@ -8,6 +8,7 @@ public class BodyAnchor
     public Sprite sprite;
     public Vector2 head;
     public Vector2 hand;
+    public Vector2 offHand;      // tangan satunya, untuk belati kedua
     public bool hasWeaponAngle;  // hanya frame Strike yang punya sudut sendiri
     public float weaponAngle;    // derajat, berlawanan arah jarum jam
     public float headAngle;      // kepala ikut rebah saat Form dan Death

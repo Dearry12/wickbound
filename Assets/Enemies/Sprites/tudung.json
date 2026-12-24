@@ -1,9 +1,9 @@
 {
  "name": "tudung",
- "cellX": 128,
- "cellY": 48,
- "footX": 64,
- "footY": 43,
+ "cellX": 256,
+ "cellY": 96,
+ "footX": 128,
+ "footY": 86,
  "clips": [
   {
    "name": "diam",

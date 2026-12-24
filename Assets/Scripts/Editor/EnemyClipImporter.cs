@@ -11,7 +11,6 @@ public static class EnemyClipImporter
 {
     private const string Folder = "Assets/Enemies/Sprites/";
     private const string DataFolder = "Assets/Enemies/";
-    private const float PixelsPerUnit = 32f;
 
     // Bentuk JSON-nya, sama dengan yang ditulis buat_karakter.py.
     [Serializable]
@@ -56,11 +55,11 @@ public static class EnemyClipImporter
         var importer = (TextureImporter)AssetImporter.GetAtPath(path);
         importer.textureType = TextureImporterType.Sprite;
         importer.spriteImportMode = SpriteImportMode.Multiple;
-        importer.spritePixelsPerUnit = PixelsPerUnit;
+        importer.spritePixelsPerUnit = PixelArt.Detail;
         importer.filterMode = FilterMode.Point;
         importer.textureCompression = TextureImporterCompression.Uncompressed;
         importer.mipmapEnabled = false;
-        importer.maxTextureSize = 4096;
+        importer.maxTextureSize = 8192;
 
         // Kotak penuh, supaya ukuran gambar tudung tepat sama dengan hitbox-nya.
         var settings = new TextureImporterSettings();

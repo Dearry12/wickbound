@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 64
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -120,10 +120,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 12
-        height: 3
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 24
+        height: 8
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.5625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -140,12 +140,12 @@ TextureImporter:
       name: eyes_6x12x3_1
       rect:
         serializedVersion: 2
-        x: 12
+        x: 24
         y: 0
-        width: 12
-        height: 3
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 24
+        height: 8
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.5625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -162,12 +162,12 @@ TextureImporter:
       name: eyes_6x12x3_2
       rect:
         serializedVersion: 2
-        x: 24
+        x: 48
         y: 0
-        width: 12
-        height: 3
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 24
+        height: 8
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.5625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -184,12 +184,12 @@ TextureImporter:
       name: eyes_6x12x3_3
       rect:
         serializedVersion: 2
-        x: 36
+        x: 72
         y: 0
-        width: 12
-        height: 3
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 24
+        height: 8
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.5625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -206,12 +206,12 @@ TextureImporter:
       name: eyes_6x12x3_4
       rect:
         serializedVersion: 2
-        x: 48
+        x: 96
         y: 0
-        width: 12
-        height: 3
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 24
+        height: 8
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.5625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -228,12 +228,12 @@ TextureImporter:
       name: eyes_6x12x3_5
       rect:
         serializedVersion: 2
-        x: 60
+        x: 120
         y: 0
-        width: 12
-        height: 3
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 24
+        height: 8
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.5625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

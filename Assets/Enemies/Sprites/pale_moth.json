@@ -1,9 +1,9 @@
 {
  "name": "pale_moth",
- "cellX": 64,
- "cellY": 64,
- "footX": 32,
- "footY": 32,
+ "cellX": 128,
+ "cellY": 128,
+ "footX": 64,
+ "footY": 64,
  "clips": [
   {
    "name": "fly",

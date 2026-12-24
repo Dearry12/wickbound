@@ -1,9 +1,9 @@
 {
  "name": "cinder_spitter",
- "cellX": 104,
- "cellY": 68,
- "footX": 44,
- "footY": 4,
+ "cellX": 208,
+ "cellY": 136,
+ "footX": 88,
+ "footY": 8,
  "clips": [
   {
    "name": "idle",

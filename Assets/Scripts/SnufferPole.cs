@@ -5,8 +5,7 @@ using UnityEngine;
 [DefaultExecutionOrder(10)] // setelah EnemyVisual, supaya tangannya sudah di tempat terbaru
 public class SnufferPole : MonoBehaviour
 {
-    private const float PixelsPerUnit = 32f;
-    private const int MaxPieces = 160;
+    private const int MaxPieces = 320;
 
     [SerializeField] private EnemyVisual body;
     [SerializeField] private SpriteRenderer hood;
@@ -40,7 +39,7 @@ public class SnufferPole : MonoBehaviour
         Vector2 start = hand - (top - hand).normalized * buttLength;
 
         // Satu potongan setiap dua piksel, atau lebih jarang kalau batangnya sangat panjang.
-        float length = Vector2.Distance(start, top) * PixelsPerUnit;
+        float length = Vector2.Distance(start, top) * PixelArt.Detail;
         int count = Mathf.Min(Mathf.CeilToInt(length / 2f), pieces.Length);
 
         for (int i = 0; i < pieces.Length; i++)
@@ -48,8 +47,7 @@ public class SnufferPole : MonoBehaviour
             pieces[i].enabled = hood.enabled && i < count;
             if (!pieces[i].enabled) continue;
 
-            Vector2 point = Vector2.Lerp(start, top, i / (float)count) * PixelsPerUnit;
-            pieces[i].transform.position = new Vector2(Mathf.Round(point.x), Mathf.Round(point.y)) / PixelsPerUnit;
+            pieces[i].transform.position = PixelArt.Snap(Vector2.Lerp(start, top, i / (float)count));
         }
     }
 }

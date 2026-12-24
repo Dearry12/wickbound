@@ -54,7 +54,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 64
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -122,9 +122,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 8
-        width: 5
-        height: 8
+        y: 16
+        width: 10
+        height: 16
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -143,10 +143,10 @@ TextureImporter:
       name: fx_fire_small_5x8_1
       rect:
         serializedVersion: 2
-        x: 5
-        y: 8
-        width: 5
-        height: 8
+        x: 10
+        y: 16
+        width: 10
+        height: 16
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -165,10 +165,10 @@ TextureImporter:
       name: fx_fire_small_5x8_2
       rect:
         serializedVersion: 2
-        x: 10
-        y: 8
-        width: 5
-        height: 8
+        x: 20
+        y: 16
+        width: 10
+        height: 16
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -187,10 +187,10 @@ TextureImporter:
       name: fx_fire_small_5x8_3
       rect:
         serializedVersion: 2
-        x: 15
-        y: 8
-        width: 5
-        height: 8
+        x: 30
+        y: 16
+        width: 10
+        height: 16
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -211,8 +211,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 5
-        height: 8
+        width: 10
+        height: 16
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -231,10 +231,10 @@ TextureImporter:
       name: fx_fire_small_5x8_5
       rect:
         serializedVersion: 2
-        x: 5
+        x: 10
         y: 0
-        width: 5
-        height: 8
+        width: 10
+        height: 16
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -253,10 +253,10 @@ TextureImporter:
       name: fx_fire_small_5x8_6
       rect:
         serializedVersion: 2
-        x: 10
+        x: 20
         y: 0
-        width: 5
-        height: 8
+        width: 10
+        height: 16
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -275,10 +275,10 @@ TextureImporter:
       name: fx_fire_small_5x8_7
       rect:
         serializedVersion: 2
-        x: 15
+        x: 30
         y: 0
-        width: 5
-        height: 8
+        width: 10
+        height: 16
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

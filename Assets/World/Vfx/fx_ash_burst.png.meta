@@ -93,7 +93,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 64
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -116,7 +116,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 16384
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -162,8 +162,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 72
-        height: 64
+        width: 144
+        height: 128
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -182,10 +182,10 @@ TextureImporter:
       name: fx_ash_burst_1
       rect:
         serializedVersion: 2
-        x: 72
+        x: 144
         y: 0
-        width: 72
-        height: 64
+        width: 144
+        height: 128
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -204,10 +204,10 @@ TextureImporter:
       name: fx_ash_burst_2
       rect:
         serializedVersion: 2
-        x: 144
+        x: 288
         y: 0
-        width: 72
-        height: 64
+        width: 144
+        height: 128
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -226,10 +226,10 @@ TextureImporter:
       name: fx_ash_burst_3
       rect:
         serializedVersion: 2
-        x: 216
+        x: 432
         y: 0
-        width: 72
-        height: 64
+        width: 144
+        height: 128
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -248,10 +248,10 @@ TextureImporter:
       name: fx_ash_burst_4
       rect:
         serializedVersion: 2
-        x: 288
+        x: 576
         y: 0
-        width: 72
-        height: 64
+        width: 144
+        height: 128
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -270,10 +270,10 @@ TextureImporter:
       name: fx_ash_burst_5
       rect:
         serializedVersion: 2
-        x: 360
+        x: 720
         y: 0
-        width: 72
-        height: 64
+        width: 144
+        height: 128
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -292,10 +292,10 @@ TextureImporter:
       name: fx_ash_burst_6
       rect:
         serializedVersion: 2
-        x: 432
+        x: 864
         y: 0
-        width: 72
-        height: 64
+        width: 144
+        height: 128
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -314,10 +314,10 @@ TextureImporter:
       name: fx_ash_burst_7
       rect:
         serializedVersion: 2
-        x: 504
+        x: 1008
         y: 0
-        width: 72
-        height: 64
+        width: 144
+        height: 128
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -336,10 +336,10 @@ TextureImporter:
       name: fx_ash_burst_8
       rect:
         serializedVersion: 2
-        x: 576
+        x: 1152
         y: 0
-        width: 72
-        height: 64
+        width: 144
+        height: 128
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -358,10 +358,10 @@ TextureImporter:
       name: fx_ash_burst_9
       rect:
         serializedVersion: 2
-        x: 648
+        x: 1296
         y: 0
-        width: 72
-        height: 64
+        width: 144
+        height: 128
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}

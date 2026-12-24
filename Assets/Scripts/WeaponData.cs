@@ -14,6 +14,10 @@ public class WeaponData : ScriptableObject
 
     [Header("Gambar")]
     public Sprite inHand;  // pivot-nya di gagang
+    public Sprite inOffHand; // hanya Twin Sparks, di tangan satunya
+    public float carryAngle; // cara membawanya saat tidak menebas, dalam derajat
+    public float offHandAngle;
+    public bool carriedBehind; // dipanggul: digambar di belakang badan
     public Sprite picture; // dua kali lebih besar, untuk menu dan momen mendapatkannya
     public string slash = "slash"; // nama efek tebasannya: slash_1, slash_2, slash_3
 

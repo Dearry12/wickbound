@@ -1,9 +1,9 @@
 {
  "name": "snuffer",
- "cellX": 128,
- "cellY": 144,
- "footX": 64,
- "footY": 6,
+ "cellX": 256,
+ "cellY": 288,
+ "footX": 128,
+ "footY": 12,
  "clips": [
   {
    "name": "walk",

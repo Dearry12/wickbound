@@ -11,10 +11,12 @@ public class KindlerRig : MonoBehaviour
 
     [Header("Senjata")]
     [SerializeField] private SpriteRenderer weapon;
-    [SerializeField] private float restAngle;      // sudut di luar frame Strike
+    [SerializeField] private SpriteRenderer offWeapon; // belati kedua, di tangan yang dekat ke layar
+    [SerializeField] private int frontOrder = 13;
+    [SerializeField] private int behindOrder = 8;
 
     private KindlerWeapons weapons;
-    private Sprite held;
+    private WeaponData held;
 
     // Data untuk frame badan yang sedang tampil.
     public BodyAnchor Current { get; private set; }
@@ -24,6 +26,13 @@ public class KindlerRig : MonoBehaviour
     private void Awake()
     {
         weapons = GetComponentInParent<KindlerWeapons>();
+    }
+
+    private static void Hold(SpriteRenderer item, Vector2 hand, float angle, Sprite picture)
+    {
+        item.transform.localPosition = hand;
+        item.transform.localRotation = Quaternion.Euler(0f, 0f, angle);
+        item.sprite = picture;
     }
 
     // LateUpdate jalan SETELAH Animator mengganti sprite,
@@ -37,13 +46,14 @@ public class KindlerRig : MonoBehaviour
         head.localPosition = anchor.head;
         head.localRotation = Quaternion.Euler(0f, 0f, anchor.headAngle);
 
-        // Pivot sprite senjata ada di gagangnya, jadi ia berputar di dalam genggaman.
-        float angle = anchor.hasWeaponAngle ? anchor.weaponAngle : restAngle;
-        weapon.transform.localPosition = anchor.hand;
-        weapon.transform.localRotation = Quaternion.Euler(0f, 0f, angle);
-
         // Senjata baru terlihat di tangan setelah momennya, bukan sebelumnya.
-        if (!PowerMoment.IsReceiving) held = weapons.Current.inHand;
-        weapon.sprite = anchor.isPuddle ? null : held;
+        if (!PowerMoment.IsReceiving || held == null) held = weapons.Current;
+
+        // Pivot sprite senjata ada di gagangnya, jadi ia berputar di dalam genggaman.
+        // Di luar tebasan, setiap senjata dibawa dengan caranya sendiri supaya siluetnya langsung dikenali.
+        bool striking = anchor.hasWeaponAngle;
+        Hold(weapon, anchor.hand, striking ? anchor.weaponAngle : held.carryAngle, anchor.isPuddle ? null : held.inHand);
+        Hold(offWeapon, anchor.offHand, held.offHandAngle, anchor.isPuddle ? null : held.inOffHand);
+        weapon.sortingOrder = held.carriedBehind && !striking ? behindOrder : frontOrder;
     }
 }

@@ -16,6 +16,10 @@ MonoBehaviour:
   title: 44
   trait: 48
   inHand: {fileID: 1927491468, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
+  inOffHand: {fileID: 1927491468, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
+  carryAngle: 28
+  offHandAngle: 200
+  carriedBehind: 0
   picture: {fileID: 21300000, guid: cb1da9f7610234405a26bb582081557c, type: 3}
   slash: twin
   hitboxSize: {x: 1, y: 1.1}

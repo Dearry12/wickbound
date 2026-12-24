@@ -1,19 +1,19 @@
 {
- "pixelsPerUnit": 32,
+ "pixelsPerUnit": 64,
  "facing": "right",
  "effects": {
   "slash_1": {
    "file": "fx_slash_1.png",
    "cell": [
-    96,
-    96
+    192,
+    192
    ],
    "frames": 6,
    "fps": 30,
    "loop": false,
    "pivotPixels": [
-    34,
-    46
+    68,
+    92
    ],
    "pivot": [
     0.35417,
@@ -25,15 +25,15 @@
   "slash_2": {
    "file": "fx_slash_2.png",
    "cell": [
-    96,
-    96
+    192,
+    192
    ],
    "frames": 6,
    "fps": 30,
    "loop": false,
    "pivotPixels": [
-    34,
-    46
+    68,
+    92
    ],
    "pivot": [
     0.35417,
@@ -45,15 +45,15 @@
   "slash_3": {
    "file": "fx_slash_3.png",
    "cell": [
-    144,
-    128
+    288,
+    256
    ],
    "frames": 9,
    "fps": 30,
    "loop": false,
    "pivotPixels": [
-    52,
-    60
+    104,
+    120
    ],
    "pivot": [
     0.36111,
@@ -65,15 +65,15 @@
   "slash_up": {
    "file": "fx_slash_up.png",
    "cell": [
-    112,
-    96
+    224,
+    192
    ],
    "frames": 6,
    "fps": 30,
    "loop": false,
    "pivotPixels": [
-    56,
-    30
+    112,
+    60
    ],
    "pivot": [
     0.5,
@@ -85,15 +85,15 @@
   "slash_heavy": {
    "file": "fx_slash_heavy.png",
    "cell": [
-    192,
-    176
+    384,
+    352
    ],
    "frames": 10,
    "fps": 30,
    "loop": false,
    "pivotPixels": [
-    76,
-    82
+    152,
+    164
    ],
    "pivot": [
     0.39583,
@@ -102,518 +102,18 @@
    "seconds": 0.333,
    "note": "Heavy Strike, setelah tombol dilepas"
   },
-  "charge": {
-   "file": "fx_charge.png",
-   "cell": [
-    80,
-    80
-   ],
-   "frames": 15,
-   "fps": 30,
-   "loop": false,
-   "pivotPixels": [
-    40,
-    40
-   ],
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "seconds": 0.5,
-   "note": "Heavy Strike ditahan 0,5 detik, lalu ulangi 3 frame terakhir"
-  },
-  "plunge": {
-   "file": "fx_plunge.png",
-   "cell": [
-    80,
-    128
-   ],
-   "frames": 6,
-   "fps": 30,
-   "loop": false,
-   "pivotPixels": [
-    40,
-    44
-   ],
-   "pivot": [
-    0.5,
-    0.34375
-   ],
-   "seconds": 0.2,
-   "note": "Plunge Strike saat turun. Ujung tombak di bawah, ekor di atas"
-  },
-  "plunge_hit": {
-   "file": "fx_plunge_hit.png",
-   "cell": [
-    128,
-    96
-   ],
-   "frames": 9,
-   "fps": 30,
-   "loop": false,
-   "pivotPixels": [
-    64,
-    24
-   ],
-   "pivot": [
-    0.5,
-    0.25
-   ],
-   "seconds": 0.3,
-   "note": "Plunge Strike mengenai musuh, memantul ke atas"
-  },
-  "hit": {
-   "file": "fx_hit.png",
-   "cell": [
-    80,
-    64
-   ],
-   "frames": 6,
-   "fps": 30,
-   "loop": false,
-   "pivotPixels": [
-    34,
-    32
-   ],
-   "pivot": [
-    0.425,
-    0.5
-   ],
-   "seconds": 0.2,
-   "note": "Strike biasa kena musuh. Semburan searah pukulan"
-  },
-  "crust_break": {
-   "file": "fx_crust_break.png",
-   "cell": [
-    112,
-    96
-   ],
-   "frames": 12,
-   "fps": 30,
-   "loop": false,
-   "pivotPixels": [
-    56,
-    42
-   ],
-   "pivot": [
-    0.5,
-    0.4375
-   ],
-   "seconds": 0.4,
-   "note": "Kerak jelaga atau Soot Knot pecah"
-  },
-  "burst": {
-   "file": "fx_burst.png",
-   "cell": [
-    192,
-    192
-   ],
-   "frames": 13,
-   "fps": 30,
-   "loop": false,
-   "pivotPixels": [
-    96,
-    96
-   ],
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "seconds": 0.433,
-   "note": "Ignition Burst"
-  },
-  "burst_hot": {
-   "file": "fx_burst_hot.png",
-   "cell": [
-    256,
-    256
-   ],
-   "frames": 14,
-   "fps": 30,
-   "loop": false,
-   "pivotPixels": [
-    128,
-    128
-   ],
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "seconds": 0.467,
-   "note": "Burst dari bara putih panas (Flash Dash)"
-  },
-  "burst_chain": {
-   "file": "fx_burst_chain.png",
-   "cell": [
-    128,
-    128
-   ],
-   "frames": 11,
-   "fps": 30,
-   "loop": false,
-   "pivotPixels": [
-    64,
-    64
-   ],
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "seconds": 0.367,
-   "note": "Ledakan lanjutan Chain Burst"
-  },
-  "flash_dash": {
-   "file": "fx_flash_dash.png",
-   "cell": [
-    208,
-    96
-   ],
-   "frames": 8,
-   "fps": 30,
-   "loop": false,
-   "pivotPixels": [
-    128,
-    48
-   ],
-   "pivot": [
-    0.61538,
-    0.5
-   ],
-   "seconds": 0.267,
-   "note": "Dash tepat waktu ke kanan. Pivot di titik awal Dash, jejak tertinggal di kiri"
-  },
-  "ember_hop": {
-   "file": "fx_ember_hop.png",
-   "cell": [
-    80,
-    176
-   ],
-   "frames": 11,
-   "fps": 30,
-   "loop": false,
-   "pivotPixels": [
-    40,
-    12
-   ],
-   "pivot": [
-    0.5,
-    0.06818
-   ],
-   "seconds": 0.367,
-   "note": "Plunge Strike ke bara, pivot di lantai"
-  },
-  "ember_hot": {
-   "file": "fx_ember_hot.png",
-   "cell": [
-    32,
-    40
-   ],
-   "frames": 6,
-   "fps": 12,
-   "loop": true,
-   "pivotPixels": [
-    16,
-    8
-   ],
-   "pivot": [
-    0.5,
-    0.2
-   ],
-   "seconds": 0.5,
-   "note": "Bara putih panas di lantai"
-  },
-  "ember_throw": {
-   "file": "fx_ember_throw.png",
-   "cell": [
-    48,
-    32
-   ],
-   "frames": 6,
-   "fps": 20,
-   "loop": true,
-   "pivotPixels": [
-    34,
-    16
-   ],
-   "pivot": [
-    0.70833,
-    0.5
-   ],
-   "seconds": 0.3,
-   "note": "Bara yang dilempar, ekor di kiri"
-  },
-  "ember_land": {
-   "file": "fx_ember_land.png",
-   "cell": [
-    80,
-    56
-   ],
-   "frames": 9,
-   "fps": 30,
-   "loop": false,
-   "pivotPixels": [
-    40,
-    14
-   ],
-   "pivot": [
-    0.5,
-    0.25
-   ],
-   "seconds": 0.3,
-   "note": "Bara lemparan mendarat, lalu menjadi bara biasa"
-  },
-  "wildfire": {
-   "file": "fx_wildfire.png",
-   "cell": [
-    416,
-    176
-   ],
-   "frames": 16,
-   "fps": 30,
-   "loop": false,
-   "pivotPixels": [
-    208,
-    24
-   ],
-   "pivot": [
-    0.5,
-    0.13636
-   ],
-   "seconds": 0.533,
-   "note": "Wildfire, gelombang api ke dua arah. Pivot di lantai"
-  },
-  "snuffer_slam": {
-   "file": "fx_snuffer_slam.png",
-   "cell": [
-    256,
-    104
-   ],
-   "frames": 11,
-   "fps": 30,
-   "loop": false,
-   "pivotPixels": [
-    128,
-    16
-   ],
-   "pivot": [
-    0.5,
-    0.15385
-   ],
-   "seconds": 0.367,
-   "note": "Tudung menghantam lantai. Putih pucat karena ini serangan musuh"
-  },
-  "ash_lunge": {
-   "file": "fx_ash_lunge.png",
-   "cell": [
-    96,
-    48
-   ],
-   "frames": 9,
-   "fps": 30,
-   "loop": false,
-   "pivotPixels": [
-    62,
-    18
-   ],
-   "pivot": [
-    0.64583,
-    0.375
-   ],
-   "seconds": 0.3,
-   "note": "Ashling menolak lantai. Debu tersembur ke belakang"
-  },
-  "ash_land": {
-   "file": "fx_ash_land.png",
-   "cell": [
-    112,
-    48
-   ],
-   "frames": 10,
-   "fps": 30,
-   "loop": false,
-   "pivotPixels": [
-    50,
-    18
-   ],
-   "pivot": [
-    0.44643,
-    0.375
-   ],
-   "seconds": 0.333,
-   "note": "Ashling mendarat dan terseret. Debu ke depan dan belakang"
-  },
-  "ash_crumble": {
-   "file": "fx_ash_crumble.png",
-   "cell": [
-    112,
-    72
-   ],
-   "frames": 16,
-   "fps": 30,
-   "loop": false,
-   "pivotPixels": [
-    56,
-    18
-   ],
-   "pivot": [
-    0.5,
-    0.25
-   ],
-   "seconds": 0.533,
-   "note": "Ashling runtuh menjadi arang dan debu"
-  },
-  "ash_crust": {
-   "file": "fx_ash_crust.png",
-   "cell": [
-    128,
-    96
-   ],
-   "frames": 14,
-   "fps": 30,
-   "loop": false,
-   "pivotPixels": [
-    64,
-    32
-   ],
-   "pivot": [
-    0.5,
-    0.33333
-   ],
-   "seconds": 0.467,
-   "note": "Kerak Crusted Ashling pecah: lempeng abu terlempar, tanpa api"
-  },
-  "moth_trail": {
-   "file": "fx_moth_trail.png",
-   "cell": [
-    40,
-    40
-   ],
-   "frames": 7,
-   "fps": 30,
-   "loop": false,
-   "pivotPixels": [
-    20,
-    20
-   ],
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "seconds": 0.233,
-   "note": "Serbuk sayap yang tertinggal saat Pale Moth menukik"
-  },
-  "moth_fade": {
-   "file": "fx_moth_fade.png",
-   "cell": [
-    96,
-    80
-   ],
-   "frames": 14,
-   "fps": 30,
-   "loop": false,
-   "pivotPixels": [
-    48,
-    44
-   ],
-   "pivot": [
-    0.5,
-    0.55
-   ],
-   "seconds": 0.467,
-   "note": "Pale Moth hancur menjadi serbuk"
-  },
-  "hood_sweep": {
-   "file": "fx_hood_sweep.png",
-   "cell": [
-    176,
-    64
-   ],
-   "frames": 12,
-   "fps": 30,
-   "loop": false,
-   "pivotPixels": [
-    124,
-    26
-   ],
-   "pivot": [
-    0.70455,
-    0.40625
-   ],
-   "seconds": 0.4,
-   "note": "Tudung menyapu lantai. Mengikuti tudung, debu tertinggal di belakangnya"
-  },
-  "ash_spit": {
-   "file": "fx_ash_spit.png",
-   "cell": [
-    64,
-    64
-   ],
-   "frames": 8,
-   "fps": 30,
-   "loop": false,
-   "pivotPixels": [
-    32,
-    22
-   ],
-   "pivot": [
-    0.5,
-    0.34375
-   ],
-   "seconds": 0.267,
-   "note": "Cinder Spitter meludah. Pivot di tengah badannya, mulutnya di atas"
-  },
-  "ash_burst": {
-   "file": "fx_ash_burst.png",
-   "cell": [
-    72,
-    64
-   ],
-   "frames": 10,
-   "fps": 30,
-   "loop": false,
-   "pivotPixels": [
-    36,
-    32
-   ],
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "seconds": 0.333,
-   "note": "Gumpalan abu pecah mengenai dinding, lantai, atau Kindler"
-  },
-  "snuff_wave": {
-   "file": "fx_snuff_wave.png",
-   "cell": [
-    256,
-    256
-   ],
-   "frames": 12,
-   "fps": 30,
-   "loop": false,
-   "pivotPixels": [
-    128,
-    128
-   ],
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "seconds": 0.4,
-   "note": "Semua api arena padam: gelombang dingin dari tudung"
-  },
   "twin_1": {
    "file": "fx_twin_1.png",
    "cell": [
-    80,
-    80
+    160,
+    160
    ],
    "frames": 5,
    "fps": 30,
    "loop": false,
    "pivotPixels": [
-    28,
-    38
+    56,
+    76
    ],
    "pivot": [
     0.35,
@@ -625,15 +125,15 @@
   "twin_2": {
    "file": "fx_twin_2.png",
    "cell": [
-    80,
-    80
+    160,
+    160
    ],
    "frames": 5,
    "fps": 30,
    "loop": false,
    "pivotPixels": [
-    28,
-    38
+    56,
+    76
    ],
    "pivot": [
     0.35,
@@ -645,15 +145,15 @@
   "twin_3": {
    "file": "fx_twin_3.png",
    "cell": [
-    96,
-    96
+    192,
+    192
    ],
    "frames": 7,
    "fps": 30,
    "loop": false,
    "pivotPixels": [
-    34,
-    46
+    68,
+    92
    ],
    "pivot": [
     0.35417,
@@ -665,15 +165,15 @@
   "match_1": {
    "file": "fx_match_1.png",
    "cell": [
-    128,
-    48
+    256,
+    96
    ],
    "frames": 6,
    "fps": 30,
    "loop": false,
    "pivotPixels": [
-    28,
-    22
+    56,
+    44
    ],
    "pivot": [
     0.21875,
@@ -685,15 +185,15 @@
   "match_2": {
    "file": "fx_match_2.png",
    "cell": [
-    128,
-    48
+    256,
+    96
    ],
    "frames": 6,
    "fps": 30,
    "loop": false,
    "pivotPixels": [
-    28,
-    22
+    56,
+    44
    ],
    "pivot": [
     0.21875,
@@ -705,15 +205,15 @@
   "match_3": {
    "file": "fx_match_3.png",
    "cell": [
-    160,
-    72
+    320,
+    144
    ],
    "frames": 8,
    "fps": 30,
    "loop": false,
    "pivotPixels": [
-    32,
-    34
+    64,
+    68
    ],
    "pivot": [
     0.2,
@@ -725,15 +225,15 @@
   "ladle_1": {
    "file": "fx_ladle_1.png",
    "cell": [
-    128,
-    128
+    256,
+    256
    ],
    "frames": 8,
    "fps": 30,
    "loop": false,
    "pivotPixels": [
-    44,
-    60
+    88,
+    120
    ],
    "pivot": [
     0.34375,
@@ -745,15 +245,15 @@
   "ladle_2": {
    "file": "fx_ladle_2.png",
    "cell": [
-    128,
-    128
+    256,
+    256
    ],
    "frames": 8,
    "fps": 30,
    "loop": false,
    "pivotPixels": [
-    44,
-    60
+    88,
+    120
    ],
    "pivot": [
     0.34375,
@@ -765,15 +265,15 @@
   "ladle_3": {
    "file": "fx_ladle_3.png",
    "cell": [
-    160,
-    144
+    320,
+    288
    ],
    "frames": 10,
    "fps": 30,
    "loop": false,
    "pivotPixels": [
-    56,
-    66
+    112,
+    132
    ],
    "pivot": [
     0.35,
@@ -785,15 +285,15 @@
   "coat": {
    "file": "fx_coat.png",
    "cell": [
-    64,
-    64
+    128,
+    128
    ],
    "frames": 8,
    "fps": 30,
    "loop": false,
    "pivotPixels": [
-    32,
-    32
+    64,
+    64
    ],
    "pivot": [
     0.5,
@@ -801,6 +301,506 @@
    ],
    "seconds": 0.267,
    "note": "Lilin menempel di badan musuh"
+  },
+  "charge": {
+   "file": "fx_charge.png",
+   "cell": [
+    160,
+    160
+   ],
+   "frames": 15,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    80,
+    80
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "seconds": 0.5,
+   "note": "Heavy Strike ditahan 0,5 detik, lalu ulangi 3 frame terakhir"
+  },
+  "plunge": {
+   "file": "fx_plunge.png",
+   "cell": [
+    160,
+    256
+   ],
+   "frames": 6,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    80,
+    88
+   ],
+   "pivot": [
+    0.5,
+    0.34375
+   ],
+   "seconds": 0.2,
+   "note": "Plunge Strike saat turun. Ujung tombak di bawah, ekor di atas"
+  },
+  "plunge_hit": {
+   "file": "fx_plunge_hit.png",
+   "cell": [
+    256,
+    192
+   ],
+   "frames": 9,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    128,
+    48
+   ],
+   "pivot": [
+    0.5,
+    0.25
+   ],
+   "seconds": 0.3,
+   "note": "Plunge Strike mengenai musuh, memantul ke atas"
+  },
+  "hit": {
+   "file": "fx_hit.png",
+   "cell": [
+    160,
+    128
+   ],
+   "frames": 6,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    68,
+    64
+   ],
+   "pivot": [
+    0.425,
+    0.5
+   ],
+   "seconds": 0.2,
+   "note": "Strike biasa kena musuh. Semburan searah pukulan"
+  },
+  "crust_break": {
+   "file": "fx_crust_break.png",
+   "cell": [
+    224,
+    192
+   ],
+   "frames": 12,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    112,
+    84
+   ],
+   "pivot": [
+    0.5,
+    0.4375
+   ],
+   "seconds": 0.4,
+   "note": "Kerak jelaga atau Soot Knot pecah"
+  },
+  "burst": {
+   "file": "fx_burst.png",
+   "cell": [
+    384,
+    384
+   ],
+   "frames": 13,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    192,
+    192
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "seconds": 0.433,
+   "note": "Ignition Burst"
+  },
+  "burst_hot": {
+   "file": "fx_burst_hot.png",
+   "cell": [
+    512,
+    512
+   ],
+   "frames": 14,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    256,
+    256
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "seconds": 0.467,
+   "note": "Burst dari bara putih panas (Flash Dash)"
+  },
+  "burst_chain": {
+   "file": "fx_burst_chain.png",
+   "cell": [
+    256,
+    256
+   ],
+   "frames": 11,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    128,
+    128
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "seconds": 0.367,
+   "note": "Ledakan lanjutan Chain Burst"
+  },
+  "flash_dash": {
+   "file": "fx_flash_dash.png",
+   "cell": [
+    416,
+    192
+   ],
+   "frames": 8,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    256,
+    96
+   ],
+   "pivot": [
+    0.61538,
+    0.5
+   ],
+   "seconds": 0.267,
+   "note": "Dash tepat waktu ke kanan. Pivot di titik awal Dash, jejak tertinggal di kiri"
+  },
+  "ember_hop": {
+   "file": "fx_ember_hop.png",
+   "cell": [
+    160,
+    352
+   ],
+   "frames": 11,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    80,
+    24
+   ],
+   "pivot": [
+    0.5,
+    0.06818
+   ],
+   "seconds": 0.367,
+   "note": "Plunge Strike ke bara, pivot di lantai"
+  },
+  "ember_hot": {
+   "file": "fx_ember_hot.png",
+   "cell": [
+    64,
+    80
+   ],
+   "frames": 6,
+   "fps": 12,
+   "loop": true,
+   "pivotPixels": [
+    32,
+    16
+   ],
+   "pivot": [
+    0.5,
+    0.2
+   ],
+   "seconds": 0.5,
+   "note": "Bara putih panas di lantai"
+  },
+  "ember_throw": {
+   "file": "fx_ember_throw.png",
+   "cell": [
+    96,
+    64
+   ],
+   "frames": 6,
+   "fps": 20,
+   "loop": true,
+   "pivotPixels": [
+    68,
+    32
+   ],
+   "pivot": [
+    0.70833,
+    0.5
+   ],
+   "seconds": 0.3,
+   "note": "Bara yang dilempar, ekor di kiri"
+  },
+  "ember_land": {
+   "file": "fx_ember_land.png",
+   "cell": [
+    160,
+    112
+   ],
+   "frames": 9,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    80,
+    28
+   ],
+   "pivot": [
+    0.5,
+    0.25
+   ],
+   "seconds": 0.3,
+   "note": "Bara lemparan mendarat, lalu menjadi bara biasa"
+  },
+  "wildfire": {
+   "file": "fx_wildfire.png",
+   "cell": [
+    832,
+    352
+   ],
+   "frames": 16,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    416,
+    48
+   ],
+   "pivot": [
+    0.5,
+    0.13636
+   ],
+   "seconds": 0.533,
+   "note": "Wildfire, gelombang api ke dua arah. Pivot di lantai"
+  },
+  "snuffer_slam": {
+   "file": "fx_snuffer_slam.png",
+   "cell": [
+    512,
+    208
+   ],
+   "frames": 11,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    256,
+    32
+   ],
+   "pivot": [
+    0.5,
+    0.15385
+   ],
+   "seconds": 0.367,
+   "note": "Tudung menghantam lantai. Putih pucat karena ini serangan musuh"
+  },
+  "ash_lunge": {
+   "file": "fx_ash_lunge.png",
+   "cell": [
+    192,
+    96
+   ],
+   "frames": 9,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    124,
+    36
+   ],
+   "pivot": [
+    0.64583,
+    0.375
+   ],
+   "seconds": 0.3,
+   "note": "Ashling menolak lantai. Debu tersembur ke belakang"
+  },
+  "ash_land": {
+   "file": "fx_ash_land.png",
+   "cell": [
+    224,
+    96
+   ],
+   "frames": 10,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    100,
+    36
+   ],
+   "pivot": [
+    0.44643,
+    0.375
+   ],
+   "seconds": 0.333,
+   "note": "Ashling mendarat dan terseret. Debu ke depan dan belakang"
+  },
+  "ash_crumble": {
+   "file": "fx_ash_crumble.png",
+   "cell": [
+    224,
+    144
+   ],
+   "frames": 16,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    112,
+    36
+   ],
+   "pivot": [
+    0.5,
+    0.25
+   ],
+   "seconds": 0.533,
+   "note": "Ashling runtuh menjadi arang dan debu"
+  },
+  "ash_crust": {
+   "file": "fx_ash_crust.png",
+   "cell": [
+    256,
+    192
+   ],
+   "frames": 14,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    128,
+    64
+   ],
+   "pivot": [
+    0.5,
+    0.33333
+   ],
+   "seconds": 0.467,
+   "note": "Kerak Crusted Ashling pecah: lempeng abu terlempar, tanpa api"
+  },
+  "moth_trail": {
+   "file": "fx_moth_trail.png",
+   "cell": [
+    80,
+    80
+   ],
+   "frames": 7,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    40,
+    40
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "seconds": 0.233,
+   "note": "Serbuk sayap yang tertinggal saat Pale Moth menukik"
+  },
+  "moth_fade": {
+   "file": "fx_moth_fade.png",
+   "cell": [
+    192,
+    160
+   ],
+   "frames": 14,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    96,
+    88
+   ],
+   "pivot": [
+    0.5,
+    0.55
+   ],
+   "seconds": 0.467,
+   "note": "Pale Moth hancur menjadi serbuk"
+  },
+  "hood_sweep": {
+   "file": "fx_hood_sweep.png",
+   "cell": [
+    352,
+    128
+   ],
+   "frames": 12,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    248,
+    52
+   ],
+   "pivot": [
+    0.70455,
+    0.40625
+   ],
+   "seconds": 0.4,
+   "note": "Tudung menyapu lantai. Mengikuti tudung, debu tertinggal di belakangnya"
+  },
+  "ash_spit": {
+   "file": "fx_ash_spit.png",
+   "cell": [
+    128,
+    128
+   ],
+   "frames": 8,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    64,
+    44
+   ],
+   "pivot": [
+    0.5,
+    0.34375
+   ],
+   "seconds": 0.267,
+   "note": "Cinder Spitter meludah. Pivot di tengah badannya, mulutnya di atas"
+  },
+  "ash_burst": {
+   "file": "fx_ash_burst.png",
+   "cell": [
+    144,
+    128
+   ],
+   "frames": 10,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    72,
+    64
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "seconds": 0.333,
+   "note": "Gumpalan abu pecah mengenai dinding, lantai, atau Kindler"
+  },
+  "snuff_wave": {
+   "file": "fx_snuff_wave.png",
+   "cell": [
+    512,
+    512
+   ],
+   "frames": 12,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    256,
+    256
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "seconds": 0.4,
+   "note": "Semua api arena padam: gelombang dingin dari tudung"
   }
  }
 }

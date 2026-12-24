@@ -1,4 +1,5 @@
-"""Merender model 3D karakter Wickbound (GLB dari Meshy/Blender) menjadi lembar sprite pixel art 32 PPU.
+"""Merender model 3D karakter Wickbound (GLB dari Meshy/Blender) menjadi lembar sprite pixel art 64 PPU,
+dua kali lebih rinci daripada arenanya. Ukuran sel di daftar_karakter.py tetap ditulis dalam piksel dunia (32 PPU).
 
 Cara pakai:
   Blender -b --factory-startup -P Tools/Karakter/buat_karakter.py -- <folder daftar_asset> <folder hasil> [karakter ...]
@@ -13,14 +14,15 @@ from pathlib import Path
 
 import bpy
 import numpy as np
-from mathutils import Quaternion, Vector, noise
+from mathutils import Matrix, Quaternion, Vector, noise
 
 ARGS = sys.argv[sys.argv.index("--") + 1:]
 SRC, OUT, ONLY = Path(ARGS[0]).resolve(), Path(ARGS[1]).resolve(), ARGS[2:]
 sys.path.insert(0, str(Path(__file__).parent))
 from daftar_karakter import CHARACTERS  # noqa: E402
 
-PPU = 32
+PPU = 64
+DETAIL = PPU // 32
 FPS = 100  # hanya untuk membaca waktu klip dengan teliti
 OUTLINE = "0B0D11"
 
@@ -116,6 +118,19 @@ def shot(cell, foot):
 
 
 # ---------- Dari gambar mentah ke pixel art ----------
+def mix(a, b, amount):
+    return a + (np.array(b, dtype=np.float32) - a) * amount
+
+
+def rim_light(out, solid, color, amount):
+    """Cahaya tipis di tepi atas dan tepi depan. Siluetnya terpisah dari latar yang gelap tanpa garis putih."""
+    top = solid & ~shift(solid, 0, -1)
+    under = shift(top, 0, -1) & solid
+    front = solid & ~shift(solid, -1, 0) & ~top
+    for mask, part in ((top, amount), (under, amount * 0.45), (front, amount * 0.5)):
+        out[mask, :3] = mix(out[mask, :3], rgb(color), part)
+
+
 def shift(a, dx, dy):
     out = np.zeros_like(a)
     h, w = a.shape[:2]
@@ -138,16 +153,16 @@ def to_pixels(px, spec):
         ramp = np.array([rgb(c) for c in spec["ramp"]], dtype=np.float32)
         step = np.clip((lum - lo) / (hi - lo), 0, 0.999)
         out[..., :3] = ramp[(step * len(ramp)).astype(int)]
-        # Tepi atas menangkap cahaya, supaya siluetnya terlihat di ruangan gelap.
-        rim = solid & ~shift(solid, 0, -1)
         if spec.get("rim"):
-            out[rim, :3] = np.maximum(out[rim, :3], rgb(spec["rim"]))
+            rim_light(out, solid, *spec["rim"])
         if spec.get("eye"):
             out[solid & (lum > spec["eye_from"]), :3] = rgb(spec["eye"])
     else:
         pal = np.array([rgb(c) for c in spec["palette"]], dtype=np.float32)
         near = ((px[..., None, :3] - pal) ** 2 * np.array([0.3, 0.59, 0.11])).sum(-1).argmin(-1)
         out[..., :3] = pal[near]
+        if spec.get("rim"):
+            rim_light(out, solid, *spec["rim"])
     out[..., 3] = solid
     out[~solid] = 0
     edge = around(solid) & ~solid
@@ -271,11 +286,11 @@ def smear(px, reach, up):
     h, w = solid.shape
     for y in range(h):
         row = np.flatnonzero(solid[y])
-        if len(row) == 0 or y % 3 == 1:
+        if len(row) == 0 or y // DETAIL % 3 == 1:
             continue
         start = row[0] + 1
         color = px[y, min(start + 1, w - 1), :3]
-        length = int(reach * (0.55 + 0.45 * math.sin(y * 2.4)))
+        length = int(reach * (0.55 + 0.45 * math.sin(y // DETAIL * 2.4)))
         for i in range(1, length):
             x, yy = start - i, y + round(i * up)
             if 0 <= x and 0 <= yy < h and not solid[yy, x]:
@@ -290,6 +305,7 @@ def between(value, t):
 
 def render(name, spec, keep):
     info = {}
+    spec = {**spec, "cell": [v * DETAIL for v in spec["cell"]], "foot": [v * DETAIL for v in spec["foot"]]}
     back = next(n for n in bpy.context.scene.world.node_tree.nodes if n.type == "BACKGROUND")
     back.inputs[1].default_value = spec.get("ambient", 0.35)
     # Dicerminkan: dirender menghadap kiri lalu dibalik, supaya tangan kanan yang memegang senjata ada di depan.
@@ -321,6 +337,9 @@ def render(name, spec, keep):
             t = clip.get("from", 0.0) + t * (clip.get("to", 1.0) - clip.get("from", 0.0))
             turn = math.radians(90 - between(yaw, t))
             pivot.rotation_euler = (0, 0, -turn if mirror else turn)
+            if "lay" in spec:
+                # Senjata berdiri di modelnya. Direbahkan supaya ujungnya menunjuk ke kanan, lalu diputar pada batangnya.
+                pivot.rotation_euler = (Matrix.Rotation(math.radians(90), 3, "Y") @ Matrix.Rotation(math.radians(spec["lay"]), 3, "Z")).to_euler()
             pivot.scale = (spec["scale"], spec["scale"], spec["scale"] * spec.get("squash", 1.0))
             pivot.location = (0, 0, 0)
             motion.show(1 - t if clip.get("reverse") else t, spec.get("lag", {}), loop)
@@ -343,7 +362,8 @@ def render(name, spec, keep):
             raw = shot(spec["cell"], spec["foot"])
             px = to_pixels(raw[:, ::-1] if mirror else raw, spec)
             if i in clip.get("smear", {}):
-                px = smear(px, *clip["smear"][i])
+                reach, up = clip["smear"][i]
+                px = smear(px, reach * DETAIL, up)
             cells.append(px)
         save_sheet(OUT / f"{name}_{clip['name']}.png", cells)
         entry = {"name": clip["name"], "frames": n, "loop": loop, "seconds": round(motion.length / FPS, 3), "stride": 0.0, "hands": hands}

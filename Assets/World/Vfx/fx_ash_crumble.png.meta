@@ -186,7 +186,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 64
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -209,7 +209,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 16384
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -255,8 +255,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 112
-        height: 72
+        width: 224
+        height: 144
       alignment: 9
       pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -275,10 +275,10 @@ TextureImporter:
       name: fx_ash_crumble_1
       rect:
         serializedVersion: 2
-        x: 112
+        x: 224
         y: 0
-        width: 112
-        height: 72
+        width: 224
+        height: 144
       alignment: 9
       pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -297,10 +297,10 @@ TextureImporter:
       name: fx_ash_crumble_2
       rect:
         serializedVersion: 2
-        x: 224
+        x: 448
         y: 0
-        width: 112
-        height: 72
+        width: 224
+        height: 144
       alignment: 9
       pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -319,10 +319,10 @@ TextureImporter:
       name: fx_ash_crumble_3
       rect:
         serializedVersion: 2
-        x: 336
+        x: 672
         y: 0
-        width: 112
-        height: 72
+        width: 224
+        height: 144
       alignment: 9
       pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -341,10 +341,10 @@ TextureImporter:
       name: fx_ash_crumble_4
       rect:
         serializedVersion: 2
-        x: 448
+        x: 896
         y: 0
-        width: 112
-        height: 72
+        width: 224
+        height: 144
       alignment: 9
       pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -363,10 +363,10 @@ TextureImporter:
       name: fx_ash_crumble_5
       rect:
         serializedVersion: 2
-        x: 560
+        x: 1120
         y: 0
-        width: 112
-        height: 72
+        width: 224
+        height: 144
       alignment: 9
       pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -385,10 +385,10 @@ TextureImporter:
       name: fx_ash_crumble_6
       rect:
         serializedVersion: 2
-        x: 672
+        x: 1344
         y: 0
-        width: 112
-        height: 72
+        width: 224
+        height: 144
       alignment: 9
       pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -407,10 +407,10 @@ TextureImporter:
       name: fx_ash_crumble_7
       rect:
         serializedVersion: 2
-        x: 784
+        x: 1568
         y: 0
-        width: 112
-        height: 72
+        width: 224
+        height: 144
       alignment: 9
       pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -429,10 +429,10 @@ TextureImporter:
       name: fx_ash_crumble_8
       rect:
         serializedVersion: 2
-        x: 896
+        x: 1792
         y: 0
-        width: 112
-        height: 72
+        width: 224
+        height: 144
       alignment: 9
       pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -451,10 +451,10 @@ TextureImporter:
       name: fx_ash_crumble_9
       rect:
         serializedVersion: 2
-        x: 1008
+        x: 2016
         y: 0
-        width: 112
-        height: 72
+        width: 224
+        height: 144
       alignment: 9
       pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -473,10 +473,10 @@ TextureImporter:
       name: fx_ash_crumble_10
       rect:
         serializedVersion: 2
-        x: 1120
+        x: 2240
         y: 0
-        width: 112
-        height: 72
+        width: 224
+        height: 144
       alignment: 9
       pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -495,10 +495,10 @@ TextureImporter:
       name: fx_ash_crumble_11
       rect:
         serializedVersion: 2
-        x: 1232
+        x: 2464
         y: 0
-        width: 112
-        height: 72
+        width: 224
+        height: 144
       alignment: 9
       pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -517,10 +517,10 @@ TextureImporter:
       name: fx_ash_crumble_12
       rect:
         serializedVersion: 2
-        x: 1344
+        x: 2688
         y: 0
-        width: 112
-        height: 72
+        width: 224
+        height: 144
       alignment: 9
       pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -539,10 +539,10 @@ TextureImporter:
       name: fx_ash_crumble_13
       rect:
         serializedVersion: 2
-        x: 1456
+        x: 2912
         y: 0
-        width: 112
-        height: 72
+        width: 224
+        height: 144
       alignment: 9
       pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -561,10 +561,10 @@ TextureImporter:
       name: fx_ash_crumble_14
       rect:
         serializedVersion: 2
-        x: 1568
+        x: 3136
         y: 0
-        width: 112
-        height: 72
+        width: 224
+        height: 144
       alignment: 9
       pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -583,10 +583,10 @@ TextureImporter:
       name: fx_ash_crumble_15
       rect:
         serializedVersion: 2
-        x: 1680
+        x: 3360
         y: 0
-        width: 112
-        height: 72
+        width: 224
+        height: 144
       alignment: 9
       pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}

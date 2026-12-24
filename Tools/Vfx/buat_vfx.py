@@ -1,4 +1,5 @@
-"""VFX pixel art Wickbound. 32 pixel per unit, 30 fps, warna dikunci ke palet game.
+"""VFX pixel art Wickbound. 64 pixel per unit, sama halusnya dengan karakter. Ukuran di setiap efek ditulis
+dalam piksel dunia (32 per unit), lalu digambar K kali lebih rapat. 30 fps, warna dikunci ke palet game.
 Jalankan: python3 buat_vfx.py <folder keluaran> [nama efek ...]
 Tanpa nama, semua efek dibuat ulang. Hanya butuh numpy, misalnya Python bawaan Blender.
 Setiap efek menjadi satu sheet mendatar. vfx.json menyimpan ukuran sel, pivot, fps, dan loop."""
@@ -13,6 +14,7 @@ SOOT = [H("3A3440"), H("4F4255"), H("6E6075")]
 STONE = [H("3A4250"), H("55616F"), H("8C9AAA")]
 COLD = [H("3A4250"), H("6B7A8C"), H("D9DEE3")]                          # putih pucat: hanya serangan musuh
 TAU = math.tau
+K = 2
 
 def save_png(pixels, path):
     h, w = pixels.shape[:2]
@@ -43,23 +45,22 @@ class Noise:
 class Frame:
     def __init__(s, w, h, px, py):
         s.w, s.h, s.px, s.py = w, h, px, py          # pivot dari kiri dan dari bawah
-        s.a = np.zeros((h, w, 4), np.uint8)
-        yy, xx = np.mgrid[0:h, 0:w]
-        s.x = xx + .5 - px; s.y = (h - yy) - .5 - py
+        s.a = np.zeros((h * K, w * K, 4), np.uint8)
+        yy, xx = np.mgrid[0:h * K, 0:w * K]
+        s.x = (xx + .5) / K - px; s.y = h - (yy + .5) / K - py
         s.r = np.hypot(s.x, s.y); s.t = np.arctan2(s.y, s.x)
     def paint(s, val, ramp, cuts):
         """val dibandingkan dengan cuts menaik; setiap tingkat memakai satu warna."""
         for c, col in zip(cuts, ramp):
             s.a[val > c] = (*col, 255)
     def dot(s, x, y, col, size=1):
-        i = int(math.floor(x + s.px)); j = int(math.floor(s.h - (y + s.py)))
-        for a in range(size):
-            for b in range(size):
-                if 0 <= i + a < s.w and 0 <= j + b < s.h: s.a[j + b, i + a] = (*col, 255)
+        i = int(math.floor((x + s.px) * K)); j = int(math.floor((s.h - (y + s.py)) * K)); n = size + 1
+        if i + n <= 0 or j + n <= 0: return
+        s.a[max(j, 0):j + n, max(i, 0):i + n] = (*col, 255)
     def streak(s, x, y, vx, vy, n, cols):
         l = math.hypot(vx, vy) or 1
-        for q in range(n, -1, -1):
-            s.dot(x - vx / l * q, y - vy / l * q, cols[min(len(cols) - 1, q * len(cols) // (n + 1))])
+        for q in np.arange(n, -.1, -.5):
+            s.dot(x - vx / l * q, y - vy / l * q, cols[min(len(cols) - 1, int(q * len(cols) // (n + 1)))])
 
 class Sparks:
     """Percikan: cepat di awal, melambat, jatuh, lalu mendingin."""
@@ -593,16 +594,16 @@ def main():
     if ONLY: meta = json.load(open(f"{OUT}/vfx.json"))["effects"]
     for name, (w, h, px, py, n, fps, loop, layer, note, fn) in FX.items():
         if ONLY and name not in ONLY: continue
-        sheet = np.zeros((h, w * n, 4), np.uint8)
+        sheet = np.zeros((h * K, w * K * n, 4), np.uint8); big = w * K
         for k in range(n):
-            f = Frame(w, h, px, py); fn(f, k, n); sheet[:, k * w:(k + 1) * w] = f.a
-        while n > 1 and (sheet[:, (n - 1) * w:n * w, 3] > 0).sum() < 8: n -= 1
-        sheet = sheet[:, :n * w]
-        rim = [k for k in range(n) for c in [sheet[:, k * w:(k + 1) * w, 3]] if (c[0].sum() + c[:, 0].sum() + c[:, -1].sum()) > 255 * 12]
+            f = Frame(w, h, px, py); fn(f, k, n); sheet[:, k * big:(k + 1) * big] = f.a
+        while n > 1 and (sheet[:, (n - 1) * big:n * big, 3] > 0).sum() < 8 * K * K: n -= 1
+        sheet = sheet[:, :n * big]
+        rim = [k for k in range(n) for c in [sheet[:, k * big:(k + 1) * big, 3]] if (c[0].sum() + c[:, 0].sum() + c[:, -1].sum()) > 255 * 12 * K]
         if rim: print("menyentuh tepi:", name, rim)
         save_png(sheet, f"{OUT}/fx_{name}.png")
-        meta[name] = dict(file=f"fx_{name}.png", cell=[w, h], frames=n, fps=fps, loop=loop, pivotPixels=[px, py],
+        meta[name] = dict(file=f"fx_{name}.png", cell=[w * K, h * K], frames=n, fps=fps, loop=loop, pivotPixels=[px * K, py * K],
                           pivot=[round(px / w, 5), round(py / h, 5)], seconds=round(n / fps, 3), note=note)
-    json.dump(dict(pixelsPerUnit=32, facing="right", effects=meta), open(f"{OUT}/vfx.json", "w"), indent=1, ensure_ascii=False)
+    json.dump(dict(pixelsPerUnit=32 * K, facing="right", effects=meta), open(f"{OUT}/vfx.json", "w"), indent=1, ensure_ascii=False)
     print(len(meta), "efek")
 if __name__ == "__main__": main()

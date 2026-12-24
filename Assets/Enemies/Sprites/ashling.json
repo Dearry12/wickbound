@@ -1,9 +1,9 @@
 {
  "name": "ashling",
- "cellX": 80,
- "cellY": 56,
- "footX": 40,
- "footY": 6,
+ "cellX": 160,
+ "cellY": 112,
+ "footX": 80,
+ "footY": 12,
  "clips": [
   {
    "name": "idle",

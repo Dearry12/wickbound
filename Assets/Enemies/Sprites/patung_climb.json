@@ -1,9 +1,9 @@
 {
  "name": "patung_climb",
- "cellX": 48,
- "cellY": 80,
- "footX": 24,
- "footY": 4,
+ "cellX": 96,
+ "cellY": 160,
+ "footX": 48,
+ "footY": 8,
  "clips": [
   {
    "name": "diam",

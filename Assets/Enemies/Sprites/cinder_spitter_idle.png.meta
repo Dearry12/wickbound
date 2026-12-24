@@ -78,7 +78,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 64
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -101,7 +101,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 4096
+    maxTextureSize: 8192
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -147,8 +147,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 104
-        height: 68
+        width: 208
+        height: 136
       alignment: 9
       pivot: {x: 0.42307693, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -167,10 +167,10 @@ TextureImporter:
       name: cinder_spitter_idle_1
       rect:
         serializedVersion: 2
-        x: 104
+        x: 208
         y: 0
-        width: 104
-        height: 68
+        width: 208
+        height: 136
       alignment: 9
       pivot: {x: 0.42307693, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -189,10 +189,10 @@ TextureImporter:
       name: cinder_spitter_idle_2
       rect:
         serializedVersion: 2
-        x: 208
+        x: 416
         y: 0
-        width: 104
-        height: 68
+        width: 208
+        height: 136
       alignment: 9
       pivot: {x: 0.42307693, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -211,10 +211,10 @@ TextureImporter:
       name: cinder_spitter_idle_3
       rect:
         serializedVersion: 2
-        x: 312
+        x: 624
         y: 0
-        width: 104
-        height: 68
+        width: 208
+        height: 136
       alignment: 9
       pivot: {x: 0.42307693, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -233,10 +233,10 @@ TextureImporter:
       name: cinder_spitter_idle_4
       rect:
         serializedVersion: 2
-        x: 416
+        x: 832
         y: 0
-        width: 104
-        height: 68
+        width: 208
+        height: 136
       alignment: 9
       pivot: {x: 0.42307693, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -255,10 +255,10 @@ TextureImporter:
       name: cinder_spitter_idle_5
       rect:
         serializedVersion: 2
-        x: 520
+        x: 1040
         y: 0
-        width: 104
-        height: 68
+        width: 208
+        height: 136
       alignment: 9
       pivot: {x: 0.42307693, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -277,10 +277,10 @@ TextureImporter:
       name: cinder_spitter_idle_6
       rect:
         serializedVersion: 2
-        x: 624
+        x: 1248
         y: 0
-        width: 104
-        height: 68
+        width: 208
+        height: 136
       alignment: 9
       pivot: {x: 0.42307693, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -299,10 +299,10 @@ TextureImporter:
       name: cinder_spitter_idle_7
       rect:
         serializedVersion: 2
-        x: 728
+        x: 1456
         y: 0
-        width: 104
-        height: 68
+        width: 208
+        height: 136
       alignment: 9
       pivot: {x: 0.42307693, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -321,10 +321,10 @@ TextureImporter:
       name: cinder_spitter_idle_8
       rect:
         serializedVersion: 2
-        x: 832
+        x: 1664
         y: 0
-        width: 104
-        height: 68
+        width: 208
+        height: 136
       alignment: 9
       pivot: {x: 0.42307693, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -343,10 +343,10 @@ TextureImporter:
       name: cinder_spitter_idle_9
       rect:
         serializedVersion: 2
-        x: 936
+        x: 1872
         y: 0
-        width: 104
-        height: 68
+        width: 208
+        height: 136
       alignment: 9
       pivot: {x: 0.42307693, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
