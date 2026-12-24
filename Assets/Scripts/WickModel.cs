@@ -60,6 +60,12 @@ public class WickModel
         Add(tuning.burstGain);
     }
 
+    // Dibayar untuk memakai kemampuan.
+    public void Spend(float amount)
+    {
+        Add(-amount);
+    }
+
     // Dipakai sumber hangat di dunia, seperti suar yang sudah menyala.
     public void Warm(float amount)
     {

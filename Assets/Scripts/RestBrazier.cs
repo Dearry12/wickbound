@@ -9,6 +9,11 @@ public class RestBrazier : MonoBehaviour
     [SerializeField] private float interactRange = 1.8f;
     [SerializeField] private InteractPrompt prompt;
 
+    [Header("Kemampuan yang diajarkan")]
+    [SerializeField] private bool teachesSkill;
+    [SerializeField] private Skill skill;
+    [SerializeField] private KindlerSkills skills;
+
     [Header("Cahaya")]
     [SerializeField] private float litRadius = 6f;
     [SerializeField] private float litIntensity = 1f;
@@ -43,13 +48,21 @@ public class RestBrazier : MonoBehaviour
         if (!PlayerIsNear || !KindlerInput.InteractPressed) return;
 
         isLit = true;
+        Teach();
         target.Rest(target.transform.position);
     }
 
-    // Sudah dinyalakan di permainan sebelumnya.
+    // Sudah dinyalakan di permainan sebelumnya. Kemampuannya ikut kembali, jadi simpanan
+    // cukup mencatat tungkunya, dan simpanan lama tetap berlaku.
     public void RestoreLit()
     {
         isLit = true;
+        Teach();
+    }
+
+    private void Teach()
+    {
+        if (teachesSkill) skills.Unlock(skill);
     }
 
     private void SetFire(float progress)

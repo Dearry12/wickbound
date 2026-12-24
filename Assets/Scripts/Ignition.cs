@@ -67,6 +67,26 @@ public class Ignition : MonoBehaviour
         }
     }
 
+    // Untuk Wildfire: semua bara ini meledak berurutan, tanpa menambah Wick.
+    public void ExplodeAll(List<Ember> embers)
+    {
+        StartCoroutine(ExplodeInTurn(embers));
+    }
+
+    private IEnumerator ExplodeInTurn(List<Ember> embers)
+    {
+        foreach (Ember ember in embers)
+        {
+            yield return new WaitForSeconds(tuning.chainDelay);
+            if (ember == null) continue; // Sudah padam sendiri.
+
+            Vector2 center = ember.transform.position;
+            ember.Extinguish();
+            HitAround(center, tuning.chainDamage, center.x >= transform.position.x ? 1f : -1f, null);
+            ChainExploded?.Invoke(center);
+        }
+    }
+
     private void HitAround(Vector2 center, int damage, float direction, IStrikeTarget except)
     {
         foreach (Collider2D hit in Physics2D.OverlapCircleAll(center, tuning.splashRadius, enemyLayer))

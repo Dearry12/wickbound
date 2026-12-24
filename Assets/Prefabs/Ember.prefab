@@ -174,7 +174,7 @@ MonoBehaviour:
   - {fileID: -173910079962452034, guid: f60c698efc18946bb97705201b9a8689, type: 3}
   - {fileID: -159863206324731047, guid: f60c698efc18946bb97705201b9a8689, type: 3}
   frameTime: 0.09
-  groundReach: 1
+  groundReach: 1.5
   groundLayer:
     serializedVersion: 2
     m_Bits: 64

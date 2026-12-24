@@ -189,7 +189,7 @@ def key(c, x, w, text):
     write(c, x + (w - width) // 2, 3, text, INK)
 
 
-for name, text, w in (("e", "E", 15), ("j", "J", 15), ("k", "K", 15), ("spasi", "SPASI", 37)):
+for name, text, w in (("e", "E", 15), ("j", "J", 15), ("k", "K", 15), ("l", "L", 15), ("i", "I", 15), ("r1", "R1", 19), ("r2", "R2", 19), ("spasi", "SPASI", 37)):
     c = Canvas(w, 16)
     key(c, 0, w, text)
     c.save(UI / f"tombol_{name}.png")
@@ -218,7 +218,8 @@ for x, step in ((0, 1), (24, -1)):
 c.save(UI / "stik_kiri.png")
 
 LABELS = (("nyalakan", "NYALAKAN"), ("istirahat", "ISTIRAHAT"), ("gerak", "GERAK"), ("lompat", "LOMPAT"), ("dash", "DASH"), ("strike", "STRIKE"),
-          ("dash_jelaga", "DASH DARI DEKAT JELAGA"), ("strike_bara", "STRIKE SELAGI BARA MENYALA"))
+          ("dash_jelaga", "DASH DARI DEKAT JELAGA"), ("strike_bara", "STRIKE SELAGI BARA MENYALA"),
+          ("ember_throw", "EMBER THROW: LEMPAR BARA"), ("wildfire", "WILDFIRE: BAKAR SEMUA WICK"))
 for name, text in LABELS:
     width = write(Canvas(1, 1), 0, 0, text, TEXT)
     c = Canvas(width + 1, 9)
@@ -227,6 +228,16 @@ for name, text in LABELS:
             write(c, dx, dy, text, INK)
     write(c, 1, 1, text, TEXT)
     c.save(UI / f"petunjuk_{name}.png")
+
+# ---------- Ikon kemampuan di HUD ----------
+SKILL = {"o": INK, "d": DEEP, "e": EMBER, "g": GOLD, "c": CORE}
+ICONS = {
+    "ember_throw": ["................", "...........oo...", "..........odo...", ".........odeo...", "........odeedo..", "........oeegeo..", ".......odegggeo.", ".o.....oeggcgeo.", "oeo.o..oegccgeo.", ".o.oeo.oegccgeo.", "..o.o...oegcgo..", ".oeo.....oooo...", "..o.............", "................"],
+    "wildfire": ["................", ".......oo.......", "......odo.......", "......oedo..o...", "..o..odeedoodo..", ".odo.oeegeodeo..", ".oedooegggeeedo.", "odeedeeggggegeo.", "oegeeegccggeggeo", "oeggeggcccgggceo", "oegcgcccccgccgeo", ".oegcccccccccgo.", "..oegggcccgggo..", "...oooooooooo..."]}
+for name, rows in ICONS.items():
+    c = Canvas(16, 14)
+    c.art(0, 0, rows, SKILL)
+    c.save(UI / f"ikon_{name}.png")
 
 # ---------- Teks ukiran: warna batu, bukan putih (bahaya) dan bukan jingga (api) ----------
 CARVED = "95A2B1"

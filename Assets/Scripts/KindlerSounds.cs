@@ -24,6 +24,12 @@ public class KindlerSounds : MonoBehaviour
     [SerializeField] private Sound chainBurst;
     [SerializeField] private Sound flashDash;
 
+    [Header("Kemampuan")]
+    [SerializeField] private Sound emberThrow;
+    [SerializeField] private Sound emberLand;
+    [SerializeField] private Sound wildfire;
+    [SerializeField] private Sound skillFailed;
+
     [Header("Nyawa")]
     [SerializeField] private Sound hurt;
     [SerializeField] private Sound death;
@@ -35,6 +41,7 @@ public class KindlerSounds : MonoBehaviour
     private KindlerHealth health;
     private Ignition ignition;
     private KindlerPlunge plunge;
+    private KindlerSkills skills;
 
     private void Awake()
     {
@@ -43,6 +50,7 @@ public class KindlerSounds : MonoBehaviour
         health = GetComponent<KindlerHealth>();
         ignition = GetComponent<Ignition>();
         plunge = GetComponent<KindlerPlunge>();
+        skills = GetComponent<KindlerSkills>();
     }
 
     private void OnEnable()
@@ -58,6 +66,9 @@ public class KindlerSounds : MonoBehaviour
         plunge.EmberHopped += OnEmberHopped;
         ignition.ChainExploded += OnChainExploded;
         movement.FlashDashed += OnFlashDashed;
+        skills.Used += OnSkillUsed;
+        skills.Failed += OnSkillFailed;
+        skills.EmberLanded += OnEmberLanded;
         health.Hurt += OnHurt;
         health.Died += OnDied;
         health.Respawned += OnRespawned;
@@ -77,6 +88,9 @@ public class KindlerSounds : MonoBehaviour
         plunge.EmberHopped -= OnEmberHopped;
         ignition.ChainExploded -= OnChainExploded;
         movement.FlashDashed -= OnFlashDashed;
+        skills.Used -= OnSkillUsed;
+        skills.Failed -= OnSkillFailed;
+        skills.EmberLanded -= OnEmberLanded;
         health.Hurt -= OnHurt;
         health.Died -= OnDied;
         health.Respawned -= OnRespawned;
@@ -100,6 +114,10 @@ public class KindlerSounds : MonoBehaviour
     private void OnEmberHopped(Vector2 position) => AudioManager.Play(emberHop);
     private void OnChainExploded(Vector2 position) => AudioManager.Play(chainBurst);
     private void OnFlashDashed() => AudioManager.Play(flashDash);
+
+    private void OnSkillUsed(Skill skill) => AudioManager.Play(skill == Skill.EmberThrow ? emberThrow : wildfire);
+    private void OnSkillFailed(Skill skill) => AudioManager.Play(skillFailed);
+    private void OnEmberLanded() => AudioManager.Play(emberLand);
 
     private void OnHurt() => AudioManager.Play(hurt);
     private void OnDied() => AudioManager.Play(death);

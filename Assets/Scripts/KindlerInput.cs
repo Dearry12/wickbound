@@ -23,7 +23,8 @@ public static class KindlerInput
             var gamepad = Gamepad.current;
             if (gamepad == null) usingGamepad = false;
             else if (gamepad.leftStick.ReadValue().magnitude > StickDeadZone || gamepad.dpad.IsPressed() ||
-                gamepad.buttonSouth.isPressed || gamepad.buttonEast.isPressed || gamepad.buttonWest.isPressed || gamepad.buttonNorth.isPressed) usingGamepad = true;
+                gamepad.buttonSouth.isPressed || gamepad.buttonEast.isPressed || gamepad.buttonWest.isPressed || gamepad.buttonNorth.isPressed ||
+                gamepad.rightShoulder.isPressed || gamepad.rightTrigger.isPressed) usingGamepad = true;
 
             return usingGamepad;
         }
@@ -86,6 +87,14 @@ public static class KindlerInput
     public static bool StrikeHeld => !IsBlocked && (
         (Keyboard.current != null && Keyboard.current.jKey.isPressed) ||
         (Gamepad.current != null && Gamepad.current.buttonWest.isPressed));
+
+    public static bool ThrowPressed => !IsBlocked && (
+        (Keyboard.current != null && Keyboard.current.lKey.wasPressedThisFrame) ||
+        (Gamepad.current != null && Gamepad.current.rightShoulder.wasPressedThisFrame));
+
+    public static bool WildfirePressed => !IsBlocked && (
+        (Keyboard.current != null && Keyboard.current.iKey.wasPressedThisFrame) ||
+        (Gamepad.current != null && Gamepad.current.rightTrigger.wasPressedThisFrame));
 
     // Tidak ikut diblokir, karena dipakai juga untuk menutup menu pause.
     public static bool PausePressed =>

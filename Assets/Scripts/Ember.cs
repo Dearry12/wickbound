@@ -18,13 +18,17 @@ public class Ember : MonoBehaviour
     [SerializeField] private Sprite[] small;
     [SerializeField] private Sprite[] hot;
     [SerializeField] private float frameTime = 0.09f;
-    [SerializeField] private float groundReach = 1f;
+    [SerializeField] private float groundReach = 1.5f;
     [SerializeField] private LayerMask groundLayer;
 
     // Bara putih panas dari Flash Dash: meledak lebih kuat dan bertahan lebih lama.
     public bool IsHot { get; private set; }
 
     private float age;
+
+    // Musuh tempat bara ini menempel, atau null.
+    private Enemy carrier;
+    private Vector3 carrierOffset;
 
     // Sisa umur bara yang paling baru: 1 baru muncul, 0 tidak ada bara. Didengarkan oleh suara.
     public static float Glow
@@ -40,9 +44,33 @@ public class Ember : MonoBehaviour
     // Bara lahir setinggi badan Kindler. Apinya digambar di lantai kalau lantainya dekat.
     private void Start()
     {
+        if (carrier == null) DropFlame();
+        ShowFlame();
+    }
+
+    private void DropFlame()
+    {
         RaycastHit2D ground = Physics2D.Raycast(transform.position, Vector2.down, groundReach, groundLayer);
         if (ground) flame.transform.position = ground.point;
-        ShowFlame();
+    }
+
+    // Dari Ember Throw: ikut bergerak bersama musuhnya sampai musuh itu kalah.
+    public void StickTo(Enemy enemy)
+    {
+        carrier = enemy;
+        carrierOffset = transform.position - enemy.transform.position;
+    }
+
+    private void FollowCarrier()
+    {
+        if (!carrier.IsDefeated)
+        {
+            transform.position = carrier.transform.position + carrierOffset;
+            return;
+        }
+
+        carrier = null;
+        DropFlame();
     }
 
     private void OnEnable()
@@ -66,6 +94,7 @@ public class Ember : MonoBehaviour
             return;
         }
 
+        if (carrier != null) FollowCarrier();
         ShowFlame();
     }
 
@@ -109,6 +138,19 @@ public class Ember : MonoBehaviour
             bool isClose = Vector2.Distance(position, ember.transform.position) <= radius;
             if (isClose && !result.Contains(ember)) result.Add(ember);
         }
+    }
+
+    // Semua bara yang terlihat di layar, dari yang tertua.
+    public static List<Ember> CollectVisible(Camera view)
+    {
+        var result = new List<Ember>();
+        foreach (Ember ember in active)
+        {
+            Vector3 point = view.WorldToViewportPoint(ember.transform.position);
+            if (point.x >= 0f && point.x <= 1f && point.y >= 0f && point.y <= 1f) result.Add(ember);
+        }
+
+        return result;
     }
 
     // Bara terdekat dari badan setinggi apa pun. Jarak diukur dari garis tengah badan,

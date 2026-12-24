@@ -48,4 +48,19 @@ public class CombatTuning : ScriptableObject
     [Header("Ember Hop: Plunge Strike ke bara")]
     public float emberHopReach = 0.9f;
     public float emberHopHeight = 4f;
+
+    [Header("Ember Throw: melempar bara")]
+    public float throwCost = 20f;
+    public float throwCooldown = 1f; // lebih pendek dari ini, The Snuffer kalah terlalu cepat
+    public float throwDistance = 5f;
+    public float throwSpeed = 12f;
+    public float throwLift = 6.1f;
+    public float throwGravity = 37f;
+
+    [Header("Wildfire: membakar seluruh Wick")]
+    public float wildfireMinWick = 70f;
+    public int wildfireDamage = 2;
+    public float wildfireKnockback = 3f;
+    public float wildfireReach = 6f;   // ke setiap sisi
+    public float wildfireHeight = 2.2f; // lebih rendah dari satu anak tangga
 }

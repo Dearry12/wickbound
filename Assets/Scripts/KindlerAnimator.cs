@@ -28,6 +28,7 @@ public class KindlerAnimator : MonoBehaviour
     private KindlerMovement movement;
     private KindlerHealth health;
     private KindlerStrike strike;
+    private KindlerSkills skills;
     private float poseTimer;
 
     // Dibaca kepala, mata, api, dan syal.
@@ -39,6 +40,7 @@ public class KindlerAnimator : MonoBehaviour
         movement = GetComponentInParent<KindlerMovement>();
         health = GetComponentInParent<KindlerHealth>();
         strike = GetComponentInParent<KindlerStrike>();
+        skills = GetComponentInParent<KindlerSkills>();
     }
 
     private void OnEnable()
@@ -47,6 +49,7 @@ public class KindlerAnimator : MonoBehaviour
         health.Died += OnDied;
         health.Respawned += OnRespawned;
         strike.Struck += OnStruck;
+        skills.Used += OnSkillUsed;
     }
 
     private void OnDisable()
@@ -55,6 +58,7 @@ public class KindlerAnimator : MonoBehaviour
         health.Died -= OnDied;
         health.Respawned -= OnRespawned;
         strike.Struck -= OnStruck;
+        skills.Used -= OnSkillUsed;
     }
 
     private void Update()
@@ -113,6 +117,13 @@ public class KindlerAnimator : MonoBehaviour
         int slash = strike.IsUpward ? 2 : strike.ComboStep + 1; // tebasan kedua mengayun naik
         Play(KindlerPose.Strike, "Kindler_Strike" + slash, start);
         poseTimer = strikeTime - start;
+    }
+
+    // Belum ada pose khusus: melempar memakai tebasan kedua, Wildfire memakai yang ketiga.
+    private void OnSkillUsed(Skill skill)
+    {
+        Play(KindlerPose.Strike, skill == Skill.EmberThrow ? "Kindler_Strike2" : "Kindler_Strike3", strikeWindup);
+        poseTimer = strikeTime - strikeWindup;
     }
 
     // Diputar ulang di titik yang sama setiap frame, jadi terlihat diam.

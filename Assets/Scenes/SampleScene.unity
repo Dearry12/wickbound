@@ -434,6 +434,7 @@ RectTransform:
   m_Children:
   - {fileID: 45784087}
   - {fileID: 538096986}
+  - {fileID: 1303987213}
   - {fileID: 72560409}
   - {fileID: 822438887}
   - {fileID: 1869300095}
@@ -3123,6 +3124,82 @@ MonoBehaviour:
     loopFrom: -1
     sortingOrder: 8
     useRealTime: 0
+--- !u!1 &396338636
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 396338637}
+  - component: {fileID: 396338639}
+  - component: {fileID: 396338638}
+  m_Layer: 5
+  m_Name: wildfire
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &396338637
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 396338636}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1303987213}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: 0}
+  m_SizeDelta: {x: 16, y: 14}
+  m_Pivot: {x: 0, y: 1}
+--- !u!114 &396338638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 396338636}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 741354996f7cd48809c56f626c62e289, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &396338639
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 396338636}
+  m_CullTransparentMesh: 1
 --- !u!1 &413277417
 GameObject:
   m_ObjectHideFlags: 0
@@ -7434,6 +7511,7 @@ GameObject:
   - component: {fileID: 563684431}
   - component: {fileID: 563684433}
   - component: {fileID: 563684432}
+  - component: {fileID: 563684434}
   m_Layer: 7
   m_Name: Kindler
   m_TagString: Untagged
@@ -7830,6 +7908,40 @@ MonoBehaviour:
     minInterval: 0.1
     duck: 0.7
     staysClear: 0
+  emberThrow:
+    clips:
+    - {fileID: 8300000, guid: 24ce659b3e69d4e3198f424ff627bf72, type: 3}
+    - {fileID: 8300000, guid: 48b8ec31edf0e47759e796a357a69ab8, type: 3}
+    - {fileID: 8300000, guid: 0e2cac99de2ef4a2eb1bab8dade050c5, type: 3}
+    volume: 0.5
+    pitchVariation: 0.08
+    minInterval: 0.05
+    duck: 0
+    staysClear: 0
+  emberLand:
+    clips:
+    - {fileID: 8300000, guid: 5ed3409254b4543e3ab9efc0de97c788, type: 3}
+    volume: 0.35
+    pitchVariation: 0.06
+    minInterval: 0.05
+    duck: 0
+    staysClear: 0
+  wildfire:
+    clips:
+    - {fileID: 8300000, guid: 837f5fc0b8108455a924c5ece68eac1c, type: 3}
+    volume: 1
+    pitchVariation: 0.03
+    minInterval: 0.2
+    duck: 1
+    staysClear: 0
+  skillFailed:
+    clips:
+    - {fileID: 8300000, guid: d10a0b229465e41b5b9a2df68e579879, type: 3}
+    volume: 0.25
+    pitchVariation: 0.04
+    minInterval: 0.2
+    duck: 0
+    staysClear: 0
   hurt:
     clips:
     - {fileID: 8300000, guid: 4cb5d670ae4624e6f967a3a8d5c06520, type: 3}
@@ -7896,6 +8008,26 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 256
+--- !u!114 &563684434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 563684422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95e8daa6feec84cbab488bab094af540, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KindlerSkills
+  tuning: {fileID: 11400000, guid: b5ef43bfad73c46c5a694382514df234, type: 2}
+  emberPrefab: {fileID: 4958769764181337324, guid: 6cc747da667df403fad9f3b6c868691f, type: 3}
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!1 &616091848
 GameObject:
   m_ObjectHideFlags: 0
@@ -9138,6 +9270,9 @@ MonoBehaviour:
   target: {fileID: 563684429}
   interactRange: 1.8
   prompt: {fileID: 1130437192}
+  teachesSkill: 0
+  skill: 0
+  skills: {fileID: 0}
   litRadius: 6
   litIntensity: 1
   lightUpTime: 0.5
@@ -18806,6 +18941,65 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
   m_Asset: {fileID: 430801994}
   m_ActionId: 3c7022bf-7922-4f7c-a998-c437916075ad
+--- !u!1 &1303987212
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1303987213}
+  - component: {fileID: 1303987214}
+  m_Layer: 5
+  m_Name: Skills
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1303987213
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1303987212}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1679780238}
+  - {fileID: 396338637}
+  m_Father: {fileID: 90241651}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 12, y: -44}
+  m_SizeDelta: {x: 36, y: 14}
+  m_Pivot: {x: 0, y: 1}
+--- !u!114 &1303987214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1303987212}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b21cb8446042946c08af7ffc991cadd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HudSkills
+  target: {fileID: 563684434}
+  slots:
+  - skill: 0
+    icon: {fileID: 1679780239}
+  - skill: 1
+    icon: {fileID: 396338638}
+  dimAlpha: 0.3
+  shakeTime: 0.25
 --- !u!1 &1330893490
 GameObject:
   m_ObjectHideFlags: 0
@@ -23843,6 +24037,82 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &1679780237
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1679780238}
+  - component: {fileID: 1679780240}
+  - component: {fileID: 1679780239}
+  m_Layer: 5
+  m_Name: ember_throw
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1679780238
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1679780237}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1303987213}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 16, y: 14}
+  m_Pivot: {x: 0, y: 1}
+--- !u!114 &1679780239
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1679780237}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 5adf62ba01c2f4892b95c575fb108a2a, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1679780240
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1679780237}
+  m_CullTransparentMesh: 1
 --- !u!1 &1690314325
 GameObject:
   m_ObjectHideFlags: 0
@@ -23968,6 +24238,9 @@ MonoBehaviour:
   target: {fileID: 563684429}
   interactRange: 1.8
   prompt: {fileID: 322332298}
+  teachesSkill: 0
+  skill: 0
+  skills: {fileID: 0}
   litRadius: 6
   litIntensity: 1
   lightUpTime: 0.5

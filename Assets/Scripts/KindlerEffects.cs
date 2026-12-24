@@ -27,6 +27,7 @@ public class KindlerEffects : MonoBehaviour
     private KindlerStrike strike;
     private Ignition ignition;
     private KindlerPlunge plunge;
+    private KindlerSkills skills;
     private KindlerWickVisual wickVisual;
     private Collider2D playerBody;
 
@@ -41,6 +42,7 @@ public class KindlerEffects : MonoBehaviour
         strike = player.GetComponent<KindlerStrike>();
         ignition = player.GetComponent<Ignition>();
         plunge = player.GetComponent<KindlerPlunge>();
+        skills = player.GetComponent<KindlerSkills>();
         wickVisual = player.GetComponentInChildren<KindlerWickVisual>();
         playerBody = player.GetComponent<Collider2D>();
     }
@@ -53,6 +55,7 @@ public class KindlerEffects : MonoBehaviour
         ignition.ChainExploded += OnChainExploded;
         plunge.Bounced += OnBounced;
         plunge.EmberHopped += OnEmberHopped;
+        skills.WildfireLit += OnWildfireLit;
         player.FlashDashed += OnFlashDashed;
         player.Landed += OnLanded;
         player.Dashed += OnDashed;
@@ -67,6 +70,7 @@ public class KindlerEffects : MonoBehaviour
         ignition.ChainExploded -= OnChainExploded;
         plunge.Bounced -= OnBounced;
         plunge.EmberHopped -= OnEmberHopped;
+        skills.WildfireLit -= OnWildfireLit;
         player.FlashDashed -= OnFlashDashed;
         player.Landed -= OnLanded;
         player.Dashed -= OnDashed;
@@ -132,6 +136,11 @@ public class KindlerEffects : MonoBehaviour
     {
         RaycastHit2D ground = Physics2D.Raycast(position, Vector2.down, groundReach, groundLayer);
         EffectPlayer.Play("ember_hop", ground ? ground.point : position);
+    }
+
+    private void OnWildfireLit(Vector2 floor)
+    {
+        EffectPlayer.Play("wildfire", floor);
     }
 
     // Dash ke atas memutar gambar yang sama.

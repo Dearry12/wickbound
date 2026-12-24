@@ -5,7 +5,7 @@ using UnityEngine;
 // setelah pemain melakukannya, dan tidak pernah menghentikan permainan.
 public class ControlHint : MonoBehaviour
 {
-    private enum Lesson { Move, Jump, Dash, Strike, BreakKnot }
+    private enum Lesson { Move, Jump, Dash, Strike, BreakKnot, EmberThrow, Wildfire }
 
     // Satu baris petunjuk: ikonnya mengikuti alat yang terakhir dipakai.
     [Serializable]
@@ -20,6 +20,7 @@ public class ControlHint : MonoBehaviour
     [SerializeField] private KindlerMovement player;
     [SerializeField] private KindlerStrike strike;
     [SerializeField] private SootKnot knot; // Hanya untuk BreakKnot
+    [SerializeField] private KindlerSkills skills; // Hanya untuk EmberThrow dan Wildfire
 
     // Petunjuk terlihat selama Kindler berada di kotak ini.
     [SerializeField] private Vector2 areaCenter;
@@ -31,11 +32,15 @@ public class ControlHint : MonoBehaviour
 
     private bool isLearned;
 
+    private bool TeachesSkill => lesson == Lesson.EmberThrow || lesson == Lesson.Wildfire;
+    private Skill TaughtSkill => lesson == Lesson.EmberThrow ? Skill.EmberThrow : Skill.Wildfire;
+
     private void Start()
     {
         if (lesson == Lesson.Jump) player.Jumped += Learn;
         if (lesson == Lesson.Dash) player.Dashed += Learn;
         if (lesson == Lesson.Strike) strike.Struck += OnStruck;
+        if (TeachesSkill) skills.Used += OnSkillUsed;
     }
 
     private void OnDestroy()
@@ -43,6 +48,7 @@ public class ControlHint : MonoBehaviour
         player.Jumped -= Learn;
         player.Dashed -= Learn;
         strike.Struck -= OnStruck;
+        if (TeachesSkill) skills.Used -= OnSkillUsed;
     }
 
     private void Update()
@@ -50,7 +56,9 @@ public class ControlHint : MonoBehaviour
         if (lesson == Lesson.Move && Mathf.Abs(player.Velocity.x) > 1f) Learn();
         if (lesson == Lesson.BreakKnot && knot.IsBroken) Learn();
 
-        sprites.Fade(!isLearned && PlayerIsInside());
+        // Petunjuk kemampuan baru muncul setelah kemampuannya didapat.
+        bool isAvailable = !TeachesSkill || skills.Has(TaughtSkill);
+        sprites.Fade(!isLearned && isAvailable && PlayerIsInside());
         if (!sprites.IsVisible) return;
 
         foreach (Row row in rows)
@@ -67,6 +75,11 @@ public class ControlHint : MonoBehaviour
     private void OnStruck(bool hitSomething)
     {
         Learn();
+    }
+
+    private void OnSkillUsed(Skill skill)
+    {
+        if (skill == TaughtSkill) Learn();
     }
 
     private bool PlayerIsInside()
