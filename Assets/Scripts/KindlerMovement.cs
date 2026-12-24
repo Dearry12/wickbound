@@ -24,6 +24,7 @@ public class KindlerMovement : MonoBehaviour
     [SerializeField] private float dashBuffer = 0.10f;
     [SerializeField] private float fadingDashMultiplier = 0.75f;
     [SerializeField] private Ember emberPrefab;
+    [SerializeField] private CombatTuning combat;
 
     // Timer dianggap habis di bawah angka ini, supaya pembulatan float
     // tidak menambah satu langkah Dash.
@@ -36,6 +37,7 @@ public class KindlerMovement : MonoBehaviour
     public event Action Jumped;
     public event Action Landed;
     public event Action Dashed;
+    public event Action FlashDashed; // setelah Dashed, kalau Dash-nya tepat waktu
 
     private Rigidbody2D body;
     private BoxCollider2D box;
@@ -58,12 +60,15 @@ public class KindlerMovement : MonoBehaviour
     private float dashCooldownTimer;
     private Vector2 dashVelocity;
     private float knockbackTimer;
+    private float plungeSpeed;
+    private float plungeControl;
     private float fallSpeed;
 
     // Dibaca oleh script lain, hanya bisa diubah dari sini.
     public float Facing => facing;
     public bool IsDashing => isDashing;
     public bool IsGrounded { get; private set; }
+    public bool IsPlunging { get; private set; }
     public Vector2 Velocity => body.linearVelocity;
 
     private void Awake()
@@ -132,6 +137,13 @@ public class KindlerMovement : MonoBehaviour
             velocity.y = 0f; // Dash ke atas berhenti tepat di jaraknya.
         }
 
+        if (IsPlunging && !IsGrounded)
+        {
+            body.linearVelocity = new Vector2(moveInput * runSpeed * plungeControl, -plungeSpeed);
+            return;
+        }
+
+        IsPlunging = false;
         velocity.x = moveInput * runSpeed;
         velocity.y = ApplyJump(velocity.y);
 
@@ -143,14 +155,41 @@ public class KindlerMovement : MonoBehaviour
     {
         isDashing = false;
         isJumping = false;
+        IsPlunging = false;
         knockbackTimer = duration;
         body.linearVelocity = velocity;
+    }
+
+    // Menghunjam lurus ke bawah sampai menapak, memantul, Dash, atau terkena serangan.
+    public void Plunge(float speed, float control)
+    {
+        plungeSpeed = speed;
+        plungeControl = control;
+        isJumping = false;
+        IsPlunging = true;
+    }
+
+    // Terlontar ke atas setinggi height unit, dan Dash udara kembali.
+    public void Bounce(float height)
+    {
+        IsPlunging = false;
+        isJumping = false;
+        fallSpeed = 0f;
+        body.gravityScale = gravityScale;
+        body.linearVelocity = new Vector2(body.linearVelocity.x, SpeedForHeight(height));
+        RestoreDash();
+    }
+
+    public void RestoreDash()
+    {
+        canDash = true;
     }
 
     public void Teleport(Vector2 position)
     {
         isDashing = false;
         isJumping = false;
+        IsPlunging = false;
         knockbackTimer = 0f;
         fallSpeed = 0f;
         body.position = position;
@@ -166,10 +205,13 @@ public class KindlerMovement : MonoBehaviour
 
         // Dash lebih pendek saat api hampir padam.
         if (wick.Model.State == WickState.Fading) dashVelocity *= fadingDashMultiplier;
-        bool leavesEmber = wick.Model.SpendDash();
+
+        bool isFlash = Enemy.AnyThreatens(box.bounds, combat.flashWindow);
+        bool leavesEmber = wick.Model.SpendDash(isFlash);
 
         isDashing = true;
         isJumping = false;
+        IsPlunging = false;
         canDash = false;
         dashBufferTimer = 0f;
         dashTimer = dashDuration;
@@ -177,7 +219,16 @@ public class KindlerMovement : MonoBehaviour
         Dashed?.Invoke();
 
         // Bara tertinggal di titik awal, bukan di titik akhir.
-        if (leavesEmber && emberPrefab != null) Instantiate(emberPrefab, body.position, Quaternion.identity);
+        if (leavesEmber && emberPrefab != null)
+        {
+            Ember ember = Instantiate(emberPrefab, body.position, Quaternion.identity);
+            if (isFlash) ember.MakeHot(combat.hotEmberLifetime);
+        }
+
+        if (!isFlash) return;
+
+        if (CombatFeel.Instance != null) CombatFeel.Instance.PlayFlash(combat.flashSlowScale, combat.flashSlowTime);
+        FlashDashed?.Invoke();
     }
 
     private float ApplyJump(float velocityY)
@@ -189,8 +240,7 @@ public class KindlerMovement : MonoBehaviour
             isJumping = true;
             Jumped?.Invoke();
 
-            float gravity = Mathf.Abs(Physics2D.gravity.y) * gravityScale;
-            return Mathf.Sqrt(2f * gravity * jumpHeight);
+            return SpeedForHeight(jumpHeight);
         }
 
         if (isJumping && velocityY <= 0f)
@@ -204,6 +254,12 @@ public class KindlerMovement : MonoBehaviour
         }
 
         return velocityY;
+    }
+
+    private float SpeedForHeight(float height)
+    {
+        float gravity = Mathf.Abs(Physics2D.gravity.y) * gravityScale;
+        return Mathf.Sqrt(2f * gravity * height);
     }
 
     // Mengingat kecepatan jatuh tertinggi di udara, lalu mengumumkannya sekali saat menapak.

@@ -32,6 +32,9 @@ public class Snuffer : Enemy
     [Header("Setelah kalah")]
     [SerializeField] private GameObject[] removeOnDefeat;
 
+    // Seberapa tinggi tudung di atas Kindler yang sedang berada di atas kepalanya.
+    private const float HighSlamGap = 2.5f;
+
     private static readonly Color BodyColor = new Color(0.30f, 0.27f, 0.25f);
     private static readonly Color HoodColor = new Color(0.20f, 0.19f, 0.18f);
     private static readonly Color WarningColor = new Color(0.85f, 0.87f, 0.89f);
@@ -43,6 +46,8 @@ public class Snuffer : Enemy
     private bool awake;
     private bool targetLocked;
     private float lockedX;
+    private float slamHeight;
+    private bool slamsFromHigh;
     private float sweepDirection;
     private Vector2 hoodFrom;
     private Vector2 hoodTo;
@@ -57,6 +62,8 @@ public class Snuffer : Enemy
     protected override bool StaysDefeated => true;
 
     private float GroundY => BodyBounds.min.y;
+    // Kindler yang memantul di atas kepalanya juga harus bisa dihantam.
+    private bool TargetIsOverhead => TargetPosition.y > BodyBounds.max.y;
     private float HoodHalfHeight => hood.bounds.extents.y;
     private Vector2 HoodRest => new Vector2(body.position.x, BodyBounds.max.y + HoodHalfHeight);
 
@@ -97,6 +104,7 @@ public class Snuffer : Enemy
 
             case State.Slam:
                 PlaceHood(Vector2.Lerp(hoodFrom, hoodTo, Progress));
+                if (slamsFromHigh) HitPlayerInArea(hood.bounds.center, hood.bounds.size, Mathf.Sign(TargetPosition.x - hoodTo.x));
                 if (stateTimer <= 0f) Impact();
                 break;
 
@@ -162,6 +170,13 @@ public class Snuffer : Enemy
         SetHorizontalSpeed(0f);
 
         // Tudung mengikuti pemain di udara, lalu berhenti saat menjadi putih.
+        if (!targetLocked)
+        {
+            slamsFromHigh = TargetIsOverhead;
+            slamHeight = GroundY + hoodLift;
+            if (slamsFromHigh) slamHeight = Mathf.Max(slamHeight, TargetPosition.y + HighSlamGap);
+        }
+
         if (!targetLocked && stateTimer <= signalTime)
         {
             targetLocked = true;
@@ -169,7 +184,7 @@ public class Snuffer : Enemy
         }
 
         float x = targetLocked ? lockedX : TargetPosition.x;
-        Vector2 above = new Vector2(x, GroundY + hoodLift);
+        Vector2 above = new Vector2(x, slamHeight);
         PlaceHood(Vector2.Lerp(hood.transform.position, above, 0.2f));
 
         if (stateTimer > 0f) return;
@@ -228,6 +243,38 @@ public class Snuffer : Enemy
 
         if (next == State.SlamWindup || next == State.SweepWindup) AnnounceTelegraph();
         if (next == State.Sweep) AnnounceAttack();
+    }
+
+    protected override bool Threatens(Bounds player, float seconds)
+    {
+        Bounds attack = hood.bounds;
+
+        switch (state)
+        {
+            // Hantaman hanya mengenai di tempat tudung jatuh, di akhir gerakannya.
+            case State.SlamWindup:
+                if (!targetLocked) return false;
+                if (slamsFromHigh) return stateTimer <= seconds && Sweeps(attack, Vector2.down * (slamHeight - GroundY), player);
+                if (stateTimer + slamTime > seconds) return false;
+                attack.center = new Vector2(lockedX, GroundY + HoodHalfHeight);
+                return Sweeps(attack, Vector2.zero, player);
+
+            case State.Slam:
+                if (stateTimer > seconds) return false;
+                if (slamsFromHigh) return Sweeps(attack, hoodTo - (Vector2)attack.center, player);
+                attack.center = hoodTo;
+                return Sweeps(attack, Vector2.zero, player);
+
+            case State.SweepWindup:
+                if (!targetLocked || stateTimer > seconds) return false;
+                return Sweeps(attack, Vector2.right * (sweepDirection * sweepLength * (seconds - stateTimer) / sweepTime), player);
+
+            case State.Sweep:
+                return Sweeps(attack, Vector2.right * (sweepDirection * sweepLength * Mathf.Min(seconds, stateTimer) / sweepTime), player);
+
+            default:
+                return false;
+        }
     }
 
     protected override void OnBurst()

@@ -24,8 +24,11 @@ public class KindlerEffects : MonoBehaviour
     [SerializeField] private int landingDustCount = 6;
     [SerializeField] private int dashDustCount = 4;
     [SerializeField] private int smokeCount = 3;
+    [SerializeField] private int chargeSparkCount = 5;
 
     private KindlerStrike strike;
+    private Ignition ignition;
+    private KindlerPlunge plunge;
     private KindlerWickVisual wickVisual;
     private Collider2D playerBody;
 
@@ -34,6 +37,8 @@ public class KindlerEffects : MonoBehaviour
     private void Awake()
     {
         strike = player.GetComponent<KindlerStrike>();
+        ignition = player.GetComponent<Ignition>();
+        plunge = player.GetComponent<KindlerPlunge>();
         wickVisual = player.GetComponentInChildren<KindlerWickVisual>();
         playerBody = player.GetComponent<Collider2D>();
     }
@@ -41,6 +46,11 @@ public class KindlerEffects : MonoBehaviour
     private void OnEnable()
     {
         strike.Hit += OnHit;
+        strike.Charged += OnCharged;
+        ignition.ChainExploded += OnExploded;
+        plunge.Bounced += OnBounced;
+        plunge.EmberHopped += OnExploded;
+        player.FlashDashed += OnFlashDashed;
         player.Landed += OnLanded;
         player.Dashed += OnDashed;
         wickVisual.HeadChanged += OnHeadChanged;
@@ -49,6 +59,11 @@ public class KindlerEffects : MonoBehaviour
     private void OnDisable()
     {
         strike.Hit -= OnHit;
+        strike.Charged -= OnCharged;
+        ignition.ChainExploded -= OnExploded;
+        plunge.Bounced -= OnBounced;
+        plunge.EmberHopped -= OnExploded;
+        player.FlashDashed -= OnFlashDashed;
         player.Landed -= OnLanded;
         player.Dashed -= OnDashed;
         wickVisual.HeadChanged -= OnHeadChanged;
@@ -62,9 +77,30 @@ public class KindlerEffects : MonoBehaviour
             return;
         }
 
+        OnExploded(position);
+        Release(burstAsh, position, burstAshCount);
+    }
+
+    private void OnExploded(Vector2 position)
+    {
         Release(burstRing, position, 1);
         Release(burstSparks, position, burstSparkCount, player.Facing);
-        Release(burstAsh, position, burstAshCount);
+    }
+
+    private void OnBounced(Vector2 position)
+    {
+        Release(hitSparks, position, hitSparkCount, player.Facing);
+        Release(landingDust, position, landingDustCount);
+    }
+
+    private void OnCharged()
+    {
+        Release(hitSparks, playerBody.bounds.center, chargeSparkCount, player.Facing);
+    }
+
+    private void OnFlashDashed()
+    {
+        Release(burstRing, playerBody.bounds.center, 1);
     }
 
     private void OnLanded()

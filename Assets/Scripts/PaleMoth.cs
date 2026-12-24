@@ -93,6 +93,15 @@ public class PaleMoth : Enemy
         }
     }
 
+    protected override bool Threatens(Bounds player, float seconds)
+    {
+        if (state == State.Dive) return Sweeps(BodyBounds, diveVelocity * Mathf.Min(seconds, stateTimer), player);
+        if (state != State.Windup || !targetLocked || stateTimer > seconds) return false;
+
+        Vector2 velocity = (lockedTarget - body.position) / diveTime;
+        return Sweeps(BodyBounds, velocity * (seconds - stateTimer), player);
+    }
+
     protected override void OnBurst()
     {
         Enter(State.Recover, recoverTime);

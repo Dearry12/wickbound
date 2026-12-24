@@ -41,11 +41,11 @@ public class WickModel
         Refill();
     }
 
-    // Mengembalikan true kalau masih ada api untuk meninggalkan bara.
-    public bool SpendDash()
+    // Mengembalikan true kalau masih ada api untuk meninggalkan bara. Flash Dash tidak memakai Wick.
+    public bool SpendDash(bool isFree = false)
     {
         bool leavesEmber = Value > 0f;
-        Add(-tuning.dashCost);
+        if (!isFree) Add(-tuning.dashCost);
         return leavesEmber;
     }
 

@@ -20,6 +20,10 @@ public class KindlerAnimator : MonoBehaviour
     [Header("Rangkaian Strike")]
     [SerializeField] private float strikeWindup = 0.03f;
 
+    [Header("Pose yang ditahan")]
+    [SerializeField] private float chargePoseDelay = 0.2f; // ketukan biasa tidak pernah sampai ke sini
+    [SerializeField] private float plungeFrame = 0.1f;     // detik ke berapa di tebasan ketiga
+
     private Animator animator;
     private KindlerMovement movement;
     private KindlerHealth health;
@@ -58,6 +62,19 @@ public class KindlerAnimator : MonoBehaviour
         if (health.IsDying) return; // Death bertahan sampai Kindler terbentuk lagi.
 
         poseTimer -= Time.deltaTime;
+
+        if (movement.IsPlunging)
+        {
+            HoldStrike(plungeFrame);
+            return;
+        }
+
+        if (strike.ChargeTime > chargePoseDelay && Pose != KindlerPose.Hurt)
+        {
+            HoldStrike(0f);
+            return;
+        }
+
         if (poseTimer > 0f && !IsInterrupted()) return;
 
         poseTimer = 0f;
@@ -93,8 +110,16 @@ public class KindlerAnimator : MonoBehaviour
         // Pukulan yang kena langsung mulai dari tebasan. Kalau tidak,
         // hit stop akan membekukan Kindler di pose ancang-ancang.
         float start = hitSomething ? strikeWindup : 0f;
-        Play(KindlerPose.Strike, "Kindler_Strike" + (strike.ComboStep + 1), start);
+        int slash = strike.IsUpward ? 2 : strike.ComboStep + 1; // tebasan kedua mengayun naik
+        Play(KindlerPose.Strike, "Kindler_Strike" + slash, start);
         poseTimer = strikeTime - start;
+    }
+
+    // Diputar ulang di titik yang sama setiap frame, jadi terlihat diam.
+    private void HoldStrike(float time)
+    {
+        Play(KindlerPose.Strike, "Kindler_Strike3", time);
+        poseTimer = 0f;
     }
 
     private void OnHurt()

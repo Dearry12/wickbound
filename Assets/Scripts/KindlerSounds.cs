@@ -16,6 +16,14 @@ public class KindlerSounds : MonoBehaviour
     [SerializeField] private Sound finisherHit;
     [SerializeField] private Sound burst;
 
+    [Header("Gerakan lanjutan")]
+    [SerializeField] private Sound charged;
+    [SerializeField] private Sound plungeStart;
+    [SerializeField] private Sound plungeHit;
+    [SerializeField] private Sound emberHop;
+    [SerializeField] private Sound chainBurst;
+    [SerializeField] private Sound flashDash;
+
     [Header("Nyawa")]
     [SerializeField] private Sound hurt;
     [SerializeField] private Sound death;
@@ -25,12 +33,16 @@ public class KindlerSounds : MonoBehaviour
     private KindlerMovement movement;
     private KindlerStrike striker;
     private KindlerHealth health;
+    private Ignition ignition;
+    private KindlerPlunge plunge;
 
     private void Awake()
     {
         movement = GetComponent<KindlerMovement>();
         striker = GetComponent<KindlerStrike>();
         health = GetComponent<KindlerHealth>();
+        ignition = GetComponent<Ignition>();
+        plunge = GetComponent<KindlerPlunge>();
     }
 
     private void OnEnable()
@@ -40,6 +52,12 @@ public class KindlerSounds : MonoBehaviour
         movement.Dashed += OnDashed;
         striker.Struck += OnStruck;
         striker.Hit += OnHit;
+        striker.Charged += OnCharged;
+        plunge.Started += OnPlunged;
+        plunge.Bounced += OnBounced;
+        plunge.EmberHopped += OnEmberHopped;
+        ignition.ChainExploded += OnChainExploded;
+        movement.FlashDashed += OnFlashDashed;
         health.Hurt += OnHurt;
         health.Died += OnDied;
         health.Respawned += OnRespawned;
@@ -53,6 +71,12 @@ public class KindlerSounds : MonoBehaviour
         movement.Dashed -= OnDashed;
         striker.Struck -= OnStruck;
         striker.Hit -= OnHit;
+        striker.Charged -= OnCharged;
+        plunge.Started -= OnPlunged;
+        plunge.Bounced -= OnBounced;
+        plunge.EmberHopped -= OnEmberHopped;
+        ignition.ChainExploded -= OnChainExploded;
+        movement.FlashDashed -= OnFlashDashed;
         health.Hurt -= OnHurt;
         health.Died -= OnDied;
         health.Respawned -= OnRespawned;
@@ -69,6 +93,13 @@ public class KindlerSounds : MonoBehaviour
         bool isFinisher = striker.ComboStep == KindlerStrike.ComboLength - 1;
         AudioManager.Play(isBurst ? burst : isFinisher ? finisherHit : strikeHit);
     }
+
+    private void OnCharged() => AudioManager.Play(charged);
+    private void OnPlunged() => AudioManager.Play(plungeStart);
+    private void OnBounced(Vector2 position) => AudioManager.Play(plungeHit);
+    private void OnEmberHopped(Vector2 position) => AudioManager.Play(emberHop);
+    private void OnChainExploded(Vector2 position) => AudioManager.Play(chainBurst);
+    private void OnFlashDashed() => AudioManager.Play(flashDash);
 
     private void OnHurt() => AudioManager.Play(hurt);
     private void OnDied() => AudioManager.Play(death);

@@ -14610,6 +14610,7 @@ MonoBehaviour:
   landingDustCount: 6
   dashDustCount: 4
   smokeCount: 3
+  chargeSparkCount: 5
 --- !u!4 &384595254
 Transform:
   m_ObjectHideFlags: 0
@@ -20920,6 +20921,8 @@ GameObject:
   - component: {fileID: 563684429}
   - component: {fileID: 563684430}
   - component: {fileID: 563684431}
+  - component: {fileID: 563684433}
+  - component: {fileID: 563684432}
   m_Layer: 7
   m_Name: Kindler
   m_TagString: Untagged
@@ -21105,6 +21108,7 @@ MonoBehaviour:
   dashBuffer: 0.1
   fadingDashMultiplier: 0.75
   emberPrefab: {fileID: 4958769764181337324, guid: 6cc747da667df403fad9f3b6c868691f, type: 3}
+  combat: {fileID: 11400000, guid: b5ef43bfad73c46c5a694382514df234, type: 2}
 --- !u!114 &563684428
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21120,19 +21124,15 @@ MonoBehaviour:
   hitboxSize: {x: 1.4, y: 1.2}
   hitboxOffset: 1
   cooldown: 0.26
-  strikeDamage: 1
-  strikeKnockback: 0.4
   enemyLayer:
     serializedVersion: 2
     m_Bits: 256
+  tuning: {fileID: 11400000, guid: b5ef43bfad73c46c5a694382514df234, type: 2}
   comboReset: 0.6
   slashDuration: 0.08
   strikeSlash: {fileID: 3606139016759755268, guid: 9b1baa39f7f744ad2972876212f00945, type: 3}
   burstSlash: {fileID: -7030775046855169984, guid: 9b1baa39f7f744ad2972876212f00945, type: 3}
   slashMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
-  igniteRadius: 1
-  burstDamage: 4
-  burstKnockback: 3
 --- !u!114 &563684429
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21271,6 +21271,58 @@ MonoBehaviour:
     minInterval: 0.1
     duck: 0.9
     staysClear: 0
+  charged:
+    clips:
+    - {fileID: 8300000, guid: df030561ce2ee4b50ae32b6dd90b9a3d, type: 3}
+    volume: 0.35
+    pitchVariation: 0.02
+    minInterval: 0.2
+    duck: 0
+    staysClear: 0
+  plungeStart:
+    clips:
+    - {fileID: 8300000, guid: e9f8165026af04920895a87e4ad4a2ed, type: 3}
+    - {fileID: 8300000, guid: a31ccf6dae9624c2abaa1c17c3bf4ebe, type: 3}
+    - {fileID: 8300000, guid: 315538127622047fc8f2ae7f37b16548, type: 3}
+    volume: 0.45
+    pitchVariation: 0.05
+    minInterval: 0.05
+    duck: 0
+    staysClear: 0
+  plungeHit:
+    clips:
+    - {fileID: 8300000, guid: b79f8f565dd704cbeb15179cad9f8d7e, type: 3}
+    - {fileID: 8300000, guid: 731e788ab14ae4faab7b9428f06eceee, type: 3}
+    - {fileID: 8300000, guid: e0931c2192d344502b7c97fafe09f818, type: 3}
+    volume: 0.7
+    pitchVariation: 0.05
+    minInterval: 0.05
+    duck: 0.5
+    staysClear: 0
+  emberHop:
+    clips:
+    - {fileID: 8300000, guid: b60a2c7801ce948a9ad8123e20a6c361, type: 3}
+    volume: 0.5
+    pitchVariation: 0.04
+    minInterval: 0.05
+    duck: 0.3
+    staysClear: 0
+  chainBurst:
+    clips:
+    - {fileID: 8300000, guid: 837f5fc0b8108455a924c5ece68eac1c, type: 3}
+    volume: 0.8
+    pitchVariation: 0.08
+    minInterval: 0.05
+    duck: 0.8
+    staysClear: 0
+  flashDash:
+    clips:
+    - {fileID: 8300000, guid: e13ec5cf5e0f046c2aeb1baa1557c16c, type: 3}
+    volume: 0.7
+    pitchVariation: 0.02
+    minInterval: 0.1
+    duck: 0.7
+    staysClear: 0
   hurt:
     clips:
     - {fileID: 8300000, guid: 4cb5d670ae4624e6f967a3a8d5c06520, type: 3}
@@ -21305,6 +21357,38 @@ MonoBehaviour:
     minInterval: 1
     duck: 0
     staysClear: 0
+--- !u!114 &563684432
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 563684422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8267e89f056914a318ce7e7858df61f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KindlerPlunge
+  tuning: {fileID: 11400000, guid: b5ef43bfad73c46c5a694382514df234, type: 2}
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 256
+--- !u!114 &563684433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 563684422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ef9ae27e5bd7443cbd9e5a59477f402, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Ignition
+  tuning: {fileID: 11400000, guid: b5ef43bfad73c46c5a694382514df234, type: 2}
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!1 &580591562
 GameObject:
   m_ObjectHideFlags: 0
@@ -54025,7 +54109,7 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 128
-  maxHealth: 16
+  maxHealth: 20
   knockbackDuration: 0.15
   flashDuration: 0.12
   hood: {fileID: 1690314326}
@@ -54882,6 +54966,8 @@ MonoBehaviour:
   hurtTime: 0.16
   formTime: 0.48
   strikeWindup: 0.03
+  chargePoseDelay: 0.2
+  plungeFrame: 0.1
 --- !u!114 &1669935788
 MonoBehaviour:
   m_ObjectHideFlags: 0

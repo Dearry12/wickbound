@@ -59,6 +59,10 @@ public static class KindlerInput
         (Keyboard.current != null && Keyboard.current.wKey.isPressed) ||
         (Gamepad.current != null && (Gamepad.current.leftStick.y.ReadValue() > StickUpThreshold || Gamepad.current.dpad.up.isPressed)));
 
+    public static bool DownHeld => !IsBlocked && (
+        (Keyboard.current != null && Keyboard.current.sKey.isPressed) ||
+        (Gamepad.current != null && (Gamepad.current.leftStick.y.ReadValue() < -StickUpThreshold || Gamepad.current.dpad.down.isPressed)));
+
     public static bool JumpHeld => !IsBlocked && (
         (Keyboard.current != null && Keyboard.current.spaceKey.isPressed) ||
         (Gamepad.current != null && Gamepad.current.buttonSouth.isPressed));
@@ -78,6 +82,10 @@ public static class KindlerInput
     public static bool StrikePressed => !IsBlocked && (
         (Keyboard.current != null && Keyboard.current.jKey.wasPressedThisFrame) ||
         (Gamepad.current != null && Gamepad.current.buttonWest.wasPressedThisFrame));
+
+    public static bool StrikeHeld => !IsBlocked && (
+        (Keyboard.current != null && Keyboard.current.jKey.isPressed) ||
+        (Gamepad.current != null && Gamepad.current.buttonWest.isPressed));
 
     // Tidak ikut diblokir, karena dipakai juga untuk menutup menu pause.
     public static bool PausePressed =>

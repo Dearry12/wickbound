@@ -68,6 +68,20 @@ public class Ashling : Enemy
         }
     }
 
+    protected override bool Threatens(Bounds player, float seconds)
+    {
+        if (state == State.Lunge)
+        {
+            return Sweeps(BodyBounds, Vector2.right * (lungeSpeed * Mathf.Min(seconds, stateTimer)), player);
+        }
+
+        // Ancang-ancang yang hampir selesai: hitung terjangan yang akan datang.
+        if (state != State.Windup || !targetLocked || stateTimer > seconds) return false;
+
+        float speed = Mathf.Clamp(lockedTargetX - body.position.x, -sightRange, sightRange) / lungeTime;
+        return Sweeps(BodyBounds, Vector2.right * (speed * (seconds - stateTimer)), player);
+    }
+
     protected override void OnBurst()
     {
         Enter(State.Recover, recoverTime);

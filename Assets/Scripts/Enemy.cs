@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 // Dasar semua musuh: nyawa, kedipan, dorongan, kalah, dan muncul lagi.
@@ -20,7 +21,13 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     // Giliran menyerang: hanya satu musuh yang boleh bersiap menyerang pada satu waktu,
     // lalu ada jeda singkat sebelum musuh berikutnya boleh mulai.
     private const float AttackGap = 0.5f;
+
+    // Turun satu anak tangga (2,5 unit) masih boleh, lebih dalam dari itu dianggap jurang.
+    private const float MaxDrop = 3f;
     private static Enemy attacker;
+
+    // Semua musuh di scene, untuk mencari serangan yang hampir mengenai pemain.
+    private static readonly List<Enemy> all = new List<Enemy>();
     private static float nextAttackTime;
 
     protected Rigidbody2D body;
@@ -69,13 +76,45 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
 
     private void OnEnable()
     {
+        all.Add(this);
         if (target != null) target.WorldReset += Revive;
     }
 
     private void OnDisable()
     {
+        all.Remove(this);
         if (target != null) target.WorldReset -= Revive;
         ReleaseAttack();
+    }
+
+    // Benar kalau ada serangan yang akan mengenai kotak pemain dalam waktu sesingkat ini.
+    public static bool AnyThreatens(Bounds player, float seconds)
+    {
+        foreach (Enemy enemy in all)
+        {
+            if (!enemy.isDead && enemy.knockbackTimer <= 0f && enemy.Threatens(player, seconds)) return true;
+        }
+
+        return false;
+    }
+
+    protected virtual bool Threatens(Bounds player, float seconds) => false;
+
+    // Apakah kotak serangan menyentuh pemain kalau bergerak sejauh ini?
+    protected static bool Sweeps(Bounds attack, Vector2 movement, Bounds player)
+    {
+        const int Steps = 8;
+        Vector3 start = attack.center;
+
+        for (int i = 0; i <= Steps; i++)
+        {
+            attack.center = start + (Vector3)(movement * i / Steps);
+            bool overlaps = attack.min.x <= player.max.x && attack.max.x >= player.min.x
+                && attack.min.y <= player.max.y && attack.max.y >= player.min.y;
+            if (overlaps) return true;
+        }
+
+        return false;
     }
 
     // Minta giliran sebelum mulai ancang-ancang. False berarti tunggu dulu.
@@ -116,7 +155,7 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
         if (knockbackTimer > 0f)
         {
             knockbackTimer -= Time.fixedDeltaTime;
-            Push(knockbackSpeed);
+            Push(CanSlide(knockbackSpeed * Time.fixedDeltaTime) ? knockbackSpeed : 0f);
             return;
         }
 
@@ -162,6 +201,22 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     protected virtual void Push(float speed)
     {
         body.linearVelocity = new Vector2(speed, body.linearVelocity.y);
+    }
+
+    // Dorongan berhenti di dinding dan di tepi jurang, jadi musuh tidak terlempar keluar arena.
+    private bool CanSlide(float distance)
+    {
+        int ground = LayerMask.GetMask("Ground");
+        Bounds bounds = box.bounds;
+        float side = Mathf.Sign(distance);
+
+        // Sedikit lebih pendek dari badannya, supaya lantai tidak dianggap dinding.
+        var size = new Vector2(bounds.size.x, bounds.size.y - 0.2f);
+        if (Physics2D.BoxCast(bounds.center, size, 0f, Vector2.right * side, Mathf.Abs(distance) + 0.05f, ground)) return false;
+        if (body.gravityScale <= 0f) return true; // Yang terbang tidak bisa jatuh.
+
+        var front = new Vector2(bounds.center.x + distance, bounds.min.y + 0.1f);
+        return Physics2D.Raycast(front, Vector2.down, MaxDrop, ground);
     }
 
     protected void HitPlayer(float direction)

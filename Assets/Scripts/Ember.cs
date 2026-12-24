@@ -11,6 +11,12 @@ public class Ember : MonoBehaviour
 
     [SerializeField] private float lifetime = 2f;
 
+    // Bara putih panas dari Flash Dash: Wick Core, lebih besar, dan meledak lebih kuat.
+    private static readonly Color HotColor = new Color(1f, 0.95f, 0.77f);
+    private const float HotScale = 1.4f;
+
+    public bool IsHot { get; private set; }
+
     private Vector3 startScale;
     private float age;
 
@@ -55,6 +61,14 @@ public class Ember : MonoBehaviour
         transform.localScale = startScale * Mathf.Lerp(1f, 0.3f, age / lifetime);
     }
 
+    public void MakeHot(float hotLifetime)
+    {
+        IsHot = true;
+        lifetime = hotLifetime;
+        startScale *= HotScale;
+        GetComponent<SpriteRenderer>().color = HotColor;
+    }
+
     public void Extinguish()
     {
         gameObject.SetActive(false); // Langsung keluar dari daftar.
@@ -69,6 +83,37 @@ public class Ember : MonoBehaviour
         {
             if (Vector2.Distance(position, ember.transform.position) <= radius) ember.Extinguish();
         }
+    }
+
+    // Menambahkan bara dalam radius ke daftar, tanpa mengulang yang sudah ada.
+    public static void CollectWithin(Vector2 position, float radius, List<Ember> result)
+    {
+        foreach (Ember ember in active)
+        {
+            bool isClose = Vector2.Distance(position, ember.transform.position) <= radius;
+            if (isClose && !result.Contains(ember)) result.Add(ember);
+        }
+    }
+
+    // Bara terdekat dari badan setinggi apa pun. Jarak diukur dari garis tengah badan,
+    // jadi bara di lantai tetap dekat dengan kaki musuh yang tinggi seperti The Snuffer.
+    public static Ember FindNearest(Bounds body, float radius, out float distance)
+    {
+        Ember nearest = null;
+        distance = radius;
+
+        foreach (Ember ember in active)
+        {
+            Vector2 position = ember.transform.position;
+            var closest = new Vector2(body.center.x, Mathf.Clamp(position.y, body.min.y, body.max.y));
+            float gap = Vector2.Distance(position, closest);
+            if (gap > distance) continue;
+
+            nearest = ember;
+            distance = gap;
+        }
+
+        return nearest;
     }
 
     // Mengembalikan bara terdekat dalam radius, atau null kalau tidak ada.

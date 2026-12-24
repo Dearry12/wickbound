@@ -20,6 +20,8 @@ public class CombatFeel : MonoBehaviour
 
     private Vector3 restPosition;
     private float stopTimer;
+    private float slowTimer;
+    private float slowScale = 1f;
     private float shakeTimer;
     private float shakeStrength;
 
@@ -46,6 +48,15 @@ public class CombatFeel : MonoBehaviour
         if (wickLight != null) wickLight.Flash();
     }
 
+    // Flash Dash: dunia melambat sesaat, dihitung dengan waktu nyata.
+    public void PlayFlash(float scale, float duration)
+    {
+        slowScale = scale;
+        slowTimer = duration;
+        if (stopTimer <= 0f) Time.timeScale = scale;
+        if (wickLight != null) wickLight.Flash();
+    }
+
     // Benturan dari musuh: hanya getaran, tanpa hit stop dan kilatan.
     public void PlayImpact()
     {
@@ -68,11 +79,18 @@ public class CombatFeel : MonoBehaviour
 
     private void LateUpdate()
     {
+        // Hit stop didahulukan. Setelah selesai, waktu kembali ke gerak lambat yang masih tersisa.
+        if (slowTimer > 0f)
+        {
+            slowTimer -= Time.unscaledDeltaTime;
+            if (slowTimer <= 0f && stopTimer <= 0f) Time.timeScale = 1f;
+        }
+
         // unscaledDeltaTime tetap berjalan walaupun waktu game sedang dihentikan.
         if (stopTimer > 0f)
         {
             stopTimer -= Time.unscaledDeltaTime;
-            if (stopTimer <= 0f) Time.timeScale = 1f;
+            if (stopTimer <= 0f) Time.timeScale = slowTimer > 0f ? slowScale : 1f;
         }
 
         Vector2 offset = Vector2.zero;
