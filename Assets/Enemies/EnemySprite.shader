@@ -5,6 +5,7 @@ Shader "Wickbound/Enemy Sprite"
     Properties
     {
         _MainTex ("Sprite Texture", 2D) = "white" {}
+        [HideInInspector] _Color ("Tint", Color) = (1,1,1,1)
     }
 
     SubShader
@@ -41,13 +42,18 @@ Shader "Wickbound/Enemy Sprite"
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
 
+            // Sama seperti shader sprite bawaan Unity, supaya setiap gambar memakai teksturnya sendiri.
+            CBUFFER_START(UnityPerMaterial)
+                half4 _Color;
+            CBUFFER_END
+
             Varyings Vert(Attributes input)
             {
                 UNITY_SETUP_INSTANCE_ID(input);
                 Varyings output;
                 output.positionCS = TransformObjectToHClip(UnityFlipSprite(input.positionOS, unity_SpriteProps.xy));
                 output.uv = input.uv;
-                output.color = input.color * unity_SpriteColor;
+                output.color = input.color * _Color * unity_SpriteColor;
                 return output;
             }
 
