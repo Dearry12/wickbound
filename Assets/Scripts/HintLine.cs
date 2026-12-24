@@ -7,6 +7,7 @@ public class HintLine : MonoBehaviour
     private const float PixelsPerUnit = 32f;
     private const int IconGap = 2;
     private const int LabelGap = 4;
+    private const float RestingLight = 0.5f;
     private const int LabelRise = -2; // tulisannya sejajar dengan huruf di dalam tombol
 
     [SerializeField] private GameAction[] actions;
@@ -28,14 +29,17 @@ public class HintLine : MonoBehaviour
         SetAlpha(0f);
     }
 
-    public void SetAlpha(float value)
+    // echo: kalau sedang memperagakan, tombolnya menyala tepat saat ia menekannya.
+    public void SetAlpha(float value, Echo echo = null)
     {
         alpha = value;
         var color = new Color(1f, 1f, 1f, alpha);
-        foreach (SpriteRenderer icon in icons)
+        for (int i = 0; i < icons.Length; i++)
         {
-            icon.enabled = alpha > 0f;
-            icon.color = color;
+            bool isResting = echo != null && echo.IsVisible && !echo.IsHeld(actions[i]);
+            float light = isResting ? RestingLight : 1f;
+            icons[i].enabled = alpha > 0f;
+            icons[i].color = new Color(light, light, light, alpha);
         }
 
         text.enabled = alpha > 0f;

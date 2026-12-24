@@ -37,7 +37,12 @@ public enum TextId
     // Menu One Flame
     ReduceFlashes, Moves, Goal, Practice, StopPractice, Leave, KeepWalking, NotEnoughWick, LearnMore, DefeatLine,
     MoveHow, JumpHow, DashHow, StrikeHow, UpStrikeHow, HeavyStrikeName, HeavyStrikeHow, PlungeStrikeHow,
-    Burst, BurstHow, FlashDashUse, EmberThrowHow, WildfireHow, All
+    Burst, BurstHow, FlashDashUse, EmberThrowHow, WildfireHow, All,
+
+    // Sepuluh ruangan
+    Snuffer, FirstTaper, LowFlame, SendLight, SendLightHow, StorySendLight, HoldDark, HoldDarkHow, StoryHoldDark, StoryPass,
+    VoiceHigher, VoiceQuick, ComeHome, WarmUp,
+    ScratchListen, ScratchBack, HouseMoss, HouseTallis, HouseWenn, HallNames, InteractRest, ReturnCinderHow, MoveTitle
 }
 
 public static class GameText
@@ -122,7 +127,7 @@ public static class GameText
         { TextId.Carving1, "Those who climb carry the light." },
         { TextId.Carving2, "Those who climb need nothing for the way back." },
         { TextId.Carving3, "The wax is melted down again.\nNothing is wasted." },
-        { TextId.Carving4, "I won't." },
+        { TextId.Carving4, "I will not." },
         { TextId.Ending, "THE WICKWELL BURNS AGAIN" },
 
         { TextId.PassTheFlame, "PASS THE FLAME" },
@@ -164,7 +169,31 @@ public static class GameText
         { TextId.FlashDashUse, "Dash as a blow lands to slow time." },
         { TextId.EmberThrowHow, "Send an ember ahead of you." },
         { TextId.WildfireHow, "Burn all your Wick at once." },
-        { TextId.All, "ALL" }
+        { TextId.All, "ALL" },
+
+        { TextId.Snuffer, "The Snuffer" },
+        { TextId.FirstTaper, "The First Taper" },
+        { TextId.LowFlame, "Low flame. Strike to feed it." },
+        { TextId.SendLight, "SEND A LIGHT" },
+        { TextId.SendLightHow, "Throw an ember at the cold lamp." },
+        { TextId.StorySendLight, "The water keeps what it puts out." },
+        { TextId.HoldDark, "HOLD THE DARK" },
+        { TextId.HoldDarkHow, "Burst beside a lamp to stop it." },
+        { TextId.StoryHoldDark, "It is only afraid of small lights." },
+        { TextId.StoryPass, "One hand gives. The other takes." },
+        { TextId.VoiceHigher, "Higher. You are almost warm." },
+        { TextId.VoiceQuick, "Every one of you learned so quickly." },
+        { TextId.ComeHome, "Come home." },
+        { TextId.WarmUp, "WARM" },
+        { TextId.ScratchListen, "Do not listen." },
+        { TextId.ScratchBack, "I turned back. It went dark.\nI am sorry." },
+        { TextId.HouseMoss, "HOUSE MOSS\nFive chairs. Four names." },
+        { TextId.HouseTallis, "HOUSE TALLIS\nFour chairs. Three names." },
+        { TextId.HouseWenn, "HOUSE WENN\nThree chairs. Two names." },
+        { TextId.HallNames, "Moss. Tallis. Wenn.\nAll crossed out." },
+        { TextId.InteractRest, "Rest here. Swap weapons. Practice." },
+        { TextId.ReturnCinderHow, "Knock it back where it came from." },
+        { TextId.MoveTitle, "MOVE" }
     };
 
     public static string Get(TextId id) => id == TextId.None ? "" : Texts[id];

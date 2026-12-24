@@ -19,6 +19,8 @@ public class Furnace : MonoBehaviour
     [Header("Yang tersisa")]
     [SerializeField] private GameObject lastEmber;
     [SerializeField] private SpriteRenderer effigy;
+    [SerializeField] private WarmEffigy[] warmEffigies = new WarmEffigy[0]; // yang ditemukan pemain
+    [SerializeField] private SpriteRenderer[] guests = new SpriteRenderer[0]; // satu untuk setiap warga yang dihangatkan
     [SerializeField] private float effigyDelay = 2f;
     [SerializeField] private float effigyWakeTime = 1.5f;
 
@@ -26,6 +28,7 @@ public class Furnace : MonoBehaviour
     public event Action Lit;
 
     // Cahaya sudah memenuhi dunia. Dibaca oleh kalimat penutup.
+    public bool IsLit => isLit;
     public bool IsWorldLit => isLit && timer >= riseTime;
 
     private SpriteRenderer sprite;
@@ -45,6 +48,7 @@ public class Furnace : MonoBehaviour
         if (lastEmber != null) lastEmber.SetActive(false);
         if (fire != null) fire.SetActive(false);
         if (effigy != null) effigyColor = effigy.color;
+        foreach (SpriteRenderer guest in guests) guest.color = Color.clear;
     }
 
     private void Update()
@@ -66,6 +70,22 @@ public class Furnace : MonoBehaviour
         if (effigy != null && timer > effigyDelay)
         {
             effigy.color = Color.Lerp(effigyColor, litColor, (timer - effigyDelay) / effigyWakeTime);
+        }
+
+        WakeGuests();
+    }
+
+    // Warga yang dihangatkan pemain di tempat tersembunyi datang satu per satu, sudah menyala.
+    private void WakeGuests()
+    {
+        int shown = 0;
+        foreach (WarmEffigy found in warmEffigies)
+        {
+            if (!found.IsWarm || shown >= guests.Length) continue;
+
+            float start = effigyDelay + effigyWakeTime * (shown + 1) * 0.6f;
+            guests[shown].color = Color.Lerp(Color.clear, litColor, (timer - start) / effigyWakeTime);
+            shown++;
         }
     }
 

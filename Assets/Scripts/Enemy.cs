@@ -134,7 +134,7 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
         health = maxHealth;
 
         // Musuh yang sudah punya gambar tidak menampilkan kotaknya.
-        hasVisual = GetComponentInChildren<EnemyVisual>() != null;
+        hasVisual = GetComponentInChildren<EnemyVisual>() != null || GetComponentInChildren<EchoBody>() != null;
         sprite.enabled = !hasVisual;
     }
 

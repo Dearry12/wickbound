@@ -79,8 +79,17 @@ public static class GameSave
         SaveData saved = Read(FilePath) ?? Read(BackupPath) ?? new SaveData();
         if (!saved.hasProgress || saved.level == SaveData.CurrentLevel) return saved;
 
-        // Progres dari level lama tidak dipakai lagi, tetapi pengaturannya tetap.
         oldLevel = saved;
+
+        // Level 1 punya tungku yang sama. Kindler dilanjutkan dari tungku terakhirnya, di letaknya yang baru.
+        if (saved.level == 1 && saved.litBraziers.Count > 0)
+        {
+            SaveData moved = JsonUtility.FromJson<SaveData>(JsonUtility.ToJson(saved));
+            moved.hasOldCheckpoint = true;
+            return moved;
+        }
+
+        // Yang lebih lama lagi tidak dipakai, tetapi pengaturannya tetap.
         return KeepSettings(saved);
     }
 

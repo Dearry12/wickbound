@@ -9,7 +9,9 @@ public class GameProgress : MonoBehaviour
     [SerializeField] private KindlerHealth player;
     [SerializeField] private Enemy boss;
     [SerializeField] private SootKnot[] knots;
-    [SerializeField] private RestBrazier[] braziers;
+    [SerializeField] private RestBrazier[] braziers; // urut dari bawah menara
+    [SerializeField] private Enemy firstTaper;       // boleh kosong
+    [SerializeField] private WarmEffigy[] effigies = new WarmEffigy[0];
 
     private KindlerWeapons weapons;
 
@@ -27,6 +29,8 @@ public class GameProgress : MonoBehaviour
         boss.Defeated += Save;
         weapons.Changed += Save;
         foreach (SootKnot knot in knots) knot.Broken += Save;
+        foreach (WarmEffigy effigy in effigies) effigy.Warmed += Save;
+        if (firstTaper != null) firstTaper.Defeated += Save;
     }
 
     private void OnDestroy()
@@ -37,6 +41,8 @@ public class GameProgress : MonoBehaviour
         weapons.Changed -= Save;
         boss.Defeated -= Save;
         foreach (SootKnot knot in knots) knot.Broken -= Save;
+        foreach (WarmEffigy effigy in effigies) effigy.Warmed -= Save;
+        if (firstTaper != null) firstTaper.Defeated -= Save;
     }
 
     private void Restore()
@@ -56,9 +62,29 @@ public class GameProgress : MonoBehaviour
 
         weapons.Restore(data.weapons, data.weapon);
         if (data.bossDefeated) boss.RestoreDefeated();
+        if (data.taperDefeated && firstTaper != null) firstTaper.RestoreDefeated();
+
+        foreach (WarmEffigy effigy in effigies)
+        {
+            if (data.warmEffigies.Contains(effigy.name)) effigy.Restore();
+        }
 
         // Belum pernah beristirahat: tetap mulai dari awal level.
-        if (data.litBraziers.Count > 0) player.StartAt(data.checkpoint);
+        if (data.litBraziers.Count == 0) return;
+        if (data.hasOldCheckpoint) data.checkpoint = LastLitPlace();
+        player.StartAt(data.checkpoint);
+    }
+
+    // Tungku tertinggi yang sudah menyala.
+    private Vector2 LastLitPlace()
+    {
+        Vector2 place = player.transform.position;
+        foreach (RestBrazier brazier in braziers)
+        {
+            if (brazier.IsLit) place = brazier.transform.position;
+        }
+
+        return place;
     }
 
     private void OnRested()
@@ -72,6 +98,13 @@ public class GameProgress : MonoBehaviour
         SaveData data = GameSave.Data;
         data.hasProgress = true;
         data.bossDefeated = boss.IsDefeated;
+        data.taperDefeated = firstTaper != null && firstTaper.IsDefeated;
+
+        data.warmEffigies.Clear();
+        foreach (WarmEffigy effigy in effigies)
+        {
+            if (effigy.IsWarm) data.warmEffigies.Add(effigy.name);
+        }
 
         data.weapon = weapons.Current.kind.ToString();
         data.weapons.Clear();

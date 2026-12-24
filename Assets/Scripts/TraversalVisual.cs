@@ -10,6 +10,7 @@ public class TraversalVisual : MonoBehaviour
     [SerializeField] private Transform visual;   // gambar Kindler yang biasa
     [SerializeField] private Transform wickTip;  // api di kepalanya, pangkal tali
     [SerializeField] private Material material;
+    [SerializeField] private StoryGuide guide;   // boleh kosong
 
     [Header("Gambar")]
     [SerializeField] private Sprite[] puddle;    // dua frame menyusut, lalu empat frame meluncur
@@ -154,7 +155,7 @@ public class TraversalVisual : MonoBehaviour
     {
         bool isShown = wickline.HasAim;
         marker.enabled = isShown;
-        button.enabled = isShown && wickline.Uses < tuning.markerButtonUses;
+        button.enabled = isShown && wickline.Uses < tuning.markerButtonUses && !IsTeachingOther();
         markerSize = Mathf.MoveTowards(markerSize, isShown ? 1f : 0f, Time.unscaledDeltaTime * 8f);
         if (!isShown) return;
 
@@ -166,6 +167,13 @@ public class TraversalVisual : MonoBehaviour
         button.sprite = ButtonIcons.Get(GameAction.Line, KindlerInput.Device);
         Vector2 corner = place + new Vector2(-button.sprite.bounds.extents.x, 0.55f);
         button.transform.position = PixelArt.Snap(corner, PixelArt.World);
+    }
+
+    // Satu petunjuk pada satu waktu: tombol di jangkar mengalah kepada pelajaran yang sedang tampil.
+    private bool IsTeachingOther()
+    {
+        StoryHint hint = guide != null ? guide.Current : null;
+        return hint != null && hint.HasAction && hint.Lesson != Lesson.Wickline;
     }
 
     private SpriteRenderer CreatePart(string partName, int order)

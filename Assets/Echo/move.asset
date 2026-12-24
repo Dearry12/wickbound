@@ -16,771 +16,828 @@ MonoBehaviour:
   frames:
   - parts:
     - sprite: {fileID: -7387036523286569313, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
-      position: {x: -0.203125, y: 0.62346506}
+      position: {x: -0.203125, y: 0.623776}
       angle: 0
       scale: {x: 1, y: 1}
       order: 9
     - sprite: {fileID: -9006510106890134749, guid: ef910f800c8c74728a8846536886bada, type: 3}
-      position: {x: 0, y: 0.014090061}
+      position: {x: 0, y: 0.014401019}
       angle: 0
       scale: {x: 1, y: 1}
       order: 10
     - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-      position: {x: 0, y: 0.57659006}
+      position: {x: 0, y: 0.576901}
       angle: 0
       scale: {x: 1, y: 1}
       order: 11
     - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
-      position: {x: 0.1015625, y: 0.85002756}
+      position: {x: 0.1015625, y: 0.8503385}
       angle: 0
       scale: {x: 1, y: 1}
       order: 12
     - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
-      position: {x: 0.2421875, y: 0.35002756}
+      position: {x: 0.2421875, y: 0.35033852}
       angle: 38
       scale: {x: 1, y: 1}
       order: 13
-    - sprite: {fileID: 4749598614312377608, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
-      position: {x: 0.0234375, y: 1.3422151}
+    - sprite: {fileID: -2189248542342226285, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+      position: {x: 0.0234375, y: 1.342526}
       angle: 0
       scale: {x: 1, y: 1}
       order: 14
+    root: {x: 0, y: 0.714401}
     buttons: 0
   - parts:
-    - sprite: {fileID: 2923070733032869938, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
-      position: {x: -0.20318604, y: 0.6240828}
+    - sprite: {fileID: -7387036523286569313, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
+      position: {x: -0.203125, y: 0.62418324}
       angle: 0
       scale: {x: 1, y: 1}
       order: 9
     - sprite: {fileID: -9006510106890134749, guid: ef910f800c8c74728a8846536886bada, type: 3}
-      position: {x: -0.000061035156, y: 0.014707804}
+      position: {x: 0, y: 0.014808238}
       angle: 0
       scale: {x: 1, y: 1}
       order: 10
     - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-      position: {x: -0.000061035156, y: 0.5772078}
+      position: {x: 0, y: 0.57730824}
       angle: 0
       scale: {x: 1, y: 1}
       order: 11
     - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
-      position: {x: 0.101501465, y: 0.8506453}
+      position: {x: 0.1015625, y: 0.85074574}
       angle: 0
       scale: {x: 1, y: 1}
       order: 12
     - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
-      position: {x: 0.24212646, y: 0.3506453}
+      position: {x: 0.2421875, y: 0.35074574}
+      angle: 38
+      scale: {x: 1, y: 1}
+      order: 13
+    - sprite: {fileID: -2189248542342226285, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+      position: {x: 0.0234375, y: 1.3429332}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 14
+    root: {x: 0, y: 0.7148082}
+    buttons: 0
+  - parts:
+    - sprite: {fileID: -7387036523286569313, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
+      position: {x: -0.203125, y: 0.6243107}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 9
+    - sprite: {fileID: 288812082370619838, guid: ef910f800c8c74728a8846536886bada, type: 3}
+      position: {x: 0, y: 0.014935672}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 10
+    - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
+      position: {x: 0, y: 0.5774357}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 11
+    - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
+      position: {x: 0.1015625, y: 0.8508732}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 12
+    - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
+      position: {x: 0.2421875, y: 0.36649817}
       angle: 38
       scale: {x: 1, y: 1}
       order: 13
     - sprite: {fileID: 4749598614312377608, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
-      position: {x: 0.023376465, y: 1.3428328}
+      position: {x: 0.0234375, y: 1.3430607}
       angle: 0
       scale: {x: 1, y: 1}
       order: 14
+    root: {x: 0, y: 0.71493566}
     buttons: 0
   - parts:
     - sprite: {fileID: 2923070733032869938, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
-      position: {x: -0.203125, y: 0.6242773}
+      position: {x: -0.203125, y: 0.6243544}
       angle: 0
       scale: {x: 1, y: 1}
       order: 9
     - sprite: {fileID: 288812082370619838, guid: ef910f800c8c74728a8846536886bada, type: 3}
-      position: {x: 0, y: 0.014902294}
+      position: {x: 0, y: 0.014979422}
       angle: 0
       scale: {x: 1, y: 1}
       order: 10
     - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-      position: {x: 0, y: 0.5774023}
+      position: {x: 0, y: 0.5774794}
       angle: 0
       scale: {x: 1, y: 1}
       order: 11
     - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
-      position: {x: 0.1015625, y: 0.8508398}
+      position: {x: 0.1015625, y: 0.8509169}
       angle: 0
       scale: {x: 1, y: 1}
       order: 12
     - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
-      position: {x: 0.2421875, y: 0.3664648}
+      position: {x: 0.2421875, y: 0.36654192}
       angle: 38
       scale: {x: 1, y: 1}
       order: 13
-    - sprite: {fileID: -54239855365429207, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
-      position: {x: 0.0234375, y: 1.3430274}
+    - sprite: {fileID: 4749598614312377608, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+      position: {x: 0.0234375, y: 1.3431044}
       angle: 0
       scale: {x: 1, y: 1}
       order: 14
+    root: {x: 0, y: 0.7149794}
     buttons: 0
   - parts:
     - sprite: {fileID: 2923070733032869938, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
-      position: {x: -0.203125, y: 0.62434363}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 9
-    - sprite: {fileID: 288812082370619838, guid: ef910f800c8c74728a8846536886bada, type: 3}
-      position: {x: 0, y: 0.014968634}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 10
-    - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-      position: {x: 0, y: 0.57746863}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 11
-    - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
-      position: {x: 0.1015625, y: 0.85090613}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 12
-    - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
-      position: {x: 0.2421875, y: 0.36653113}
-      angle: 38
-      scale: {x: 1, y: 1}
-      order: 13
-    - sprite: {fileID: -54239855365429207, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
-      position: {x: 0.0234375, y: 1.3430936}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 14
-    buttons: 0
-  - parts:
-    - sprite: {fileID: 2923070733032869938, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
-      position: {x: -0.203125, y: 0.63998955}
+      position: {x: -0.203125, y: 0.63999313}
       angle: 0
       scale: {x: 1, y: 1}
       order: 9
     - sprite: {fileID: 88112138401852622, guid: ef910f800c8c74728a8846536886bada, type: 3}
-      position: {x: 0, y: 0.014989555}
+      position: {x: 0, y: 0.014993131}
       angle: 0
       scale: {x: 1, y: 1}
       order: 10
     - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-      position: {x: 0, y: 0.59311455}
+      position: {x: 0, y: 0.59311813}
       angle: 0
       scale: {x: 1, y: 1}
       order: 11
     - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
-      position: {x: 0.1015625, y: 0.86655205}
+      position: {x: 0.1015625, y: 0.86655563}
       angle: 0
       scale: {x: 1, y: 1}
       order: 12
     - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
-      position: {x: 0.2421875, y: 0.36655205}
+      position: {x: 0.2421875, y: 0.36655563}
       angle: 38
       scale: {x: 1, y: 1}
       order: 13
-    - sprite: {fileID: -3706486703923404039, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
-      position: {x: 0.0234375, y: 1.3587396}
+    - sprite: {fileID: -54239855365429207, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+      position: {x: 0.0234375, y: 1.3587432}
       angle: 0
       scale: {x: 1, y: 1}
       order: 14
+    root: {x: 0, y: 0.7149931}
     buttons: 0
   - parts:
     - sprite: {fileID: 2923070733032869938, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
-      position: {x: -0.203125, y: 0.63999665}
+      position: {x: -0.203125, y: 0.6399978}
       angle: 0
       scale: {x: 1, y: 1}
       order: 9
     - sprite: {fileID: 88112138401852622, guid: ef910f800c8c74728a8846536886bada, type: 3}
-      position: {x: 0, y: 0.014996648}
+      position: {x: 0, y: 0.01499778}
       angle: 0
       scale: {x: 1, y: 1}
       order: 10
     - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-      position: {x: 0, y: 0.59312165}
+      position: {x: 0, y: 0.5931228}
       angle: 0
       scale: {x: 1, y: 1}
       order: 11
     - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
-      position: {x: 0.1015625, y: 0.86655915}
+      position: {x: 0.1015625, y: 0.8665603}
       angle: 0
       scale: {x: 1, y: 1}
       order: 12
     - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
-      position: {x: 0.2421875, y: 0.36655915}
+      position: {x: 0.2421875, y: 0.36656028}
       angle: 38
       scale: {x: 1, y: 1}
       order: 13
-    - sprite: {fileID: -3706486703923404039, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
-      position: {x: 0.0234375, y: 1.3587466}
+    - sprite: {fileID: -54239855365429207, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+      position: {x: 0.0234375, y: 1.3587477}
       angle: 0
       scale: {x: 1, y: 1}
       order: 14
+    root: {x: 0, y: 0.71499777}
     buttons: 1
   - parts:
-    - sprite: {fileID: 9074264575806114558, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
-      position: {x: 0.076538086, y: 0.59312385}
+    - sprite: {fileID: 3823719140751658726, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
+      position: {x: 0.22644043, y: 0.5931243}
       angle: 0
       scale: {x: 1, y: 1}
       order: 9
     - sprite: {fileID: -120082931947863227, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
-      position: {x: 0.24841309, y: 0.014998853}
+      position: {x: 0.39831543, y: 0.01499927}
       angle: 0
       scale: {x: 1, y: 1}
       order: 10
     - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-      position: {x: 0.2796631, y: 0.54624885}
+      position: {x: 0.42956543, y: 0.5462493}
       angle: 0
       scale: {x: 1, y: 1}
       order: 11
     - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
-      position: {x: 0.3812256, y: 0.81968635}
+      position: {x: 0.5311279, y: 0.8196868}
       angle: 0
       scale: {x: 1, y: 1}
       order: 12
     - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
-      position: {x: 0.5531006, y: 0.55406135}
+      position: {x: 0.7030029, y: 0.5540618}
       angle: 38
       scale: {x: 1, y: 1}
       order: 13
-    - sprite: {fileID: 3647716162544004011, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
-      position: {x: 0.3031006, y: 1.3118739}
+    - sprite: {fileID: -1421708338753143036, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+      position: {x: 0.45300293, y: 1.3118743}
       angle: 0
       scale: {x: 1, y: 1}
       order: 14
+    root: {x: 0.39831543, y: 0.71499926}
     buttons: 1
   - parts:
-    - sprite: {fileID: 9074264575806114558, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
-      position: {x: 0.47644043, y: 0.59312457}
+    - sprite: {fileID: 3823719140751658726, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
+      position: {x: 0.62628174, y: 0.59312475}
       angle: 0
       scale: {x: 1, y: 1}
       order: 9
     - sprite: {fileID: -8945482352318487286, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
-      position: {x: 0.6483154, y: 0.014999568}
+      position: {x: 0.79815674, y: 0.014999747}
       angle: 0
       scale: {x: 1, y: 1}
       order: 10
     - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-      position: {x: 0.6795654, y: 0.54624957}
+      position: {x: 0.82940674, y: 0.54624975}
       angle: 0
       scale: {x: 1, y: 1}
       order: 11
     - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
-      position: {x: 0.7811279, y: 0.81968707}
+      position: {x: 0.93096924, y: 0.81968725}
       angle: 0
       scale: {x: 1, y: 1}
       order: 12
     - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
-      position: {x: 0.9530029, y: 0.50718707}
+      position: {x: 1.1028442, y: 0.50718725}
       angle: 38
       scale: {x: 1, y: 1}
       order: 13
-    - sprite: {fileID: 3647716162544004011, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
-      position: {x: 0.7030029, y: 1.3118746}
+    - sprite: {fileID: -1421708338753143036, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+      position: {x: 0.85284424, y: 1.3118747}
       angle: 0
       scale: {x: 1, y: 1}
       order: 14
+    root: {x: 0.79815674, y: 0.71499974}
     buttons: 1
   - parts:
-    - sprite: {fileID: 4566730809689656136, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
-      position: {x: 0.86083984, y: 0.60874987}
+    - sprite: {fileID: 9074264575806114558, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
+      position: {x: 1.0106201, y: 0.6087499}
       angle: 0
       scale: {x: 1, y: 1}
       order: 9
     - sprite: {fileID: -5866300521285599216, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
-      position: {x: 1.0483398, y: 0.0149998665}
+      position: {x: 1.1981201, y: 0.014999926}
       angle: 0
       scale: {x: 1, y: 1}
       order: 10
     - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-      position: {x: 1.0639648, y: 0.56187487}
+      position: {x: 1.2137451, y: 0.5618749}
       angle: 0
       scale: {x: 1, y: 1}
       order: 11
     - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
-      position: {x: 1.1655273, y: 0.83531237}
+      position: {x: 1.3153076, y: 0.8353124}
       angle: 0
       scale: {x: 1, y: 1}
       order: 12
     - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
-      position: {x: 1.3217773, y: 0.44468737}
-      angle: 38
-      scale: {x: 1, y: 1}
-      order: 13
-    - sprite: {fileID: -1334015535974242680, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
-      position: {x: 1.0874023, y: 1.3274999}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 14
-    buttons: 1
-  - parts:
-    - sprite: {fileID: 4566730809689656136, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
-      position: {x: 1.2608032, y: 0.62437487}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 9
-    - sprite: {fileID: 8520237977262914431, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
-      position: {x: 1.4483032, y: 0.0149998665}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 10
-    - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-      position: {x: 1.4639282, y: 0.57749987}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 11
-    - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
-      position: {x: 1.5654907, y: 0.85093737}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 12
-    - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
-      position: {x: 1.6436157, y: 0.38218737}
-      angle: 38
-      scale: {x: 1, y: 1}
-      order: 13
-    - sprite: {fileID: -1334015535974242680, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
-      position: {x: 1.4873657, y: 1.3431249}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 14
-    buttons: 1
-  - parts:
-    - sprite: {fileID: -3512372814037852556, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
-      position: {x: 1.6606445, y: 0.62437487}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 9
-    - sprite: {fileID: 736213189225295222, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
-      position: {x: 1.8481445, y: 0.0149998665}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 10
-    - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-      position: {x: 1.8637695, y: 0.57749987}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 11
-    - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
-      position: {x: 1.965332, y: 0.85093737}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 12
-    - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
-      position: {x: 1.965332, y: 0.35093737}
-      angle: 38
-      scale: {x: 1, y: 1}
-      order: 13
-    - sprite: {fileID: -2269149579862216338, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
-      position: {x: 1.887207, y: 1.3431249}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 14
-    buttons: 1
-  - parts:
-    - sprite: {fileID: -3512372814037852556, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
-      position: {x: 2.076233, y: 0.59312487}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 9
-    - sprite: {fileID: -6400537313937794628, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
-      position: {x: 2.248108, y: 0.0149998665}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 10
-    - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-      position: {x: 2.279358, y: 0.54624987}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 11
-    - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
-      position: {x: 2.3809204, y: 0.81968737}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 12
-    - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
-      position: {x: 2.3340454, y: 0.35093737}
-      angle: 38
-      scale: {x: 1, y: 1}
-      order: 13
-    - sprite: {fileID: -2269149579862216338, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
-      position: {x: 2.3027954, y: 1.3118749}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 14
-    buttons: 1
-  - parts:
-    - sprite: {fileID: 3823719140751658726, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
-      position: {x: 2.4918213, y: 0.60874987}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 9
-    - sprite: {fileID: 7915226757052898778, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
-      position: {x: 2.6480713, y: 0.0149998665}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 10
-    - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-      position: {x: 2.6949463, y: 0.56187487}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 11
-    - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
-      position: {x: 2.7965088, y: 0.83531237}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 12
-    - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
-      position: {x: 2.8746338, y: 0.36656237}
-      angle: 38
-      scale: {x: 1, y: 1}
-      order: 13
-    - sprite: {fileID: -1421708338753143036, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
-      position: {x: 2.7183838, y: 1.3274999}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 14
-    buttons: 1
-  - parts:
-    - sprite: {fileID: 9074264575806114558, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
-      position: {x: 2.8917236, y: 0.62437487}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 9
-    - sprite: {fileID: -8027691884368038174, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
-      position: {x: 3.0479736, y: 0.0149998665}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 10
-    - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-      position: {x: 3.0948486, y: 0.57749987}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 11
-    - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
-      position: {x: 3.1964111, y: 0.85093737}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 12
-    - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
-      position: {x: 3.3526611, y: 0.46031237}
-      angle: 38
-      scale: {x: 1, y: 1}
-      order: 13
-    - sprite: {fileID: -1421708338753143036, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
-      position: {x: 3.1182861, y: 1.3431249}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 14
-    buttons: 1
-  - parts:
-    - sprite: {fileID: 9074264575806114558, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
-      position: {x: 3.276001, y: 0.62437487}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 9
-    - sprite: {fileID: -3710670924457604171, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
-      position: {x: 3.447876, y: 0.0149998665}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 10
-    - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-      position: {x: 3.479126, y: 0.57749987}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 11
-    - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
-      position: {x: 3.5806885, y: 0.85093737}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 12
-    - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
-      position: {x: 3.7525635, y: 0.53843737}
+      position: {x: 1.4715576, y: 0.44468743}
       angle: 38
       scale: {x: 1, y: 1}
       order: 13
     - sprite: {fileID: 3647716162544004011, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
-      position: {x: 3.5025635, y: 1.3431249}
+      position: {x: 1.2371826, y: 1.3274999}
       angle: 0
       scale: {x: 1, y: 1}
       order: 14
+    root: {x: 1.1981201, y: 0.7149999}
+    buttons: 1
+  - parts:
+    - sprite: {fileID: 9074264575806114558, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
+      position: {x: 1.4105225, y: 0.62437487}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 9
+    - sprite: {fileID: 736213189225295222, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
+      position: {x: 1.5980225, y: 0.0149998665}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 10
+    - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
+      position: {x: 1.6136475, y: 0.57749987}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 11
+    - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
+      position: {x: 1.71521, y: 0.85093737}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 12
+    - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
+      position: {x: 1.71521, y: 0.35093737}
+      angle: 38
+      scale: {x: 1, y: 1}
+      order: 13
+    - sprite: {fileID: 3647716162544004011, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+      position: {x: 1.637085, y: 1.3431249}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 14
+    root: {x: 1.5980225, y: 0.71499985}
     buttons: 1
   - parts:
     - sprite: {fileID: 4566730809689656136, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
-      position: {x: 3.6759033, y: 0.59312487}
+      position: {x: 1.8260498, y: 0.59312487}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 9
+    - sprite: {fileID: -6400537313937794628, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
+      position: {x: 1.9979248, y: 0.0149998665}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 10
+    - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
+      position: {x: 2.0291748, y: 0.54624987}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 11
+    - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
+      position: {x: 2.1307373, y: 0.81968737}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 12
+    - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
+      position: {x: 2.0838623, y: 0.35093737}
+      angle: 38
+      scale: {x: 1, y: 1}
+      order: 13
+    - sprite: {fileID: -1334015535974242680, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+      position: {x: 2.0526123, y: 1.3118749}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 14
+    root: {x: 1.9979248, y: 0.71499985}
+    buttons: 1
+  - parts:
+    - sprite: {fileID: -3512372814037852556, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
+      position: {x: 2.2260132, y: 0.59312487}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 9
+    - sprite: {fileID: -1176002405587147432, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
+      position: {x: 2.3978882, y: 0.0149998665}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 10
+    - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
+      position: {x: 2.4291382, y: 0.54624987}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 11
+    - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
+      position: {x: 2.5307007, y: 0.81968737}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 12
+    - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
+      position: {x: 2.5307007, y: 0.33531237}
+      angle: 38
+      scale: {x: 1, y: 1}
+      order: 13
+    - sprite: {fileID: -1334015535974242680, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+      position: {x: 2.4525757, y: 1.3118749}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 14
+    root: {x: 2.3978882, y: 0.71499985}
+    buttons: 1
+  - parts:
+    - sprite: {fileID: -3512372814037852556, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
+      position: {x: 2.6416016, y: 0.60874987}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 9
+    - sprite: {fileID: 7915226757052898778, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
+      position: {x: 2.7978516, y: 0.0149998665}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 10
+    - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
+      position: {x: 2.8447266, y: 0.56187487}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 11
+    - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
+      position: {x: 2.946289, y: 0.83531237}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 12
+    - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
+      position: {x: 3.024414, y: 0.36656237}
+      angle: 38
+      scale: {x: 1, y: 1}
+      order: 13
+    - sprite: {fileID: -2269149579862216338, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+      position: {x: 2.868164, y: 1.3274999}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 14
+    root: {x: 2.7978516, y: 0.71499985}
+    buttons: 1
+  - parts:
+    - sprite: {fileID: 3823719140751658726, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
+      position: {x: 3.041504, y: 0.62437487}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 9
+    - sprite: {fileID: -8027691884368038174, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
+      position: {x: 3.197754, y: 0.0149998665}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 10
+    - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
+      position: {x: 3.244629, y: 0.57749987}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 11
+    - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
+      position: {x: 3.3461914, y: 0.85093737}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 12
+    - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
+      position: {x: 3.5024414, y: 0.46031237}
+      angle: 38
+      scale: {x: 1, y: 1}
+      order: 13
+    - sprite: {fileID: -2269149579862216338, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+      position: {x: 3.2680664, y: 1.3431249}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 14
+    root: {x: 3.197754, y: 0.71499985}
+    buttons: 1
+  - parts:
+    - sprite: {fileID: 3823719140751658726, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
+      position: {x: 3.4257812, y: 0.6243748}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 9
+    - sprite: {fileID: -3710670924457604171, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
+      position: {x: 3.5976562, y: 0.014999807}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 10
+    - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
+      position: {x: 3.6289062, y: 0.5774998}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 11
+    - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
+      position: {x: 3.7304688, y: 0.8509373}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 12
+    - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
+      position: {x: 3.9023438, y: 0.5384373}
+      angle: 38
+      scale: {x: 1, y: 1}
+      order: 13
+    - sprite: {fileID: -1421708338753143036, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+      position: {x: 3.6523438, y: 1.3431249}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 14
+    root: {x: 3.5976562, y: 0.7149998}
+    buttons: 1
+  - parts:
+    - sprite: {fileID: 9074264575806114558, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
+      position: {x: 3.8257446, y: 0.59312487}
       angle: 0
       scale: {x: 1, y: 1}
       order: 9
     - sprite: {fileID: -120082931947863227, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
-      position: {x: 3.8477783, y: 0.0149998665}
+      position: {x: 3.9976196, y: 0.0149998665}
       angle: 0
       scale: {x: 1, y: 1}
       order: 10
     - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-      position: {x: 3.8790283, y: 0.54624987}
+      position: {x: 4.0288696, y: 0.54624987}
       angle: 0
       scale: {x: 1, y: 1}
       order: 11
     - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
-      position: {x: 3.9805908, y: 0.81968737}
+      position: {x: 4.130432, y: 0.81968737}
       angle: 0
       scale: {x: 1, y: 1}
       order: 12
     - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
-      position: {x: 4.152466, y: 0.55406237}
+      position: {x: 4.302307, y: 0.55406237}
       angle: 38
       scale: {x: 1, y: 1}
       order: 13
-    - sprite: {fileID: 3647716162544004011, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
-      position: {x: 3.9024658, y: 1.3118749}
+    - sprite: {fileID: -1421708338753143036, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+      position: {x: 4.052307, y: 1.3118749}
       angle: 0
       scale: {x: 1, y: 1}
       order: 14
+    root: {x: 3.9976196, y: 0.71499985}
     buttons: 1
   - parts:
-    - sprite: {fileID: 4566730809689656136, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
-      position: {x: 4.0759277, y: 0.59312487}
+    - sprite: {fileID: 9074264575806114558, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
+      position: {x: 4.225708, y: 0.59312487}
       angle: 0
       scale: {x: 1, y: 1}
       order: 9
     - sprite: {fileID: -8945482352318487286, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
-      position: {x: 4.2478027, y: 0.0149998665}
+      position: {x: 4.397583, y: 0.0149998665}
       angle: 0
       scale: {x: 1, y: 1}
       order: 10
     - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-      position: {x: 4.2790527, y: 0.54624987}
+      position: {x: 4.428833, y: 0.54624987}
       angle: 0
       scale: {x: 1, y: 1}
       order: 11
     - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
-      position: {x: 4.380615, y: 0.81968737}
+      position: {x: 4.5303955, y: 0.81968737}
       angle: 0
       scale: {x: 1, y: 1}
       order: 12
     - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
-      position: {x: 4.55249, y: 0.50718737}
+      position: {x: 4.7022705, y: 0.50718737}
       angle: 38
       scale: {x: 1, y: 1}
       order: 13
-    - sprite: {fileID: -1334015535974242680, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
-      position: {x: 4.30249, y: 1.3118749}
+    - sprite: {fileID: 3647716162544004011, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+      position: {x: 4.4522705, y: 1.3118749}
       angle: 0
       scale: {x: 1, y: 1}
       order: 14
+    root: {x: 4.397583, y: 0.71499985}
     buttons: 1
   - parts:
-    - sprite: {fileID: -3512372814037852556, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
-      position: {x: 4.460266, y: 0.60874987}
+    - sprite: {fileID: 4566730809689656136, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
+      position: {x: 4.6099854, y: 0.60874987}
       angle: 0
       scale: {x: 1, y: 1}
       order: 9
     - sprite: {fileID: -5866300521285599216, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
-      position: {x: 4.647766, y: 0.0149998665}
+      position: {x: 4.7974854, y: 0.0149998665}
       angle: 0
       scale: {x: 1, y: 1}
       order: 10
     - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-      position: {x: 4.663391, y: 0.56187487}
+      position: {x: 4.8131104, y: 0.56187487}
       angle: 0
       scale: {x: 1, y: 1}
       order: 11
     - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
-      position: {x: 4.7649536, y: 0.83531237}
+      position: {x: 4.914673, y: 0.83531237}
       angle: 0
       scale: {x: 1, y: 1}
       order: 12
     - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
-      position: {x: 4.9212036, y: 0.44468737}
+      position: {x: 5.070923, y: 0.44468737}
       angle: 38
       scale: {x: 1, y: 1}
       order: 13
-    - sprite: {fileID: -1334015535974242680, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
-      position: {x: 4.6868286, y: 1.3274999}
+    - sprite: {fileID: 3647716162544004011, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+      position: {x: 4.836548, y: 1.3274999}
       angle: 0
       scale: {x: 1, y: 1}
       order: 14
+    root: {x: 4.7974854, y: 0.71499985}
     buttons: 1
   - parts:
-    - sprite: {fileID: -3512372814037852556, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
-      position: {x: 4.8601074, y: 0.62437487}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 9
-    - sprite: {fileID: 8520237977262914431, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
-      position: {x: 5.0476074, y: 0.0149998665}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 10
-    - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-      position: {x: 5.0632324, y: 0.57749987}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 11
-    - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
-      position: {x: 5.164795, y: 0.85093737}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 12
-    - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
-      position: {x: 5.24292, y: 0.38218737}
-      angle: 38
-      scale: {x: 1, y: 1}
-      order: 13
-    - sprite: {fileID: -2269149579862216338, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
-      position: {x: 5.08667, y: 1.3431249}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 14
-    buttons: 1
-  - parts:
-    - sprite: {fileID: 3823719140751658726, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
-      position: {x: 5.260071, y: 0.62437487}
+    - sprite: {fileID: 4566730809689656136, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
+      position: {x: 5.0099487, y: 0.62437487}
       angle: 0
       scale: {x: 1, y: 1}
       order: 9
     - sprite: {fileID: 736213189225295222, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
-      position: {x: 5.447571, y: 0.0149998665}
+      position: {x: 5.1974487, y: 0.0149998665}
       angle: 0
       scale: {x: 1, y: 1}
       order: 10
     - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-      position: {x: 5.463196, y: 0.57749987}
+      position: {x: 5.2130737, y: 0.57749987}
       angle: 0
       scale: {x: 1, y: 1}
       order: 11
     - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
-      position: {x: 5.5647583, y: 0.85093737}
+      position: {x: 5.314636, y: 0.85093737}
       angle: 0
       scale: {x: 1, y: 1}
       order: 12
     - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
-      position: {x: 5.5647583, y: 0.35093737}
+      position: {x: 5.314636, y: 0.35093737}
       angle: 38
       scale: {x: 1, y: 1}
       order: 13
-    - sprite: {fileID: -2269149579862216338, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
-      position: {x: 5.4866333, y: 1.3431249}
+    - sprite: {fileID: -1334015535974242680, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+      position: {x: 5.236511, y: 1.3431249}
       angle: 0
       scale: {x: 1, y: 1}
       order: 14
+    root: {x: 5.1974487, y: 0.71499985}
     buttons: 1
   - parts:
-    - sprite: {fileID: 3823719140751658726, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
-      position: {x: 5.675659, y: 0.59312487}
+    - sprite: {fileID: -3512372814037852556, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
+      position: {x: 5.425476, y: 0.59312487}
       angle: 0
       scale: {x: 1, y: 1}
       order: 9
     - sprite: {fileID: -6400537313937794628, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
-      position: {x: 5.847534, y: 0.0149998665}
+      position: {x: 5.597351, y: 0.0149998665}
       angle: 0
       scale: {x: 1, y: 1}
       order: 10
     - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-      position: {x: 5.878784, y: 0.54624987}
+      position: {x: 5.628601, y: 0.54624987}
       angle: 0
       scale: {x: 1, y: 1}
       order: 11
     - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
-      position: {x: 5.9803467, y: 0.81968737}
+      position: {x: 5.7301636, y: 0.81968737}
       angle: 0
       scale: {x: 1, y: 1}
       order: 12
     - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
-      position: {x: 5.9334717, y: 0.35093737}
+      position: {x: 5.6832886, y: 0.35093737}
       angle: 38
       scale: {x: 1, y: 1}
       order: 13
-    - sprite: {fileID: -1421708338753143036, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
-      position: {x: 5.9022217, y: 1.3118749}
+    - sprite: {fileID: -1334015535974242680, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+      position: {x: 5.6520386, y: 1.3118749}
       angle: 0
       scale: {x: 1, y: 1}
       order: 14
+    root: {x: 5.597351, y: 0.71499985}
     buttons: 1
   - parts:
-    - sprite: {fileID: 9074264575806114558, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
-      position: {x: 6.0911865, y: 0.6087498}
+    - sprite: {fileID: 3823719140751658726, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
+      position: {x: 5.8254395, y: 0.5931249}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 9
+    - sprite: {fileID: -1176002405587147432, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
+      position: {x: 5.9973145, y: 0.014999926}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 10
+    - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
+      position: {x: 6.0285645, y: 0.5462499}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 11
+    - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
+      position: {x: 6.130127, y: 0.8196874}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 12
+    - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
+      position: {x: 6.130127, y: 0.33531243}
+      angle: 38
+      scale: {x: 1, y: 1}
+      order: 13
+    - sprite: {fileID: -2269149579862216338, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+      position: {x: 6.052002, y: 1.3118749}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 14
+    root: {x: 5.9973145, y: 0.7149999}
+    buttons: 1
+  - parts:
+    - sprite: {fileID: 3823719140751658726, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
+      position: {x: 6.240967, y: 0.60874987}
       angle: 0
       scale: {x: 1, y: 1}
       order: 9
     - sprite: {fileID: 7915226757052898778, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
-      position: {x: 6.2474365, y: 0.014999807}
+      position: {x: 6.397217, y: 0.0149998665}
       angle: 0
       scale: {x: 1, y: 1}
       order: 10
     - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-      position: {x: 6.2943115, y: 0.5618748}
+      position: {x: 6.444092, y: 0.56187487}
       angle: 0
       scale: {x: 1, y: 1}
       order: 11
     - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
-      position: {x: 6.395874, y: 0.8353123}
+      position: {x: 6.5456543, y: 0.83531237}
       angle: 0
       scale: {x: 1, y: 1}
       order: 12
     - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
-      position: {x: 6.473999, y: 0.3665623}
+      position: {x: 6.6237793, y: 0.36656237}
       angle: 38
       scale: {x: 1, y: 1}
       order: 13
-    - sprite: {fileID: -1421708338753143036, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
-      position: {x: 6.317749, y: 1.3274999}
+    - sprite: {fileID: -2269149579862216338, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+      position: {x: 6.4675293, y: 1.3274999}
       angle: 0
       scale: {x: 1, y: 1}
       order: 14
+    root: {x: 6.397217, y: 0.71499985}
     buttons: 1
   - parts:
-    - sprite: {fileID: 4566730809689656136, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
-      position: {x: 6.49115, y: 0.62437487}
+    - sprite: {fileID: 9074264575806114558, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
+      position: {x: 6.64093, y: 0.6243749}
       angle: 0
       scale: {x: 1, y: 1}
       order: 9
     - sprite: {fileID: -8027691884368038174, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
-      position: {x: 6.6474, y: 0.0149998665}
+      position: {x: 6.79718, y: 0.014999926}
       angle: 0
       scale: {x: 1, y: 1}
       order: 10
     - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-      position: {x: 6.694275, y: 0.57749987}
+      position: {x: 6.844055, y: 0.5774999}
       angle: 0
       scale: {x: 1, y: 1}
       order: 11
     - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
-      position: {x: 6.7958374, y: 0.85093737}
+      position: {x: 6.9456177, y: 0.8509374}
       angle: 0
       scale: {x: 1, y: 1}
       order: 12
     - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
-      position: {x: 6.9520874, y: 0.46031237}
+      position: {x: 7.1018677, y: 0.46031243}
       angle: 38
       scale: {x: 1, y: 1}
       order: 13
-    - sprite: {fileID: 3647716162544004011, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
-      position: {x: 6.7177124, y: 1.3431249}
+    - sprite: {fileID: -1421708338753143036, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+      position: {x: 6.8674927, y: 1.3431249}
       angle: 0
       scale: {x: 1, y: 1}
       order: 14
+    root: {x: 6.79718, y: 0.7149999}
     buttons: 1
   - parts:
-    - sprite: {fileID: 4566730809689656136, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
-      position: {x: 6.875366, y: 0.62437487}
+    - sprite: {fileID: 9074264575806114558, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
+      position: {x: 7.0252075, y: 0.62437487}
       angle: 0
       scale: {x: 1, y: 1}
       order: 9
     - sprite: {fileID: -3710670924457604171, guid: 1b3fe93d7dad7470eafe4b174332bdc3, type: 3}
-      position: {x: 7.047241, y: 0.0149998665}
+      position: {x: 7.1970825, y: 0.0149998665}
       angle: 0
       scale: {x: 1, y: 1}
       order: 10
     - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-      position: {x: 7.078491, y: 0.57749987}
+      position: {x: 7.2283325, y: 0.57749987}
       angle: 0
       scale: {x: 1, y: 1}
       order: 11
     - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
-      position: {x: 7.1800537, y: 0.85093737}
+      position: {x: 7.329895, y: 0.85093737}
       angle: 0
       scale: {x: 1, y: 1}
       order: 12
     - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
-      position: {x: 7.3519287, y: 0.53843737}
+      position: {x: 7.50177, y: 0.53843737}
       angle: 38
       scale: {x: 1, y: 1}
       order: 13
-    - sprite: {fileID: 3647716162544004011, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
-      position: {x: 7.1019287, y: 1.3431249}
+    - sprite: {fileID: -1421708338753143036, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+      position: {x: 7.25177, y: 1.3431249}
       angle: 0
       scale: {x: 1, y: 1}
       order: 14
+    root: {x: 7.1970825, y: 0.71499985}
+    buttons: 0
+  - parts:
+    - sprite: {fileID: -7387036523286569313, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
+      position: {x: 6.9956055, y: 0.63999987}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 9
+    - sprite: {fileID: 8500633432562001547, guid: ef910f800c8c74728a8846536886bada, type: 3}
+      position: {x: 7.1987305, y: 0.0149998665}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 10
+    - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
+      position: {x: 7.1987305, y: 0.59312487}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 11
+    - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
+      position: {x: 7.300293, y: 0.86656237}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 12
+    - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
+      position: {x: 7.440918, y: 0.38218737}
+      angle: 38
+      scale: {x: 1, y: 1}
+      order: 13
+    - sprite: {fileID: -2189248542342226285, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+      position: {x: 7.222168, y: 1.3587499}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 14
+    root: {x: 7.1987305, y: 0.71499985}
     buttons: 0
   - parts:
     - sprite: {fileID: -7387036523286569313, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
@@ -808,75 +865,12 @@ MonoBehaviour:
       angle: 38
       scale: {x: 1, y: 1}
       order: 13
-    - sprite: {fileID: 4749598614312377608, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+    - sprite: {fileID: -2189248542342226285, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
       position: {x: 7.222229, y: 1.3587499}
       angle: 0
       scale: {x: 1, y: 1}
       order: 14
-    buttons: 0
-  - parts:
-    - sprite: {fileID: -7387036523286569313, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
-      position: {x: 6.9957275, y: 0.63999987}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 9
-    - sprite: {fileID: 8500633432562001547, guid: ef910f800c8c74728a8846536886bada, type: 3}
-      position: {x: 7.1988525, y: 0.0149998665}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 10
-    - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-      position: {x: 7.1988525, y: 0.59312487}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 11
-    - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
-      position: {x: 7.300415, y: 0.86656237}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 12
-    - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
-      position: {x: 7.44104, y: 0.38218737}
-      angle: 38
-      scale: {x: 1, y: 1}
-      order: 13
-    - sprite: {fileID: 4749598614312377608, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
-      position: {x: 7.22229, y: 1.3587499}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 14
-    buttons: 0
-  - parts:
-    - sprite: {fileID: -7387036523286569313, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
-      position: {x: 7.0113525, y: 0.63999987}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 9
-    - sprite: {fileID: -7549335425600575895, guid: ef910f800c8c74728a8846536886bada, type: 3}
-      position: {x: 7.1988525, y: 0.0149998665}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 10
-    - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-      position: {x: 7.2144775, y: 0.59312487}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 11
-    - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
-      position: {x: 7.31604, y: 0.86656237}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 12
-    - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
-      position: {x: 7.44104, y: 0.38218737}
-      angle: 38
-      scale: {x: 1, y: 1}
-      order: 13
-    - sprite: {fileID: -54239855365429207, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
-      position: {x: 7.237915, y: 1.3587499}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 14
+    root: {x: 7.1987915, y: 0.71499985}
     buttons: 0
   - parts:
     - sprite: {fileID: -7387036523286569313, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
@@ -904,14 +898,81 @@ MonoBehaviour:
       angle: 38
       scale: {x: 1, y: 1}
       order: 13
-    - sprite: {fileID: -54239855365429207, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+    - sprite: {fileID: 4749598614312377608, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
       position: {x: 7.237854, y: 1.3587499}
       angle: 0
       scale: {x: 1, y: 1}
       order: 14
+    root: {x: 7.1987915, y: 0.71499985}
     buttons: 0
   - parts:
-    - sprite: {fileID: 2923070733032869938, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
+    - sprite: {fileID: -7387036523286569313, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
+      position: {x: 7.0112915, y: 0.63999987}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 9
+    - sprite: {fileID: -7549335425600575895, guid: ef910f800c8c74728a8846536886bada, type: 3}
+      position: {x: 7.1987915, y: 0.0149998665}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 10
+    - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
+      position: {x: 7.2144165, y: 0.59312487}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 11
+    - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
+      position: {x: 7.315979, y: 0.86656237}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 12
+    - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
+      position: {x: 7.440979, y: 0.38218737}
+      angle: 38
+      scale: {x: 1, y: 1}
+      order: 13
+    - sprite: {fileID: 4749598614312377608, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+      position: {x: 7.237854, y: 1.3587499}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 14
+    root: {x: 7.1987915, y: 0.71499985}
+    buttons: 0
+  - parts:
+    - sprite: {fileID: -7387036523286569313, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
+      position: {x: 7.0112305, y: 0.6243748}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 9
+    - sprite: {fileID: 5818587912670043488, guid: ef910f800c8c74728a8846536886bada, type: 3}
+      position: {x: 7.1987305, y: 0.014999807}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 10
+    - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
+      position: {x: 7.2143555, y: 0.5774998}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 11
+    - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
+      position: {x: 7.315918, y: 0.8509373}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 12
+    - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
+      position: {x: 7.456543, y: 0.3821873}
+      angle: 38
+      scale: {x: 1, y: 1}
+      order: 13
+    - sprite: {fileID: -54239855365429207, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+      position: {x: 7.237793, y: 1.3431249}
+      angle: 0
+      scale: {x: 1, y: 1}
+      order: 14
+    root: {x: 7.1987305, y: 0.7149998}
+    buttons: 0
+  - parts:
+    - sprite: {fileID: -7387036523286569313, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
       position: {x: 7.0112915, y: 0.62437487}
       angle: 0
       scale: {x: 1, y: 1}
@@ -936,73 +997,43 @@ MonoBehaviour:
       angle: 38
       scale: {x: 1, y: 1}
       order: 13
-    - sprite: {fileID: -3706486703923404039, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+    - sprite: {fileID: -54239855365429207, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
       position: {x: 7.237854, y: 1.3431249}
       angle: 0
       scale: {x: 1, y: 1}
       order: 14
+    root: {x: 7.1987915, y: 0.71499985}
     buttons: 0
   - parts:
     - sprite: {fileID: 2923070733032869938, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
-      position: {x: 7.0112915, y: 0.6243748}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 9
-    - sprite: {fileID: 5818587912670043488, guid: ef910f800c8c74728a8846536886bada, type: 3}
-      position: {x: 7.1987915, y: 0.014999807}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 10
-    - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-      position: {x: 7.2144165, y: 0.5774998}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 11
-    - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
-      position: {x: 7.315979, y: 0.8509373}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 12
-    - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
-      position: {x: 7.456604, y: 0.3821873}
-      angle: 38
-      scale: {x: 1, y: 1}
-      order: 13
-    - sprite: {fileID: -3706486703923404039, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
-      position: {x: 7.237854, y: 1.3431249}
-      angle: 0
-      scale: {x: 1, y: 1}
-      order: 14
-    buttons: 0
-  - parts:
-    - sprite: {fileID: 2923070733032869938, guid: b28a7f0451b5a45d6b01c439118cfbc8, type: 3}
-      position: {x: 6.9957275, y: 0.62437487}
+      position: {x: 6.9956055, y: 0.6243748}
       angle: 0
       scale: {x: 1, y: 1}
       order: 9
     - sprite: {fileID: 2203930215613255170, guid: ef910f800c8c74728a8846536886bada, type: 3}
-      position: {x: 7.1988525, y: 0.0149998665}
+      position: {x: 7.1987305, y: 0.014999807}
       angle: 0
       scale: {x: 1, y: 1}
       order: 10
     - sprite: {fileID: 8693571640305861347, guid: 3b1aa77478dc2442fa31fa5d50514bac, type: 3}
-      position: {x: 7.1988525, y: 0.57749987}
+      position: {x: 7.1987305, y: 0.5774998}
       angle: 0
       scale: {x: 1, y: 1}
       order: 11
     - sprite: {fileID: 7129342520331111622, guid: 176a1200aea274cd99a1c5a699ddf117, type: 3}
-      position: {x: 7.300415, y: 0.85093737}
+      position: {x: 7.300293, y: 0.8509373}
       angle: 0
       scale: {x: 1, y: 1}
       order: 12
     - sprite: {fileID: -1839339545963491105, guid: aa818fb0859ab4a03b1bef7ee2205dc9, type: 3}
-      position: {x: 7.456665, y: 0.36656237}
+      position: {x: 7.456543, y: 0.3665623}
       angle: 38
       scale: {x: 1, y: 1}
       order: 13
-    - sprite: {fileID: -2189248542342226285, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
-      position: {x: 7.22229, y: 1.3431249}
+    - sprite: {fileID: -3706486703923404039, guid: 6facad8dbc55542699ef71c29b2c5c80, type: 3}
+      position: {x: 7.222168, y: 1.3431249}
       angle: 0
       scale: {x: 1, y: 1}
       order: 14
+    root: {x: 7.1987305, y: 0.7149998}
     buttons: 0

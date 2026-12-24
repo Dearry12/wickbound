@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 // Bara yang sedang melayang. Menempel di lantai atau di musuh, lalu menjadi bara biasa.
@@ -10,6 +11,11 @@ public class ThrownEmber : MonoBehaviour
 
     // Bara Dash lahir setinggi badan Kindler. Bara lempar juga, supaya aturan ledaknya sama.
     private const float BodyHeight = 0.7f;
+
+    private static readonly List<ThrownEmber> active = new List<ThrownEmber>();
+
+    // Dibaca pelita dan air.
+    public static IReadOnlyList<ThrownEmber> Active => active;
 
     private CombatTuning tuning;
     private Ember emberPrefab;
@@ -37,6 +43,12 @@ public class ThrownEmber : MonoBehaviour
         transform.position = position;
         effect = EffectPlayer.Play("ember_throw", position, facing, transform);
     }
+
+    private void OnEnable() => active.Add(this);
+    private void OnDisable() => active.Remove(this);
+
+    // Jatuh ke air.
+    public void PutOut() => Finish();
 
     private void FixedUpdate()
     {
@@ -82,6 +94,8 @@ public class ThrownEmber : MonoBehaviour
 
         foreach (RaycastHit2D hit in Physics2D.CircleCastAll(position, Radius, step.normalized, step.magnitude, groundLayer))
         {
+            if (hit.collider.TryGetComponent(out Door _)) continue; // lolos di sela jeruji
+
             float top = hit.collider.bounds.max.y;
             bool isAbove = position.y - Radius >= top - 0.1f;
 

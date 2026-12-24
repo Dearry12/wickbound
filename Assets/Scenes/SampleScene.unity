@@ -16162,7 +16162,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0d54da501c034a279606a7d17b11652, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HudBoss
-  boss: {fileID: 1633362879}
+  bosses:
+  - {fileID: 1633362879}
+  title: {fileID: 1372862832}
   fuse: {fileID: 2055393152}
   flame: {fileID: 1298077218}
   frames:

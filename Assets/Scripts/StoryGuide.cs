@@ -6,6 +6,7 @@ public class StoryGuide : MonoBehaviour
 {
     [SerializeField] private LessonLog log;
     [SerializeField] private KindlerHealth player;
+    [SerializeField] private Furnace furnace; // boleh kosong
     [SerializeField] private StoryHint[] hints; // yang lebih atas didahulukan
 
     [SerializeField] private float gap = 3f;       // jeda antara dua petunjuk
@@ -30,17 +31,21 @@ public class StoryGuide : MonoBehaviour
 
         foreach (StoryHint hint in hints)
         {
-            if (PowerMoment.IsShowing) hint.Hide(); // nama kemampuan baru tidak ditumpuk tulisan lain
+            if (PowerMoment.IsShowing || IsOver) hint.Hide(); // nama kemampuan baru tidak ditumpuk tulisan lain
             bool isShown = hint == current;
             hint.Show(isShown, isShown && !log.IsDone(hint.Lesson)); // tombolnya hilang begitu gerakannya dilakukan
         }
     }
+
+    // Tungku sudah menyala: tidak ada lagi yang perlu diajarkan.
+    private bool IsOver => furnace != null && furnace.IsLit;
 
     private void Continue()
     {
         shownTime += Time.deltaTime;
         bool isRead = shownTime >= readTime;
         bool isDone = log.IsDone(current.Lesson);
+        if (!isDone) current.Practice(player.transform.position);
 
         // Gerakannya sudah dilakukan: kalimatnya tetap ada sampai sempat terbaca.
         bool isWanted = isDone ? !isRead : current.Contains(player.transform.position);
@@ -70,7 +75,7 @@ public class StoryGuide : MonoBehaviour
 
     private bool IsInterrupted(StoryHint hint, bool isRead)
     {
-        if (!GameSave.Data.hints || player.IsDying || CarvingText.AnyVisible || PowerMoment.IsShowing) return true;
+        if (!GameSave.Data.hints || player.IsDying || CarvingText.AnyVisible || PowerMoment.IsShowing || IsOver) return true;
 
         // Melawan boss selalu berarti bertarung, jadi cukup menunggu sampai ia tidak menyerang.
         if (hint.IsDuringBossFight) return isRead && Enemy.AnyStriking;

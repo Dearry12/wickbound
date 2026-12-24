@@ -19,6 +19,7 @@ public class EchoClip : ScriptableObject
     public struct Frame
     {
         public Part[] parts;
+        public Vector2 root; // letak Kindler, dari titik awal gerakan
         public int buttons; // satu bit untuk setiap GameAction
     }
 

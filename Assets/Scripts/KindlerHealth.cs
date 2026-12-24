@@ -107,6 +107,16 @@ public class KindlerHealth : MonoBehaviour
         movement.Teleport(position);
     }
 
+    // Air dan kegelapan: terbentuk lagi di tempat aman terdekat, tanpa kehilangan Wax Seal.
+    public void ReturnTo(Vector2 position)
+    {
+        if (IsDying) return;
+
+        invulnerableTimer = invulnerableTime;
+        movement.Teleport(position);
+        Respawned?.Invoke();
+    }
+
     // Wax Seals habis: api padam dulu, baru Kindler terbentuk lagi di checkpoint.
     private void Die()
     {

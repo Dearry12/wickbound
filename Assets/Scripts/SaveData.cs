@@ -8,7 +8,7 @@ public class SaveData
 {
     // Versi tata letak level. Simpanan dari level lama menunjuk ke tempat yang sudah tidak ada.
     // Harus 0 di sini: file lama tidak punya field ini, jadi terbaca sebagai 0.
-    public const int CurrentLevel = 1;
+    public const int CurrentLevel = 2;
     public int level;
 
     public bool hasProgress;
@@ -16,6 +16,8 @@ public class SaveData
     public List<string> litBraziers = new List<string>();
     public List<string> brokenKnots = new List<string>();
     public bool bossDefeated;
+    public bool taperDefeated;                          // The First Taper
+    public List<string> warmEffigies = new List<string>(); // warga tersembunyi yang sudah dihangatkan
     public List<string> weapons = new List<string>(); // kosong di simpanan lama: hanya Taper
     public string weapon = "";                        // yang sedang dipegang
     public List<string> lessons = new List<string>(); // yang sudah pernah diajarkan, lihat LessonLog
@@ -26,6 +28,10 @@ public class SaveData
     public bool vibration = true;
     public bool hints = true;
     public bool reduceFlashes; // tanpa getaran kamera dan kilatan terang
+
+    // Simpanan dari level enam ruangan: tungkunya sama, tetapi letaknya sudah pindah.
+    // Tidak ikut ditulis ke file.
+    [NonSerialized] public bool hasOldCheckpoint;
 
     public float MusicVolume => musicVolume < 0f ? volume : musicVolume;
 }

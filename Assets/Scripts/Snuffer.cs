@@ -5,7 +5,7 @@ using UnityEngine;
 // Fase 1 punya pola tetap yang bisa dipelajari: Hantam, Sapu, lalu jeda untuk bernapas.
 // Fase 2: ia memadamkan arena dan kebal. Setelah semua pelita menyala lagi, ia berlutut
 // sebentar, dan satu Burst atau Heavy Strike mengakhiri pertarungan.
-public class Snuffer : Enemy
+public class Snuffer : Enemy, IBoss
 {
     private enum State { Waiting, Walk, SlamWindup, Slam, Stuck, SweepWindup, Sweep, HoodReturn, Breather, Darken, Collapse, Kneel }
 
@@ -72,6 +72,7 @@ public class Snuffer : Enemy
     public event Action Slammed;
 
     // Dibaca oleh UI: sudah melihat pemain dan belum kalah.
+    public TextId Title => TextId.Snuffer;
     public bool IsFighting => awake && Health > 0;
 
     // Isi bar boss. Di fase 2 yang tersisa bukan nyawa, tetapi pelita yang masih padam.

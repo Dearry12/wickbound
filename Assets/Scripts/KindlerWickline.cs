@@ -219,6 +219,9 @@ public class KindlerWickline : MonoBehaviour, IKindlerMove
     private Target FindTarget()
     {
         Vector2 aim = KindlerInput.Aim;
+
+        // Hanya kiri atau kanan: sedikit ke atas, supaya pelita di atas kepala tetap terpilih sambil berlari.
+        if (aim.x != 0f && aim.y == 0f) aim = new Vector2(aim.x, 0.6f).normalized;
         Target best = default;
         float bestScore = float.PositiveInfinity;
 

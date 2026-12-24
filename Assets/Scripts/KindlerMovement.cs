@@ -72,6 +72,7 @@ public class KindlerMovement : MonoBehaviour
     private float plungeControl;
     private float fallSpeed;
     private IKindlerMove takenBy; // gerakan khusus yang sedang memegang kendali
+    private float carrySpeed;     // kecepatan rakit yang sedang diinjak
     private float momentum;       // kecepatan mendatar yang melebihi lari, 0 kalau tidak ada
 
     // Dibaca oleh script lain, hanya bisa diubah dari sini.
@@ -121,7 +122,8 @@ public class KindlerMovement : MonoBehaviour
     private void FixedUpdate()
     {
         Vector2 velocity = body.linearVelocity;
-        IsGrounded = TouchesGround();
+        IsGrounded = TouchesGround(out Raft raft);
+        if (IsGrounded) carrySpeed = raft != null ? raft.Velocity.x : 0f;
         CheckLanding(velocity.y);
 
         if (moveInput != 0f && takenBy == null) facing = Mathf.Sign(moveInput);
@@ -195,7 +197,7 @@ public class KindlerMovement : MonoBehaviour
         }
 
         IsPlunging = false;
-        velocity.x = ApplyMomentum(velocity.x);
+        velocity.x = ApplyMomentum(velocity.x - carrySpeed) + carrySpeed;
         velocity.y = ApplyJump(velocity.y);
 
         body.gravityScale = velocity.y < 0f ? gravityScale * fallMultiplier : gravityScale;
@@ -314,6 +316,7 @@ public class KindlerMovement : MonoBehaviour
         IsPlunging = false;
         knockbackTimer = 0f;
         fallSpeed = 0f;
+        carrySpeed = 0f;
         body.position = position;
         transform.position = position; // Langsung, supaya musuh tidak sempat melihat posisi lama.
         body.linearVelocity = Vector2.zero;
@@ -406,11 +409,13 @@ public class KindlerMovement : MonoBehaviour
         fallSpeed = 0f;
     }
 
-    private bool TouchesGround()
+    private bool TouchesGround(out Raft raft)
     {
         Bounds bounds = box.bounds;
         var feet = new Vector2(bounds.center.x, bounds.min.y);
         var size = new Vector2(bounds.size.x * 0.9f, 0.1f);
-        return Physics2D.OverlapBox(feet, size, 0f, groundLayer) != null;
+        Collider2D ground = Physics2D.OverlapBox(feet, size, 0f, groundLayer);
+        raft = ground != null ? ground.GetComponent<Raft>() : null;
+        return ground != null;
     }
 }

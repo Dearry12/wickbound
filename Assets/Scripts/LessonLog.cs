@@ -5,7 +5,8 @@ using UnityEngine;
 public enum Lesson
 {
     Move, Jump, Dash, Strike, EmberBurst, Rest, BreakKnot, EmberThrow, UpStrike, ReturnCinder,
-    PlungeStrike, HeavyStrike, Wildfire, FlashDash, LightsOut, LightLamps, PassFlame, Melt, Wickline, FuseRide
+    PlungeStrike, HeavyStrike, Wildfire, FlashDash, LightsOut, LightLamps, PassFlame, Melt, Wickline, FuseRide,
+    SendLight, LowFlame, HoldDark, VoiceHigher, VoiceQuick, ComeHome
 }
 
 // Mencatat gerakan yang sudah pernah dilakukan pemain, dengan sengaja ataupun tidak.
@@ -13,11 +14,15 @@ public enum Lesson
 public class LessonLog : MonoBehaviour
 {
     [SerializeField] private KindlerMovement player;
-    [SerializeField] private Enemy firstEnemy;
+    [SerializeField] private Enemy firstEnemy; // boleh kosong: Burst langsung boleh diajarkan
+    [SerializeField] private Enemy firstTaper; // boleh kosong
     [SerializeField] private SootKnot knot;
     [SerializeField] private Snuffer snuffer;
     [SerializeField] private Lamp[] lamps;
     [SerializeField] private PowerMoment moment;
+
+    // Ledakan yang tidak disengaja sebelum tempat latihannya belum dihitung bisa, supaya tetap dijelaskan di sana.
+    [SerializeField] private float burstTaughtFromX;
 
     [Header("Bantuan yang menunggu")]
     [SerializeField] private int hitsBeforeFlashHint = 3;
@@ -33,6 +38,8 @@ public class LessonLog : MonoBehaviour
     private KindlerMelt melt;
     private KindlerWickline wickline;
     private KindlerFuse fuse;
+    private KindlerWick wick;
+    private bool wasLow; // api hampir padam sejak pukulan terakhir
     private bool firstEnemyFell;
     private int hitsTaken;
     private float darkTime;
@@ -48,6 +55,7 @@ public class LessonLog : MonoBehaviour
         melt = player.GetComponent<KindlerMelt>();
         wickline = player.GetComponent<KindlerWickline>();
         fuse = player.GetComponent<KindlerFuse>();
+        wick = player.GetComponent<KindlerWick>();
     }
 
     private void Start()
@@ -74,7 +82,7 @@ public class LessonLog : MonoBehaviour
         wickline.Thrown += OnLineThrown;
         fuse.Started += OnFuseStarted;
         knot.Broken += OnKnotBroken;
-        firstEnemy.Defeated += OnFirstEnemyFell;
+        if (firstEnemy != null) firstEnemy.Defeated += OnFirstEnemyFell;
         CinderBlob.Returned += OnCinderReturned;
         foreach (Lamp lamp in lamps) lamp.Lit += OnLampLit;
     }
@@ -95,7 +103,7 @@ public class LessonLog : MonoBehaviour
         wickline.Thrown -= OnLineThrown;
         fuse.Started -= OnFuseStarted;
         knot.Broken -= OnKnotBroken;
-        firstEnemy.Defeated -= OnFirstEnemyFell;
+        if (firstEnemy != null) firstEnemy.Defeated -= OnFirstEnemyFell;
         CinderBlob.Returned -= OnCinderReturned;
         foreach (Lamp lamp in lamps) lamp.Lit -= OnLampLit;
     }
@@ -103,6 +111,7 @@ public class LessonLog : MonoBehaviour
     private void Update()
     {
         if (Mathf.Abs(player.Velocity.x) > 1f) Finish(Lesson.Move);
+        wasLow = wick.Model.State == WickState.Fading;
         darkTime = snuffer.IsDark ? darkTime + Time.deltaTime : 0f;
     }
 
@@ -113,12 +122,15 @@ public class LessonLog : MonoBehaviour
     {
         switch (lesson)
         {
-            case Lesson.EmberBurst: return firstEnemyFell;
+            case Lesson.EmberBurst: return firstEnemy == null || firstEnemyFell;
             case Lesson.EmberThrow: return skills.Has(Skill.EmberThrow);
             case Lesson.Wildfire: return skills.Has(Skill.Wildfire);
             case Lesson.PassFlame: return weapons.Owned.Count > 1;
             case Lesson.FlashDash: return hitsTaken >= hitsBeforeFlashHint;
             case Lesson.LightsOut: return snuffer.IsDark;
+            case Lesson.LowFlame: return wick.Model.State == WickState.Fading;
+            case Lesson.VoiceQuick: return firstTaper != null && firstTaper.IsDefeated;
+            case Lesson.ComeHome: return snuffer.IsDefeated;
             case Lesson.LightLamps: return darkTime >= lampHintDelay;
             default: return true;
         }
@@ -135,7 +147,6 @@ public class LessonLog : MonoBehaviour
     private void OnJumped() => Finish(Lesson.Jump);
     private void OnDashed() => Finish(Lesson.Dash);
     private void OnPlunged() => Finish(Lesson.PlungeStrike);
-    private void OnExploded(Vector2 position, bool isHot) => Finish(Lesson.EmberBurst);
     private void OnHurt() => hitsTaken++;
     private void OnMelted() => Finish(Lesson.Melt);
     private void OnLineThrown() => Finish(Lesson.Wickline);
@@ -148,8 +159,14 @@ public class LessonLog : MonoBehaviour
     private void OnLampLit() => Finish(Lesson.LightLamps);
     private void OnSkillUsed(Skill skill) => Finish(skill == Skill.EmberThrow ? Lesson.EmberThrow : Lesson.Wildfire);
 
+    private void OnExploded(Vector2 position, bool isHot)
+    {
+        if (position.x >= burstTaughtFromX) Finish(Lesson.EmberBurst);
+    }
+
     private void OnStruck(bool hitSomething)
     {
+        if (hitSomething && wasLow) Finish(Lesson.LowFlame);
         Finish(strike.IsHeavy ? Lesson.HeavyStrike : strike.IsUpward ? Lesson.UpStrike : Lesson.Strike);
     }
 
