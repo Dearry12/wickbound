@@ -78,13 +78,14 @@ public class AudioManager : MonoBehaviour
         ambience.volume = ambienceVolume * masterVolume * MusicVolume * (1f - duck);
     }
 
-    // Aman dipanggil walaupun scene tidak punya AudioManager.
-    public static void Play(Sound sound)
+    // Aman dipanggil walaupun scene tidak punya AudioManager, atau suaranya belum diisi.
+    // pitch: 1 seperti rekamannya, lebih besar terdengar lebih kecil dan cepat.
+    public static void Play(Sound sound, float pitch = 1f)
     {
-        if (instance != null && sound.clips.Length > 0) instance.PlaySound(sound);
+        if (instance != null && sound?.clips != null && sound.clips.Length > 0) instance.PlaySound(sound, pitch);
     }
 
-    private void PlaySound(Sound sound)
+    private void PlaySound(Sound sound, float pitch)
     {
         // Waktu tanpa skala, karena hit stop menghentikan Time.time.
         float now = Time.unscaledTime;
@@ -100,7 +101,7 @@ public class AudioManager : MonoBehaviour
         voice.clip = ChooseClip(sound.clips);
         voice.bypassEffects = sound.staysClear;
         voice.volume = sound.volume * masterVolume * EffectsVolume;
-        voice.pitch = 1f + Random.Range(-sound.pitchVariation, sound.pitchVariation);
+        voice.pitch = pitch * (1f + Random.Range(-sound.pitchVariation, sound.pitchVariation));
         voice.Play();
     }
 

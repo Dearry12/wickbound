@@ -1,6 +1,7 @@
 using System.Text;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.XInput;
 using UnityEngine.UI;
 
 // Baris di Settings: nama controller yang terbaca, atau "not detected".
@@ -28,6 +29,7 @@ public class ControllerLabel : MonoBehaviour
     private static string NameOf(Gamepad gamepad)
     {
         string name = string.IsNullOrEmpty(gamepad.description.product) ? gamepad.displayName : gamepad.description.product;
+        if (name == "Controller" && gamepad is XInputController) name = "Xbox Controller"; // macOS tidak menulis mereknya
         var clean = new StringBuilder();
         foreach (char letter in name)
         {

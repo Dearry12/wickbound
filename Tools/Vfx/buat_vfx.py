@@ -618,6 +618,29 @@ def _(f, k, N):
     if k < 2: splat(f, [30, 46][k], 15, ramp=COLD, n=13, core=.2)
     Sparks(105, 26, (0, TAU), (9, 15), (6, 11), grav=0, start=1, r0=26, ramp=COLD).draw(f, k)
 
+# ---- Benturan setiap senjata. Taper memakai "hit". ----
+@fx("hit_twin", 80, 80, 40, 40, 6, note="Twin Sparks kena: dua goresan tipis bersilang")
+def _(f, k, N):
+    for i, a in enumerate((.75, -.75)):
+        q = k - i                                      # goresan kedua menyusul satu frame
+        if not 0 <= q < 4: continue
+        u = f.x * math.cos(a) + f.y * math.sin(a); s = np.abs(-f.x * math.sin(a) + f.y * math.cos(a))
+        L = [22, 32, 30, 22][q]; w = [4.5, 4, 2.6, 1.4][q]
+        f.paint(1 - np.abs(u) / L - s / w, FIRE[2:], [0, .15, .4])
+    Sparks(141, 9, (0, TAU), (5, 9), (2, 5), grav=.1, r0=5).draw(f, k)
+
+@fx("hit_match", 176, 64, 40, 32, 7, note="Long Match kena: tembus lurus ke belakang sasaran")
+def _(f, k, N):
+    if k < 2: star(f, [17, 11][k], [4, 3][k])
+    thrust(f, k, N, 124, [8, 8, 7, 5, 4, 3, 2][k], 4, x0=-14)
+    Sparks(142, 10, (-.22, .22), (8, 15), (3, 6), grav=.05, r0=8, at=(20, 0)).draw(f, k)
+
+@fx("hit_ladle", 192, 160, 84, 76, 10, note="Wax Ladle kena: hantaman lebar dan lilin yang terciprat")
+def _(f, k, N):
+    if k < 3: splat(f, [34, 48, 40][k], 61 + k, n=9, core=[.5, .4, .24][k])
+    if 1 <= k < 8: broken_ring(f, 26 + 36 * ease((k - 1) / 6), [6, 5, 4, 3, 2.5, 2, 1.5][k - 1], 3, .8 - k * .06, squash=.75)
+    wax(f, k, 143, 16, (6, 0), start=0)
+
 def main():
     os.makedirs(OUT, exist_ok=True); meta = {}
     if ONLY: meta = json.load(open(f"{OUT}/vfx.json"))["effects"]

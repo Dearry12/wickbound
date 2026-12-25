@@ -24,6 +24,7 @@ public class CombatFeel : MonoBehaviour
     private float heldScale = 1f; // selama pemain memilih senjata
     private float shakeTimer;
     private float shakeStrength;
+    private Vector2 shakePush;
 
     private void Awake()
     {
@@ -40,6 +41,13 @@ public class CombatFeel : MonoBehaviour
     public void PlayStrike()
     {
         Play(strikeStop, strikeShake);
+    }
+
+    // Pukulan dengan bobot senjatanya sendiri. push: kamera terdorong sejauh dan ke arah ini, lalu kembali.
+    public void PlayWeapon(float stop, float shake, Vector2 push)
+    {
+        Play(stop, shake);
+        shakePush = GameSave.Data.reduceFlashes ? Vector2.zero : push;
     }
 
     public void PlayBurst()
@@ -90,6 +98,7 @@ public class CombatFeel : MonoBehaviour
         }
 
         shakeTimer = shakeDuration;
+        shakePush = Vector2.zero;
         shakeStrength = GameSave.Data.reduceFlashes ? 0f : shake;
     }
 
@@ -113,7 +122,8 @@ public class CombatFeel : MonoBehaviour
         if (shakeTimer > 0f)
         {
             shakeTimer -= Time.unscaledDeltaTime;
-            offset = Random.insideUnitCircle * (shakeStrength * Mathf.Max(shakeTimer, 0f) / shakeDuration);
+            float left = Mathf.Max(shakeTimer, 0f) / shakeDuration;
+            offset = (Random.insideUnitCircle * shakeStrength + shakePush) * left;
         }
 
         // Posisi lokal: getaran menumpang di atas gerakan CameraRig, tidak menimpanya.

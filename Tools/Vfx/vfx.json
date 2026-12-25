@@ -921,6 +921,66 @@
    ],
    "seconds": 0.267,
    "note": "Wax Ladle ke atas"
+  },
+  "hit_twin": {
+   "file": "fx_hit_twin.png",
+   "cell": [
+    160,
+    160
+   ],
+   "frames": 5,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    80,
+    80
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "seconds": 0.167,
+   "note": "Twin Sparks kena: dua goresan tipis bersilang"
+  },
+  "hit_match": {
+   "file": "fx_hit_match.png",
+   "cell": [
+    352,
+    128
+   ],
+   "frames": 7,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    80,
+    64
+   ],
+   "pivot": [
+    0.22727,
+    0.5
+   ],
+   "seconds": 0.233,
+   "note": "Long Match kena: tembus lurus ke belakang sasaran"
+  },
+  "hit_ladle": {
+   "file": "fx_hit_ladle.png",
+   "cell": [
+    384,
+    320
+   ],
+   "frames": 10,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    168,
+    152
+   ],
+   "pivot": [
+    0.4375,
+    0.475
+   ],
+   "seconds": 0.333,
+   "note": "Wax Ladle kena: hantaman lebar dan lilin yang terciprat"
   }
  }
 }

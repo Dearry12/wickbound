@@ -29,6 +29,7 @@ public class LessonLog : MonoBehaviour
     [SerializeField] private float lampHintDelay = 12f;
 
     private readonly HashSet<Lesson> done = new HashSet<Lesson>();
+    private readonly HashSet<Lesson> shown = new HashSet<Lesson>(); // petunjuknya sudah tampil
     private KindlerStrike strike;
     private KindlerPlunge plunge;
     private KindlerSkills skills;
@@ -74,6 +75,7 @@ public class LessonLog : MonoBehaviour
         strike.Struck += OnStruck;
         plunge.Started += OnPlunged;
         ignition.Exploded += OnExploded;
+        ignition.Shot += OnEmberShot;
         skills.Used += OnSkillUsed;
         health.Hurt += OnHurt;
         health.Rested += OnRested;
@@ -95,6 +97,7 @@ public class LessonLog : MonoBehaviour
         strike.Struck -= OnStruck;
         plunge.Started -= OnPlunged;
         ignition.Exploded -= OnExploded;
+        ignition.Shot -= OnEmberShot;
         skills.Used -= OnSkillUsed;
         health.Hurt -= OnHurt;
         health.Rested -= OnRested;
@@ -116,6 +119,22 @@ public class LessonLog : MonoBehaviour
     }
 
     public bool IsDone(Lesson lesson) => done.Contains(lesson);
+
+    // Gerakan yang mudah terpakai tanpa sengaja. Baru dihitung bisa kalau dilakukan setelah petunjuknya tampil,
+    // supaya satu tombol yang salah tekan tidak menghapus tutorialnya.
+    public static readonly Lesson[] MustBeShown = { Lesson.Melt, Lesson.Wickline, Lesson.FuseRide, Lesson.EmberThrow };
+
+    public static bool NeedsPractice(Lesson lesson) => System.Array.IndexOf(MustBeShown, lesson) >= 0;
+
+    public void MarkShown(Lesson lesson)
+    {
+        shown.Add(lesson);
+    }
+
+    private void FinishIfShown(Lesson lesson)
+    {
+        if (shown.Contains(lesson)) Finish(lesson);
+    }
 
     // Apakah hal ini sudah ada gunanya diajarkan sekarang?
     public bool IsReady(Lesson lesson)
@@ -148,16 +167,21 @@ public class LessonLog : MonoBehaviour
     private void OnDashed() => Finish(Lesson.Dash);
     private void OnPlunged() => Finish(Lesson.PlungeStrike);
     private void OnHurt() => hitsTaken++;
-    private void OnMelted() => Finish(Lesson.Melt);
-    private void OnLineThrown() => Finish(Lesson.Wickline);
-    private void OnFuseStarted() => Finish(Lesson.FuseRide);
+    private void OnMelted() => FinishIfShown(Lesson.Melt);
+    private void OnLineThrown() => FinishIfShown(Lesson.Wickline);
+    private void OnFuseStarted() => FinishIfShown(Lesson.FuseRide);
     private void OnPassed() => Finish(Lesson.PassFlame);
     private void OnRested() => Finish(Lesson.Rest);
     private void OnKnotBroken() => Finish(Lesson.BreakKnot);
     private void OnFirstEnemyFell() => firstEnemyFell = true;
     private void OnCinderReturned() => Finish(Lesson.ReturnCinder);
     private void OnLampLit() => Finish(Lesson.LightLamps);
-    private void OnSkillUsed(Skill skill) => Finish(skill == Skill.EmberThrow ? Lesson.EmberThrow : Lesson.Wildfire);
+    private void OnEmberShot(Vector2 position) => FinishIfShown(Lesson.EmberThrow); // melempar saja belum cukup
+
+    private void OnSkillUsed(Skill skill)
+    {
+        if (skill == Skill.Wildfire) Finish(Lesson.Wildfire);
+    }
 
     private void OnExploded(Vector2 position, bool isHot)
     {

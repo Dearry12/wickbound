@@ -15,7 +15,6 @@ public class BurstMarks : MonoBehaviour
 
     [Header("Ikon Strike di atas musuh")]
     [SerializeField] private Material iconMaterial;
-    [SerializeField] private int burstsUntilKnown = 10; // setelah sekian Burst ikonnya tidak perlu lagi
 
     [Header("Rumus yang muncul lagi")]
     [SerializeField] private BurstFormula reminder;
@@ -23,6 +22,10 @@ public class BurstMarks : MonoBehaviour
     [SerializeField] private float fightGap = 5f;       // tidak memukul selama ini berarti pertarungannya selesai
     [SerializeField] private float reminderTime = 4f;
     [SerializeField] private float reminderHeight = 2.4f;
+
+    // Lingkaran jarak nyala terlihat kalau ada sasaran sedekat ini dari baranya.
+    private const float RingRange = 5f;
+    private const float RingLight = 0.55f;
 
     private const float LineWidth = 1f / 32f;
     private static readonly Vector2[] Sides = { Vector2.up, Vector2.down, Vector2.left, Vector2.right };
@@ -34,6 +37,9 @@ public class BurstMarks : MonoBehaviour
     }
 
     private readonly List<Mark> marks = new List<Mark>();
+    private readonly List<SpriteRenderer> rings = new List<SpriteRenderer>();
+    private Sprite ringPicture;
+    private SpriteRenderer shotIcon; // di atas bara yang bisa dipukul sekarang
     private readonly List<Collider2D> ready = new List<Collider2D>();
     private Ignition ignition;
     private int strikes;
@@ -47,6 +53,11 @@ public class BurstMarks : MonoBehaviour
     private void Awake()
     {
         ignition = player.GetComponent<Ignition>();
+        gameObject.AddComponent<BurstWords>().Setup(player, iconMaterial);
+        ringPicture = DrawRing(tuning.igniteRadius);
+        shotIcon = CreatePart("Shot Icon", iconMaterial);
+        shotIcon.sortingOrder = 29;
+        shotIcon.enabled = false;
     }
 
     private void OnEnable()
@@ -65,10 +76,7 @@ public class BurstMarks : MonoBehaviour
     {
         strikes = 0;
         reminderTimer = 0f;
-        if (GameSave.Data.bursts >= burstsUntilKnown) return;
-
-        GameSave.Data.bursts++;
-        if (GameSave.IsTracking) GameSave.Write();
+        GameSave.Data.bursts++; // ikut tersimpan di tungku berikutnya
     }
 
     private void OnHit(Vector2 position, bool isBurst)
@@ -96,6 +104,8 @@ public class BurstMarks : MonoBehaviour
         FindReady();
         for (int i = 0; i < ready.Count; i++) Draw(TakeMark(i), ready[i]);
         for (int i = ready.Count; i < marks.Count; i++) Hide(marks[i]);
+        DrawRings();
+        DrawShotIcon();
 
         reminderTimer -= Time.deltaTime;
         reminder.Show(reminderTimer > 0f ? BurstFormula.Step.All : BurstFormula.Step.None);
@@ -112,7 +122,7 @@ public class BurstMarks : MonoBehaviour
             // Lingkarannya lebih besar dari jarak nyala, karena jarak dihitung dari tengah badan.
             foreach (Collider2D hit in Physics2D.OverlapCircleAll(ember.transform.position, tuning.igniteRadius, enemyLayer))
             {
-                if (ready.Contains(hit) || !CanBurst(hit)) continue;
+                if (ready.Contains(hit) || !Ignition.CanBurst(hit)) continue;
                 if (Ember.FindNearest(hit.bounds, tuning.igniteRadius, out _) == null) continue;
                 ready.Add(hit);
             }
@@ -121,12 +131,75 @@ public class BurstMarks : MonoBehaviour
         foreach (Collider2D hit in ready) Ember.FindNearest(hit.bounds, tuning.igniteRadius, out _).IsReady = true;
     }
 
-    private static bool CanBurst(Collider2D hit)
+    // Lingkaran putus-putus di sekitar bara: musuh yang masuk ke dalamnya bisa diledakkan.
+    private void DrawRings()
     {
-        if (!hit.TryGetComponent(out IStrikeTarget target) || target is CinderBlob) return false;
-        if (target is Lamp lamp) return !lamp.IsLit;
-        if (target is EmberLamp emberLamp) return !emberLamp.IsLit;
-        return !(target is Enemy enemy) || enemy.IsOpenToBurst;
+        int used = 0;
+        foreach (Ember ember in Ember.Active)
+        {
+            if (ember.IsFlying || !HasTargetNear(ember.transform.position)) continue;
+
+            if (used == rings.Count)
+            {
+                SpriteRenderer created = CreatePart("Ring", iconMaterial);
+                created.sprite = ringPicture;
+                created.sortingOrder = 1;
+                rings.Add(created);
+            }
+
+            SpriteRenderer ring = rings[used++];
+            ring.enabled = true;
+            ring.transform.position = PixelArt.Snap(ember.transform.position, PixelArt.World);
+            ring.color = new Color(outlineColor.r, outlineColor.g, outlineColor.b, ember.IsReady ? 1f : RingLight);
+        }
+
+        for (int i = used; i < rings.Count; i++) rings[i].enabled = false;
+    }
+
+    private bool HasTargetNear(Vector2 point)
+    {
+        foreach (Collider2D hit in Physics2D.OverlapCircleAll(point, RingRange, enemyLayer))
+        {
+            if (Ignition.CanBurst(hit)) return true;
+        }
+
+        return false;
+    }
+
+    // Bara di depan Kindler juga bisa dipukul walaupun tidak ada musuh di dekatnya.
+    private void DrawShotIcon()
+    {
+        Ember ember = ready.Count == 0 && !KindlerInput.IsBlocked ? player.EmberInReach : null;
+        shotIcon.enabled = ember != null;
+        if (ember == null) return;
+
+        ember.IsReady = true;
+        shotIcon.sprite = ButtonIcons.Get(GameAction.Strike, KindlerInput.Device);
+        Vector2 place = (Vector2)ember.transform.position + new Vector2(-shotIcon.sprite.bounds.center.x, 0.5f);
+        shotIcon.transform.position = PixelArt.Snap(place, PixelArt.World);
+    }
+
+    // Digambar sekali saat mulai, supaya ukurannya selalu sama dengan aturannya.
+    private static Sprite DrawRing(float radius)
+    {
+        const int Dashes = 16;
+        int pixels = Mathf.RoundToInt(radius * PixelArt.World);
+        int size = pixels * 2 + 1;
+        var texture = new Texture2D(size, size, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point };
+        texture.SetPixels32(new Color32[size * size]);
+
+        int steps = pixels * 8;
+        for (int i = 0; i < steps; i++)
+        {
+            float turn = (float)i / steps;
+            if (Mathf.Repeat(turn * Dashes, 1f) > 0.5f) continue;
+
+            float angle = turn * Mathf.PI * 2f;
+            texture.SetPixel(pixels + Mathf.RoundToInt(Mathf.Cos(angle) * pixels), pixels + Mathf.RoundToInt(Mathf.Sin(angle) * pixels), Color.white);
+        }
+
+        texture.Apply();
+        return Sprite.Create(texture, new Rect(0f, 0f, size, size), Vector2.one * 0.5f, PixelArt.World);
     }
 
     private void Draw(Mark mark, Collider2D target)
@@ -149,7 +222,7 @@ public class BurstMarks : MonoBehaviour
             line.transform.localScale = body.transform.lossyScale;
         }
 
-        mark.icon.enabled = GameSave.Data.bursts < burstsUntilKnown;
+        mark.icon.enabled = true;
         mark.icon.sprite = ButtonIcons.Get(GameAction.Strike, KindlerInput.Device);
         Bounds picture = body != null ? body.bounds : target.bounds;
         float bob = Mathf.Repeat(Time.time, 0.6f) < 0.3f ? 0f : LineWidth * 2f;

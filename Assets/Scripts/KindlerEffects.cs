@@ -30,6 +30,8 @@ public class KindlerEffects : MonoBehaviour
     [Header("Pukulan yang memantul")]
     [SerializeField] private Color blockedColor = new Color(0.42f, 0.55f, 0.80f);
 
+    private static readonly float[] HitTilt = { -20f, 25f, 0f };
+
     private KindlerStrike strike;
     private KindlerWeapons weapons;
     private Ignition ignition;
@@ -128,7 +130,9 @@ public class KindlerEffects : MonoBehaviour
     {
         if (isBurst) return;
 
-        EffectPlayer.Play("hit", position, player.Facing);
+        // Miringnya mengikuti ayunan: turun, naik, lalu lurus.
+        float tilt = strike.IsUpward ? 90f : weapons.Current.hitsStraight ? 0f : HitTilt[strike.ComboStep];
+        EffectPlayer.Play(weapons.Current.hitEffect, position, player.Facing, null, tilt * player.Facing);
         if (weapons.Current.coatTime > 0f) EffectPlayer.Play("coat", position, player.Facing);
     }
 

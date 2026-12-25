@@ -17,6 +17,8 @@ public class KindlerRig : MonoBehaviour
 
     private KindlerWeapons weapons;
     private WeaponData held;
+    private KindlerStrike strike;
+    private KindlerAnimator animator;
 
     // Data untuk frame badan yang sedang tampil.
     public BodyAnchor Current { get; private set; }
@@ -26,6 +28,24 @@ public class KindlerRig : MonoBehaviour
     private void Awake()
     {
         weapons = GetComponentInParent<KindlerWeapons>();
+        strike = GetComponentInParent<KindlerStrike>();
+        animator = GetComponent<KindlerAnimator>();
+    }
+
+    // Setiap senjata punya ayunannya sendiri: belati menggores bergantian, korek menusuk, sendok menghantam.
+    private bool TryGetSwing(out WeaponSwing swing, out float progress)
+    {
+        swing = default;
+        progress = animator.SwingProgress;
+        if (progress < 0f || held.swings == null || held.swings.Length == 0) return false;
+
+        swing = held.swings[strike.ComboStep];
+        return true;
+    }
+
+    private static Vector2 Direction(float angle)
+    {
+        return new Vector2(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad));
     }
 
     private static void Hold(SpriteRenderer item, Vector2 hand, float angle, Sprite picture)
@@ -52,8 +72,22 @@ public class KindlerRig : MonoBehaviour
         // Pivot sprite senjata ada di gagangnya, jadi ia berputar di dalam genggaman.
         // Di luar tebasan, setiap senjata dibawa dengan caranya sendiri supaya siluetnya langsung dikenali.
         bool striking = anchor.hasWeaponAngle;
-        Hold(weapon, anchor.hand, striking ? anchor.weaponAngle : held.carryAngle, anchor.isPuddle ? null : held.inHand);
-        Hold(offWeapon, anchor.offHand, held.offHandAngle, anchor.isPuddle ? null : held.inOffHand);
+        float angle = striking ? anchor.weaponAngle : held.carryAngle;
+        float offAngle = held.offHandAngle;
+        Vector2 hand = anchor.hand;
+        Vector2 offHand = anchor.offHand;
+        if (striking && TryGetSwing(out WeaponSwing swing, out float progress))
+        {
+            // Cepat di awal, lalu mereda: ujungnya sudah di sasaran saat pukulannya kena.
+            float eased = 1f - Mathf.Pow(1f - Mathf.Clamp01(progress * 1.5f), 3f);
+            float up = strike.IsUpward ? 80f : 0f;
+            angle = Mathf.Lerp(swing.from, swing.to, eased) + up;
+            hand += Direction(angle) * (swing.reach * Mathf.Sin(Mathf.Clamp01(progress * 1.2f) * Mathf.PI));
+            if (swing.offFrom != swing.offTo) offAngle = Mathf.Lerp(swing.offFrom, swing.offTo, eased) + up;
+        }
+
+        Hold(weapon, hand, angle, anchor.isPuddle ? null : held.inHand);
+        Hold(offWeapon, offHand, offAngle, anchor.isPuddle ? null : held.inOffHand);
         weapon.sortingOrder = held.carriedBehind && !striking ? behindOrder : frontOrder;
     }
 }

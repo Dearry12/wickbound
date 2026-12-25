@@ -34,8 +34,14 @@ public class Ember : MonoBehaviour
     // Bara kecil dari Twin Sparks: ledakannya lebih lemah.
     public bool IsSmall { get; private set; }
 
-    // Ada musuh yang bisa diledakkan dengan bara ini sekarang. Diisi BurstMarks, terlihat sebagai denyut.
+    // Bisa diledakkan atau dipukul sekarang. Diisi BurstMarks, terlihat sebagai denyut.
     public bool IsReady { get; set; }
+
+    // Api di senjata yang ditinggalkan menempel di sana, jadi tidak bisa dipukul.
+    public bool CanBeShot => !isPlanted && !IsFlying && carrier == null;
+
+    // Sedang melesat karena dipukul, lihat EmberShot. Selama itu umurnya tidak berjalan.
+    public bool IsFlying { get; set; }
 
     private float age;
     private float pictureTime; // tetap berjalan walaupun umurnya ditahan
@@ -81,7 +87,7 @@ public class Ember : MonoBehaviour
     // Gambar api kecil pada detik ini, untuk garis api Long Match.
     public Sprite SmallFlame(float time) => small[(int)(time / frameTime) % small.Length];
 
-    private void DropFlame()
+    public void DropFlame()
     {
         RaycastHit2D ground = Physics2D.Raycast(transform.position, Vector2.down, groundReach, groundLayer);
         if (ground) flame.transform.position = ground.point;
@@ -129,7 +135,7 @@ public class Ember : MonoBehaviour
 
     private void Update()
     {
-        if (!KeepsBurning) age += Time.deltaTime;
+        if (!KeepsBurning && !IsFlying) age += Time.deltaTime;
         pictureTime += Time.deltaTime;
 
         if (age >= lifetime)
@@ -139,7 +145,7 @@ public class Ember : MonoBehaviour
         }
 
         if (carrier != null) FollowCarrier();
-        else if (!isPlanted) StickToWax();
+        else if (!isPlanted && !IsFlying) StickToWax();
         ShowFlame();
     }
 
@@ -153,6 +159,12 @@ public class Ember : MonoBehaviour
         flame.sprite = frames[(int)(pictureTime / frameTime) % frames.Length];
         float pulse = IsReady ? 1.2f + 0.2f * Mathf.Sin(pictureTime * PulseSpeed) : 1f;
         flame.transform.localScale = new Vector3(pulse, pulse, 1f);
+    }
+
+    // Bara dari Ember Throw.
+    public void BurnFor(float seconds)
+    {
+        lifetime = seconds;
     }
 
     public void MakeSmall()

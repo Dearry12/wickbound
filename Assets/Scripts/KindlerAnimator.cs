@@ -36,9 +36,14 @@ public class KindlerAnimator : MonoBehaviour
     private float poseTimer;
     private bool wasAirborne;
     private bool isLanding;
+    private KindlerWeapons weapons;
+    private float swingTime; // panjang ayunan yang sedang diputar, 0 kalau tidak ada
 
     // Dibaca kepala, mata, api, dan syal.
     public KindlerPose Pose { get; private set; } = KindlerPose.Idle;
+
+    // 0 mulai mengayun, 1 selesai, -1 tidak sedang mengayun. Dibaca KindlerRig untuk gerak senjatanya.
+    public float SwingProgress => swingTime > 0f && poseTimer > 0f ? 1f - poseTimer / swingTime : -1f;
 
     private void Awake()
     {
@@ -49,6 +54,7 @@ public class KindlerAnimator : MonoBehaviour
         skills = GetComponentInParent<KindlerSkills>();
         passer = GetComponentInParent<KindlerPass>();
         wickline = GetComponentInParent<KindlerWickline>();
+        weapons = GetComponentInParent<KindlerWeapons>();
     }
 
     private void OnEnable()
@@ -138,7 +144,12 @@ public class KindlerAnimator : MonoBehaviour
         float start = hitSomething ? strikeWindup : 0f;
         int slash = strike.IsUpward ? 2 : strike.ComboStep + 1; // tebasan kedua mengayun naik
         Play(KindlerPose.Strike, "Kindler_Strike" + slash, start);
-        poseTimer = strikeTime - start;
+
+        // Senjata ringan mengayun lebih cepat, yang berat lebih lambat. Pukulannya sendiri tetap kena saat ditekan.
+        float length = weapons.Current.swingTime;
+        animator.speed = strikeTime / length;
+        poseTimer = length * (1f - start / strikeTime);
+        swingTime = length;
     }
 
     // Belum ada pose khusus: melempar memakai tebasan kedua, Wildfire memakai yang ketiga.
@@ -188,6 +199,8 @@ public class KindlerAnimator : MonoBehaviour
     {
         Pose = pose;
         isLanding = false;
+        swingTime = 0f;
+        animator.speed = 1f;
         animator.PlayInFixedTime(stateName, 0, startTime);
     }
 }

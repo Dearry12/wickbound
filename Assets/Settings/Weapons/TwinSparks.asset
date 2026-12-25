@@ -29,6 +29,36 @@ MonoBehaviour:
   cooldown: 0.18
   comboDamage: 010000000000000001000000i
   heavyDamage: 2
+  swings:
+  - from: 75
+    to: -55
+    offFrom: 0
+    offTo: 0
+    reach: 0
+  - from: 38
+    to: 30
+    offFrom: 85
+    offTo: -60
+    reach: 0
+  - from: 85
+    to: -65
+    offFrom: -75
+    offTo: 80
+    reach: 0.1
+  swingTime: 0.17
+  hitStop:
+  - 0.015
+  - 0.015
+  - 0.035
+  heavyStop: 0.055
+  shake: 0.025
+  kick: 0.02
+  knockbackScale: 0.6
+  hitEffect: hit_twin
+  hitsStraight: 0
+  hitPitch: 1.35
+  swingPitch: 1.3
+  alwaysHeavySound: 0
   openingDamage: 2
   openingReach: 1
   leavesTwoEmbers: 1

@@ -22,6 +22,11 @@ public class SaveData
     public string weapon = "";                        // yang sedang dipegang
     public List<string> lessons = new List<string>(); // yang sudah pernah diajarkan, lihat LessonLog
 
+    // Aturan pelajaran. Di simpanan dengan aturan lama, gerakan yang terpakai tanpa sengaja tercatat sudah bisa.
+    // Harus 0 di sini, sama seperti level.
+    public const int CurrentLessonRules = 1;
+    public int lessonRules;
+
     public int bursts;                                // jumlah Ignition Burst, lihat BurstMarks
 
     // Pengaturan, bukan progres: tetap sama saat memulai permainan baru.

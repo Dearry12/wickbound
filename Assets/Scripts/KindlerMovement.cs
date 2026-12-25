@@ -67,6 +67,8 @@ public class KindlerMovement : MonoBehaviour
     private bool owesEmber; // bara kedua yang belum ditinggalkan
     private float dashCooldownTimer;
     private Vector2 dashVelocity;
+    private float dashCarry;     // kecepatan mendatar setelah Dash selesai
+    private bool dashFromGround; // masih boleh melompat sesaat setelahnya
     private float knockbackTimer;
     private float plungeSpeed;
     private float plungeControl;
@@ -109,7 +111,7 @@ public class KindlerMovement : MonoBehaviour
         downHeld = KindlerInput.DownHeld;
         jumpHeld = KindlerInput.JumpHeld;
 
-        jumpBufferTimer -= Time.deltaTime;
+        if (!isDashing) jumpBufferTimer -= Time.deltaTime; // lompat yang ditekan selama Dash menunggu Dash selesai
         dashBufferTimer -= Time.deltaTime;
 
         // Batas minimum menjaga tombol tetap terbaca oleh FixedUpdate
@@ -144,7 +146,7 @@ public class KindlerMovement : MonoBehaviour
             canDash = true;
         }
 
-        if (takenBy != null)
+        if (takenBy != null && !TryDashOut())
         {
             takenBy.Step(Time.fixedDeltaTime);
             return;
@@ -162,9 +164,13 @@ public class KindlerMovement : MonoBehaviour
                     return;
                 }
             }
-            else
+            else if (!downHeld || velocity.y > 0f || !IsNearGround())
             {
                 StartDash();
+            }
+            else
+            {
+                dashBufferTimer = Mathf.Max(dashBufferTimer, Time.fixedDeltaTime * 2f); // sebentar lagi menapak: tunggu, lalu Melt
             }
         }
 
@@ -188,6 +194,8 @@ public class KindlerMovement : MonoBehaviour
 
             isDashing = false;
             velocity.y = 0f; // Dash ke atas berhenti tepat di jaraknya.
+            if (dashVelocity.x * moveInput > 0f) momentum = dashCarry;
+            if (dashFromGround) coyoteTimer = Mathf.Max(coyoteTimer, coyoteTime);
         }
 
         if (IsPlunging && !IsGrounded)
@@ -199,6 +207,7 @@ public class KindlerMovement : MonoBehaviour
         IsPlunging = false;
         velocity.x = ApplyMomentum(velocity.x - carrySpeed) + carrySpeed;
         velocity.y = ApplyJump(velocity.y);
+        if (!IsGrounded) ForgiveEdges(velocity);
 
         body.gravityScale = velocity.y < 0f ? gravityScale * fallMultiplier : gravityScale;
         body.linearVelocity = velocity;
@@ -218,12 +227,72 @@ public class KindlerMovement : MonoBehaviour
         }
 
         bool isOpposed = moveInput * momentum < 0f;
-        float drag = IsGrounded || isOpposed ? traversal.brake : moveInput == 0f ? traversal.airDragIdle : traversal.airDrag;
+        float drag = isOpposed ? traversal.brake
+            : IsGrounded ? (moveInput == 0f ? traversal.brake : traversal.groundDrag)
+            : moveInput == 0f ? traversal.airDragIdle : traversal.airDrag;
         momentum = Mathf.MoveTowards(momentum, run, drag * Time.fixedDeltaTime);
 
         float speed = momentum;
         if (Mathf.Approximately(momentum, run)) momentum = 0f;
         return speed;
+    }
+
+    // Dash memutus tali atau genangan, jadi gerakan-gerakan itu bisa disambung tanpa menunggu.
+    private bool TryDashOut()
+    {
+        if (dashBufferTimer <= 0f || !canDash || dashCooldownTimer > 0f || downHeld || !takenBy.TryStop()) return false;
+
+        takenBy = null;
+        if (moveInput != 0f) facing = Mathf.Sign(moveInput); // arah yang ditekan menang atas arah ayunan
+        return true;
+    }
+
+    private bool IsNearGround()
+    {
+        Bounds bounds = box.bounds;
+        return Physics2D.BoxCast(bounds.center, new Vector2(bounds.size.x * 0.9f, bounds.size.y), 0f, Vector2.down, traversal.landingMelt, groundLayer);
+    }
+
+    // Sedikit meleset dari tepi pijakan tidak menghentikan gerakannya.
+    private void ForgiveEdges(Vector2 velocity)
+    {
+        const float Check = 0.08f;
+
+        if (velocity.y > 0f && !IsFree(Vector2.up * Check))
+        {
+            for (float slip = 0.05f; slip <= traversal.cornerSlip; slip += 0.05f)
+            {
+                foreach (float side in new[] { 1f, -1f })
+                {
+                    if (side * moveInput < 0f || !IsFree(new Vector2(side * slip, Check))) continue;
+                    body.position += Vector2.right * (side * slip);
+                    return;
+                }
+            }
+        }
+        else if (velocity.y <= 0f && moveInput != 0f && !IsFree(Vector2.right * (moveInput * Check)))
+        {
+            for (float step = 0.05f; step <= traversal.ledgeStep; step += 0.05f)
+            {
+                if (!IsFree(new Vector2(0f, step)) || !IsFree(new Vector2(moveInput * Check, step))) continue;
+                body.position += new Vector2(moveInput * Check, step);
+                return;
+            }
+        }
+    }
+
+    // Tempat untuk badan penuh, digeser sejauh ini. Pijakan satu arah tidak menghalangi.
+    private bool IsFree(Vector2 shift)
+    {
+        const float Skin = 0.02f;
+
+        Bounds bounds = box.bounds;
+        foreach (Collider2D hit in Physics2D.OverlapBoxAll((Vector2)bounds.center + shift, (Vector2)bounds.size - Vector2.one * (Skin * 2f), 0f, groundLayer))
+        {
+            if (!hit.usedByEffector) return false;
+        }
+
+        return true;
     }
 
     // Sebuah gerakan khusus mengambil kendali. Dash dan yang lain berhenti.
@@ -292,7 +361,6 @@ public class KindlerMovement : MonoBehaviour
     // Terlontar ke atas setinggi height unit, dan Dash udara kembali.
     public void Bounce(float height)
     {
-        momentum = 0f;
         IsPlunging = false;
         isJumping = false;
         fallSpeed = 0f;
@@ -334,6 +402,10 @@ public class KindlerMovement : MonoBehaviour
         bool isFlash = Enemy.AnyThreatens(box.bounds, combat.flashWindow);
         bool leavesEmber = wick.Model.SpendDash(isFlash);
 
+        // Dash dari ayunan yang lebih cepat mempertahankan lajunya.
+        bool isAlong = dashVelocity.x * body.linearVelocity.x > 0f;
+        dashCarry = Mathf.Sign(dashVelocity.x) * Mathf.Max(traversal.dashExitSpeed, isAlong ? Mathf.Abs(body.linearVelocity.x) : 0f);
+        dashFromGround = coyoteTimer > 0f && dashVelocity.x != 0f;
         momentum = 0f;
         isDashing = true;
         isJumping = false;

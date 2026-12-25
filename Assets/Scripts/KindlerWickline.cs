@@ -28,6 +28,7 @@ public class KindlerWickline : MonoBehaviour, IKindlerMove
 
     private KindlerMovement movement;
     private KindlerFuse fuse;
+    private KindlerMelt melt;
     private KindlerHealth health;
     private Rigidbody2D body;
     private Target aimed;
@@ -59,6 +60,7 @@ public class KindlerWickline : MonoBehaviour, IKindlerMove
     {
         movement = GetComponent<KindlerMovement>();
         fuse = GetComponent<KindlerFuse>();
+        melt = GetComponent<KindlerMelt>();
         health = GetComponent<KindlerHealth>();
         body = GetComponent<Rigidbody2D>();
     }
@@ -70,7 +72,7 @@ public class KindlerWickline : MonoBehaviour, IKindlerMove
         buffer -= Time.deltaTime;
         if (KindlerInput.LinePressed) buffer = tuning.lineBuffer;
 
-        bool isBusy = IsOnLine || fuse.IsRiding || health.IsDying || KindlerInput.IsBlocked || movement.IsMelted;
+        bool isBusy = IsOnLine || fuse.IsRiding || health.IsDying || KindlerInput.IsBlocked || !melt.HasRoom();
         aimed = isBusy ? default : FindTarget();
         if (buffer > 0f && aimed.Exists) Throw();
 
@@ -119,7 +121,7 @@ public class KindlerWickline : MonoBehaviour, IKindlerMove
 
         if (movement.TryUseJump())
         {
-            Finish(new Vector2(body.linearVelocity.x, movement.JumpSpeed));
+            Finish(new Vector2(body.linearVelocity.x, Mathf.Max(body.linearVelocity.y, movement.JumpSpeed)));
             return;
         }
 
@@ -230,7 +232,11 @@ public class KindlerWickline : MonoBehaviour, IKindlerMove
             if (anchor.IsLit) Consider(anchor, Vector2.zero, 0f);
         }
 
-        foreach (Ember ember in Ember.Active) Consider(ember, Vector2.zero, 1.5f);
+        foreach (Ember ember in Ember.Active)
+        {
+            if (!ember.IsFlying) Consider(ember, Vector2.zero, 1.5f);
+        }
+
         foreach (Enemy enemy in Enemy.All)
         {
             if (enemy.IsLight && !enemy.IsDefeated) Consider(enemy, Vector2.zero, 2f);

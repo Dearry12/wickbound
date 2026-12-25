@@ -10,16 +10,15 @@ public class ArenaLights : MonoBehaviour
 
     private float worldIntensity;
 
-    public bool AllLit => UnlitPart <= 0f;
+    public bool AllLit => UnlitCount == 0;
 
-    // Bagian pelita yang masih padam: 1 semuanya, 0 tidak ada. Dibaca bar boss.
-    public float UnlitPart
+    public int UnlitCount
     {
         get
         {
             int unlit = 0;
             foreach (Lamp lamp in lamps) if (!lamp.IsLit) unlit++;
-            return (float)unlit / lamps.Length;
+            return unlit;
         }
     }
 

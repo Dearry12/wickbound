@@ -80,6 +80,7 @@ public class ThrownEmber : MonoBehaviour
             if (hit.isTrigger || !hit.TryGetComponent(out IStrikeTarget _)) continue;
 
             Ember ember = Instantiate(emberPrefab, position, Quaternion.identity);
+            ember.BurnFor(tuning.thrownLifetime);
             if (hit.TryGetComponent(out Enemy enemy)) ember.StickTo(enemy);
             Land();
             return true;
@@ -96,13 +97,15 @@ public class ThrownEmber : MonoBehaviour
         {
             if (hit.collider.TryGetComponent(out Door _)) continue; // lolos di sela jeruji
 
-            float top = hit.collider.bounds.max.y;
-            bool isAbove = position.y - Radius >= top - 0.1f;
+            // Dilihat dari permukaan yang disentuh, bukan dari tinggi collider-nya:
+            // lantai satu ruangan bisa berupa satu collider besar yang bertingkat.
+            bool isAbove = hit.distance > 0f && hit.normal.y > 0.5f;
 
             if (isAbove && velocity.y < 0f)
             {
-                var floor = new Vector2(hit.point.x, top);
-                Instantiate(emberPrefab, floor + Vector2.up * BodyHeight, Quaternion.identity);
+                Vector2 floor = hit.point;
+                Ember ember = Instantiate(emberPrefab, floor + Vector2.up * BodyHeight, Quaternion.identity);
+                ember.BurnFor(tuning.thrownLifetime);
                 EffectPlayer.Play("ember_land", floor);
                 Land();
                 return true;

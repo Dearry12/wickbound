@@ -14,10 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TraversalTuning
   airDrag: 5
   airDragIdle: 14
+  groundDrag: 12
   brake: 45
+  dashExitSpeed: 11
+  cornerSlip: 0.35
+  ledgeStep: 0.3
+  landingMelt: 1.2
   meltSize: {x: 1, y: 0.5}
   meltStartSpeed: 12.5
-  meltEndSpeed: 5.5
+  meltEndSpeed: 8
   meltTime: 0.55
   meltSafeTime: 0.15
   meltCooldown: 0.2
@@ -27,7 +32,7 @@ MonoBehaviour:
   lineReach: 7
   lineBurnTime: 1.6
   lineTapTime: 0.15
-  lineBuffer: 0.12
+  lineBuffer: 0.2
   lineShorten: 0.8
   linePush: 26
   lineMaxSpeed: 16
@@ -48,3 +53,4 @@ MonoBehaviour:
   fuseRegrowTime: 4
   cameraLead: 0.16
   cameraLeadMax: 2.5
+  cameraRunLead: 0.1

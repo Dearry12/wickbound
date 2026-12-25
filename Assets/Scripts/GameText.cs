@@ -57,7 +57,10 @@ public enum TextId
     PracticeDash, PracticeStrike, NoEmberNear, BurstDamage,
 
     // Controller
-    ControllerName, ControllerNone, ControllerOn, ControllerOff
+    ControllerName, ControllerNone, ControllerOn, ControllerOff,
+
+    // Burst yang lebih jelas
+    BurstShort, NeedsBurst, BossNeedsBurst, BossFinish
 }
 
 public static class GameText
@@ -180,9 +183,9 @@ public static class GameText
         { TextId.HeavyStrikeHow, "Hold, then release. Breaks crusts." },
         { TextId.PlungeStrikeHow, "In the air. Fall blade first." },
         { TextId.Burst, "IGNITION BURST" },
-        { TextId.BurstHow, "Strike an enemy beside an ember." },
+        { TextId.BurstHow, "Strike beside an ember, or strike the ember itself." },
         { TextId.FlashDashUse, "Dash as a blow lands to slow time." },
-        { TextId.EmberThrowHow, "Send an ember ahead of you." },
+        { TextId.EmberThrowHow, "Throw it, then strike it. It flies and bursts." },
         { TextId.WildfireHow, "Burn all your Wick at once." },
         { TextId.All, "ALL" },
 
@@ -240,7 +243,12 @@ public static class GameText
         { TextId.ControllerName, "Controller: " },
         { TextId.ControllerNone, "Controller: not detected" },
         { TextId.ControllerOn, "Controller connected" },
-        { TextId.ControllerOff, "Controller disconnected" }
+        { TextId.ControllerOff, "Controller disconnected" },
+
+        { TextId.BurstShort, "BURST" },
+        { TextId.NeedsBurst, "NEEDS A BURST" },
+        { TextId.BossNeedsBurst, "Only a Burst hurts him now. Every Burst counts, on him or on a lamp." },
+        { TextId.BossFinish, "FINISH HIM: Burst, or hold Strike and release." }
     };
 
     public static string Get(TextId id) => id == TextId.None ? "" : Texts[id];

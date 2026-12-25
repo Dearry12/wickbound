@@ -3,8 +3,9 @@ using UnityEngine;
 
 // Boss pertama: Kindler tua yang menolak dibakar. Senjatanya tudung pemadam raksasa.
 // Fase 1 punya pola tetap yang bisa dipelajari: Hantam, Sapu, lalu jeda untuk bernapas.
-// Fase 2: ia memadamkan arena dan kebal. Setelah semua pelita menyala lagi, ia berlutut
-// sebentar, dan satu Burst atau Heavy Strike mengakhiri pertarungan.
+// Fase 2: ia memadamkan arena, dan hanya Burst yang melukainya. Setiap Burst mengurangi satu ruas barnya,
+// baik di badannya maupun di pelita, karena cahayanya juga membakarnya. Di ruas terakhir ia berlutut,
+// lalu satu Burst atau Heavy Strike mengakhiri pertarungan.
 public class Snuffer : Enemy, IBoss
 {
     private enum State { Waiting, Walk, SlamWindup, Slam, Stuck, SweepWindup, Sweep, HoodReturn, Breather, Darken, Collapse, Kneel }
@@ -37,6 +38,8 @@ public class Snuffer : Enemy, IBoss
     [SerializeField] private float darkPauseScale = 0.85f; // jeda lebih pendek, aba-aba tetap sama
     [SerializeField] private float collapseTime = 0.5f;    // sebelum benar-benar bisa dilukai
     [SerializeField] private float kneelTime = 4f;
+    [SerializeField] private int darkSegments = 5; // yang terakhir adalah pukulan penutupnya
+    [SerializeField] private int segmentHealth = 4; // sama dengan kerusakan satu Burst
     [SerializeField] private float recoilSpeed = 5f;
     [SerializeField] private float recoilTime = 0.06f;
 
@@ -61,6 +64,7 @@ public class Snuffer : Enemy, IBoss
     private float lockedX;
     private float slamHeight;
     private bool isDark;
+    private int unlitLamps;
     private bool isRising;
     private float standingHeight;
     private bool slamsFromHigh;
@@ -75,8 +79,16 @@ public class Snuffer : Enemy, IBoss
     public TextId Title => TextId.Snuffer;
     public bool IsFighting => awake && Health > 0;
 
-    // Isi bar boss. Di fase 2 yang tersisa bukan nyawa, tetapi pelita yang masih padam.
-    public float Remaining => isDark ? arena.UnlitPart : (float)Health / MaxHealth;
+    // Isi bar boss. Di fase 2 barnya penuh lagi, terbagi dalam ruas, dan ruas terakhir menunggu pukulan penutup.
+    public float Remaining => isDark ? (LastSegment + DarkLeft) / DarkTotal : (float)Health / MaxHealth;
+    public int Segments => isDark ? darkSegments : 0;
+    public TextId Advice => !isDark || state == State.Darken ? TextId.None : IsKneeling ? TextId.BossFinish : TextId.BossNeedsBurst;
+
+    private float DarkTotal => darkSegments * segmentHealth;
+    private float LastSegment => segmentHealth;
+    private float DarkLeft => IsKneeling ? 0f : Health;
+    private bool IsKneeling => state == State.Collapse || state == State.Kneel;
+    protected override int NextPhaseHealth => IsKneeling ? 1 : (darkSegments - 1) * segmentHealth;
 
     // Fase 2: arenanya sudah ia padamkan.
     public bool IsDark => isDark;
@@ -145,7 +157,7 @@ public class Snuffer : Enemy, IBoss
     {
         float toTarget = TargetPosition.x - body.position.x;
 
-        if (isDark && arena.AllLit && !IsYielding) BeginCollapse();
+        if (isDark && !IsYielding) FeelLamps();
         Turn(toTarget);
 
         switch (state)
@@ -311,10 +323,27 @@ public class Snuffer : Enemy, IBoss
         Begin(State.Sweep, sweepTime);
     }
 
+    // Setiap pelita yang menyala membakarnya sebesar satu Burst.
+    private void FeelLamps()
+    {
+        int lit = unlitLamps - arena.UnlitCount;
+        unlitLamps = arena.UnlitCount;
+        bool isLast = arena.AllLit || lit * segmentHealth >= Health;
+        if (lit > 0) Wither(lit * segmentHealth);
+        if (isLast) BeginCollapse();
+    }
+
     // Nyawa fase 1 habis: ia tidak kalah, tetapi mulai memadamkan arena.
+    // Nyawa fase 2 habis: ia berlutut, dan pukulan berikutnya yang mengalahkannya.
     protected override bool TryStartNextPhase()
     {
-        if (arena == null || isDark) return false;
+        if (arena == null || state == State.Kneel) return false;
+
+        if (isDark)
+        {
+            BeginCollapse();
+            return true;
+        }
 
         isDark = true;
         awake = true; // juga kalau dihabisi dari jauh sebelum sempat bangun
@@ -332,6 +361,7 @@ public class Snuffer : Enemy, IBoss
         if (stateTimer > 0f) return;
 
         arena.PutOutAll();
+        unlitLamps = arena.UnlitCount;
         EffectPlayer.Play("snuff_wave", hood.transform.position);
         Ember.ExtinguishWithin(body.position, ArenaWidth);
         if (CombatFeel.Instance != null) CombatFeel.Instance.PlayImpact();
@@ -352,11 +382,13 @@ public class Snuffer : Enemy, IBoss
         Begin(State.Collapse, collapseTime);
     }
 
-    // Kesempatannya terlewat: satu pelita padam, dan pertarungan berlanjut.
+    // Kesempatannya terlewat: satu pelita padam dan satu ruas pulih, jadi satu Burst lagi membuatnya berlutut.
     private void Rise()
     {
         SetKneeling(false);
         arena.PutOutNearest(body.position);
+        unlitLamps = arena.UnlitCount;
+        SetHealth(segmentHealth);
         patternStep = 0;
         ReturnHood();
         isRising = true;
@@ -374,11 +406,12 @@ public class Snuffer : Enemy, IBoss
         Physics2D.SyncTransforms();
     }
 
-    // Selama gelap ia kebal. Hanya saat berlutut Burst atau Heavy Strike bisa menembusnya.
+    // Dalam gelap hanya Burst yang menembusnya. Saat berlutut, Heavy Strike juga.
     protected override bool CanBeHurtBy(bool isBurst, HitKind kind)
     {
         if (!isDark) return true;
-        return state == State.Kneel && (isBurst || kind == HitKind.Heavy);
+        if (state == State.Darken || state == State.Collapse) return false;
+        return isBurst || (state == State.Kneel && kind == HitKind.Heavy);
     }
 
     // Strike memantul: Kindler terdorong sedikit. Di udara tidak, supaya Plunge tetap memantul ke atas.

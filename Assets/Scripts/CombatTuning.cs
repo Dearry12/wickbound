@@ -24,6 +24,19 @@ public class CombatTuning : ScriptableObject
     public float splashRadius = 2.5f;
     public bool airBurstRestoresDash = true;
 
+    [Header("Burst beruntun: yang menyusul lebih kuat")]
+    public float streakTime = 5f;
+    public int streakDamage = 1;    // tambahan untuk setiap Burst sebelumnya
+    public int streakMaxDamage = 2;
+    public int blazeCount = 3;      // mulai dari sini ledakannya putih panas
+    public float blazeRadius = 3.5f;
+
+    [Header("Ember Shot: memukul bara")]
+    public float shotReach = 0.4f; // tebasan sedikit lebih murah hati ke bara
+    public float shotSpeed = 20f;
+    public float shotDistance = 9f;
+    public float shotRadius = 0.35f;
+
     [Header("Bara kecil dari Twin Sparks")]
     public int smallBurstDamage = 2;
     public float smallBurstWick = 20f;
@@ -66,6 +79,7 @@ public class CombatTuning : ScriptableObject
     public float throwSpeed = 12f;
     public float throwLift = 6.1f;
     public float throwGravity = 37f;
+    public float thrownLifetime = 5f; // cukup lama untuk berlari ke sana dan memukulnya
 
     [Header("Wildfire: membakar seluruh Wick")]
     public float wildfireMinWick = 70f;

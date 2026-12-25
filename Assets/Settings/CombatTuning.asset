@@ -19,11 +19,21 @@ MonoBehaviour:
   heavyKnockback: 3
   heavyReach: 0.8
   igniteRadius: 1.5
+  reflectTime: 0.12
   burstDamage: 4
   burstKnockback: 3
   splashDamage: 2
   splashRadius: 2.5
   airBurstRestoresDash: 1
+  streakTime: 5
+  streakDamage: 1
+  streakMaxDamage: 2
+  blazeCount: 3
+  blazeRadius: 3.5
+  shotReach: 0.4
+  shotSpeed: 20
+  shotDistance: 9
+  shotRadius: 0.35
   smallBurstDamage: 2
   smallBurstWick: 20
   lineHeight: 1.6
@@ -51,6 +61,7 @@ MonoBehaviour:
   throwSpeed: 12
   throwLift: 6.1
   throwGravity: 37
+  thrownLifetime: 5
   wildfireMinWick: 70
   wildfireDamage: 2
   wildfireKnockback: 3

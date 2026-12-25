@@ -56,7 +56,12 @@ public class KindlerSounds : MonoBehaviour
     private KindlerMelt melting;
     private KindlerWickline wickline;
     private KindlerFuse fuse;
+    private KindlerWeapons weapons;
     private float walked;
+
+    private const float ShotPitch = 1.3f;
+    private const float BurstPitchStep = 0.08f;
+    private const int MaxBurstSteps = 4;
 
     private void Awake()
     {
@@ -70,6 +75,7 @@ public class KindlerSounds : MonoBehaviour
         melting = GetComponent<KindlerMelt>();
         wickline = GetComponent<KindlerWickline>();
         fuse = GetComponent<KindlerFuse>();
+        weapons = GetComponent<KindlerWeapons>();
     }
 
     private void OnEnable()
@@ -84,6 +90,8 @@ public class KindlerSounds : MonoBehaviour
         plunge.Bounced += OnBounced;
         plunge.EmberHopped += OnEmberHopped;
         ignition.ChainExploded += OnChainExploded;
+        ignition.Shot += OnEmberShot;
+        ignition.ShotExploded += OnShotExploded;
         movement.FlashDashed += OnFlashDashed;
         skills.Used += OnSkillUsed;
         skills.Failed += OnSkillFailed;
@@ -111,6 +119,8 @@ public class KindlerSounds : MonoBehaviour
         plunge.Bounced -= OnBounced;
         plunge.EmberHopped -= OnEmberHopped;
         ignition.ChainExploded -= OnChainExploded;
+        ignition.Shot -= OnEmberShot;
+        ignition.ShotExploded -= OnShotExploded;
         movement.FlashDashed -= OnFlashDashed;
         skills.Used -= OnSkillUsed;
         skills.Failed -= OnSkillFailed;
@@ -146,14 +156,24 @@ public class KindlerSounds : MonoBehaviour
     private void OnJumped() => AudioManager.Play(jump);
     private void OnLanded() => AudioManager.Play(land);
     private void OnDashed() => AudioManager.Play(dash);
-    private void OnStruck(bool hitSomething) => AudioManager.Play(strikes[striker.ComboStep]);
+    private void OnStruck(bool hitSomething) => AudioManager.Play(strikes[striker.ComboStep], weapons.Current.swingPitch);
+    private void OnEmberShot(Vector2 position) => AudioManager.Play(emberThrow, ShotPitch);
 
     private void OnHit(Vector2 position, bool isBurst)
     {
+        if (isBurst)
+        {
+            // Rangkaian Burst terdengar naik.
+            AudioManager.Play(burst, 1f + Mathf.Min(ignition.Streak.Count, MaxBurstSteps) * BurstPitchStep);
+            return;
+        }
+
+        WeaponData weapon = weapons.Current;
         bool isFinisher = striker.ComboStep == KindlerStrike.ComboLength - 1;
-        AudioManager.Play(isBurst ? burst : isFinisher ? finisherHit : strikeHit);
+        AudioManager.Play(isFinisher || weapon.alwaysHeavySound ? finisherHit : strikeHit, weapon.hitPitch);
     }
 
+    private void OnShotExploded(Vector2 position) => OnHit(position, true);
     private void OnCharged() => AudioManager.Play(charged);
     private void OnPlunged() => AudioManager.Play(plungeStart);
     private void OnBounced(Vector2 position) => AudioManager.Play(plungeHit);

@@ -48,7 +48,7 @@ public class CameraFollow : MonoBehaviour
     {
         if (movement == null || traversal == null) return;
 
-        Vector2 goal = movement.IsFast ? Vector2.ClampMagnitude(movement.Velocity * traversal.cameraLead, traversal.cameraLeadMax) : Vector2.zero;
+        Vector2 goal = movement.IsFast ? Vector2.ClampMagnitude(movement.Velocity * traversal.cameraLead, traversal.cameraLeadMax) : Vector2.right * (movement.Velocity.x * traversal.cameraRunLead);
         lead = Vector2.Lerp(lead, goal, 1f - Mathf.Exp(-leadSpeed * Time.deltaTime));
     }
 

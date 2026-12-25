@@ -162,6 +162,7 @@ public class KindlerStrike : MonoBehaviour
         nextStrikeTime = Time.time + weapon.cooldown;
         lastStrikeTime = Time.time;
         IsUpward = KindlerInput.UpHeld || isRising;
+        knockback *= weapon.knockbackScale;
 
         Vector2 aim = IsUpward ? Vector2.up : Vector2.right * movement.Facing;
         Vector2 center = (Vector2)transform.position + aim * weapon.hitboxOffset;
@@ -212,12 +213,16 @@ public class KindlerStrike : MonoBehaviour
         if (burning != null) ignition.Explode(ember, burning.GetComponent<IStrikeTarget>(), movement.Facing);
         else if (targets.Count > 0) wick.Model.GainStrike(!anyWorked); // Sekali per pukulan, berapa pun musuhnya.
 
+        // Tidak ada yang bisa diledakkan: bara yang kena tebasan melesat ke depan.
+        Ember struck = burning == null ? FindStruckEmber(center, size) : null;
+        if (struck != null) ignition.Shoot(struck, IsUpward);
+
         reflectTimer = tuning.reflectTime;
         reflectOffset = center - (Vector2)transform.position;
         reflectSize = size;
 
-        PlayFeel(targets.Count > 0, burning != null);
-        Struck?.Invoke(targets.Count > 0);
+        PlayFeel(targets.Count > 0 || struck != null, burning != null);
+        Struck?.Invoke(targets.Count > 0 || struck != null);
     }
 
     // Musuh hanya kena di saat tombol ditekan. Gumpal abu bergerak cepat dan datang miring,
@@ -235,6 +240,33 @@ public class KindlerStrike : MonoBehaviour
             wick.Model.GainStrike(false);
             PlayFeel(true, false);
             Hit?.Invoke(blob.transform.position, false);
+        }
+    }
+
+    // Bara yang kena tebasan ini. Dipakai juga oleh BurstMarks, lewat CanShoot.
+    private Ember FindStruckEmber(Vector2 center, Vector2 size)
+    {
+        var area = new Bounds(center, size + Vector2.one * (tuning.shotReach * 2f));
+        Ember nearest = null;
+
+        foreach (Ember ember in Ember.Active)
+        {
+            if (!ember.CanBeShot || !area.Contains(ember.transform.position)) continue;
+            if (nearest == null || Distance(ember) < Distance(nearest)) nearest = ember;
+        }
+
+        return nearest;
+    }
+
+    private float Distance(Ember ember) => Vector2.Distance(ember.transform.position, transform.position);
+
+    // Bara yang akan melesat kalau pemain menebas ke depan sekarang.
+    public Ember EmberInReach
+    {
+        get
+        {
+            WeaponData weapon = weapons.Current;
+            return FindStruckEmber((Vector2)transform.position + Vector2.right * (movement.Facing * weapon.hitboxOffset), weapon.hitboxSize);
         }
     }
 
@@ -257,12 +289,17 @@ public class KindlerStrike : MonoBehaviour
         return burning;
     }
 
-    private static void PlayFeel(bool hitSomething, bool burst)
+    private void PlayFeel(bool hitSomething, bool burst)
     {
         if (!hitSomething || CombatFeel.Instance == null) return;
 
         if (burst) CombatFeel.Instance.PlayBurst();
-        else CombatFeel.Instance.PlayStrike();
+        else
+        {
+            WeaponData weapon = weapons.Current;
+            Vector2 push = (IsUpward ? Vector2.up : Vector2.right * movement.Facing) * weapon.kick;
+            CombatFeel.Instance.PlayWeapon(IsHeavy ? weapon.heavyStop : weapon.hitStop[ComboStep], weapon.shake, IsHeavy ? push * 2f : push);
+        }
     }
 
     // Kotak merah di Scene view, hanya untuk membantu tuning.

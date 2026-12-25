@@ -121,6 +121,7 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     // Boss bisa menolak pukulan tertentu, dan bisa punya fase berikutnya saat nyawanya habis.
     protected virtual bool CanBeHurtBy(bool isBurst, HitKind kind) => true;
     protected virtual bool TryStartNextPhase() => false;
+    protected virtual int NextPhaseHealth => 1;
 
     // Apakah Burst ada gunanya sekarang. Dibaca BurstMarks.
     public virtual bool IsOpenToBurst => !isDead && CanBeHurtBy(true, HitKind.Strike);
@@ -355,7 +356,7 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
 
         if (health <= 0 && TryStartNextPhase())
         {
-            health = 1;
+            health = NextPhaseHealth;
             return true;
         }
 
@@ -371,6 +372,20 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
         // Hanya Burst yang cukup kuat untuk membatalkan serangan musuh.
         if (isBurst) OnBurst();
         return true;
+    }
+
+    // Terluka oleh hal lain selain pukulan, misalnya cahaya pelita. Tidak pernah menghabisinya.
+    protected void Wither(int damage)
+    {
+        health = Mathf.Max(health - damage, 1);
+        flashColor = BurstColor;
+        flashTimer = flashDuration;
+        Damaged?.Invoke();
+    }
+
+    protected void SetHealth(int value)
+    {
+        health = value;
     }
 
     private void StartKnockback(float direction, float distance)

@@ -145,6 +145,10 @@ Semua senjata digambar sebagai satu sprite lurus menghadap kanan, lalu diputar o
 
 Saat Kindler cukup dekat dengan bara untuk memicu Burst, tepi senjata berkedip #FFF3C4.
 
+**Burst di dalam game (25 Desember 2026):** lingkaran putus-putus di sekitar bara menunjukkan jarak nyalanya, musuh yang bisa diledakkan mendapat garis tepi dan ikon Strike, dan ledakannya menulis BURST, BURST x2, lalu BURST x3. Ledakan ketiga dan seterusnya putih panas. Aturan lengkapnya ada di `Catatan belajar combat.md`.
+
+**Rasa tiap senjata:** Taper meninggalkan percikan, Twin Sparks dua goresan bersilang, Long Match garis yang menembus, dan Wax Ladle hantaman lebar dengan cipratan lilin.
+
 ### Pengaturan impor di Unity
 
 - Texture Type: Sprite. Sprite Mode: Multiple. Pixels Per Unit: 32.

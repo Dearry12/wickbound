@@ -52,8 +52,8 @@ public class StoryGuide : MonoBehaviour
         if (!current.HasAction && isRead) isWanted = false;
         if (isWanted && !IsInterrupted(current, isRead)) return;
 
-        // Yang sudah sempat terbaca tidak diulang.
-        if (isRead) log.Finish(current.Lesson);
+        // Yang sudah sempat terbaca tidak diulang, kecuali gerakan yang harus dicoba dulu.
+        if (isRead && !LessonLog.NeedsPractice(current.Lesson)) log.Finish(current.Lesson);
         current = null;
         nextTime = Time.time + gap;
     }
@@ -66,6 +66,7 @@ public class StoryGuide : MonoBehaviour
             if (!hint.Contains(player.transform.position) || IsInterrupted(hint, true)) continue;
 
             shownTime = 0f;
+            log.MarkShown(hint.Lesson);
             hint.Place((Vector2)player.transform.position + Vector2.up * heightAbovePlayer);
             return hint;
         }

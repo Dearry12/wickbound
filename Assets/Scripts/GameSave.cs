@@ -60,6 +60,7 @@ public static class GameSave
         try
         {
             Data.level = SaveData.CurrentLevel;
+            Data.lessonRules = SaveData.CurrentLessonRules;
             Directory.CreateDirectory(Folder);
             KeepOldLevel();
             File.WriteAllText(TempPath, JsonUtility.ToJson(Data, true));
@@ -75,6 +76,19 @@ public static class GameSave
     }
 
     private static SaveData Load()
+    {
+        SaveData loaded = LoadProgress();
+
+        // Sekali saja: tutorial yang hilang karena aturan lama ditampilkan lagi.
+        if (loaded.lessonRules < SaveData.CurrentLessonRules)
+        {
+            foreach (Lesson lesson in LessonLog.MustBeShown) loaded.lessons.Remove(lesson.ToString());
+        }
+
+        return loaded;
+    }
+
+    private static SaveData LoadProgress()
     {
         SaveData saved = Read(FilePath) ?? Read(BackupPath) ?? new SaveData();
         if (!saved.hasProgress || saved.level == SaveData.CurrentLevel) return saved;
