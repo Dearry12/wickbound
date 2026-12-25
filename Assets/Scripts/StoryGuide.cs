@@ -16,12 +16,18 @@ public class StoryGuide : MonoBehaviour
     // Musuh sedekat ini berarti sedang bertarung.
     [SerializeField] private Vector2 fightRange = new Vector2(8f, 5f);
 
+    private KindlerWickline wickline;
     private StoryHint current;
     private float shownTime;
     private float nextTime;
 
     // Dibaca oleh uji.
     public StoryHint Current => current;
+
+    private void Awake()
+    {
+        wickline = player.GetComponent<KindlerWickline>();
+    }
 
     // LateUpdate: setelah semua gerakan dan serangan di frame ini terjadi.
     private void LateUpdate()
@@ -33,6 +39,7 @@ public class StoryGuide : MonoBehaviour
         {
             if (PowerMoment.IsShowing || IsOver) hint.Hide(); // nama kemampuan baru tidak ditumpuk tulisan lain
             bool isShown = hint == current;
+            hint.IsAside = wickline.IsOnLine;
             hint.Show(isShown, isShown && !log.IsDone(hint.Lesson)); // tombolnya hilang begitu gerakannya dilakukan
         }
     }

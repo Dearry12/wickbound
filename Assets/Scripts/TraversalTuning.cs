@@ -42,7 +42,8 @@ public class TraversalTuning : ScriptableObject
     public float pullExitSpeed = 12f;
     public float pullExitLift = 8f;
     public float pullArrive = 0.7f;
-    public int markerButtonUses = 3;    // ikon tombolnya tampil selama pemakaian pertama
+    public int markerButtonUses = 3;    // di bara dan musuh, ikon tombolnya hanya tampil selama pemakaian pertama
+    public int letGoUses = 4;           // tulisan LET GO tampil selama ayunan pertama
 
     [Header("Fuse Ride: menjadi api di sepanjang sumbu ledak")]
     public float fuseCatch = 0.9f;

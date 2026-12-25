@@ -1,6 +1,7 @@
 using UnityEngine;
 
-// Gambar untuk Melt, Wickline, dan Fuse Ride. Hanya membaca, tidak mengubah gerakannya.
+// Gambar untuk Melt dan Fuse Ride. Hanya membaca, tidak mengubah gerakannya.
+// Tali dan penanda Wickline digambar oleh WicklineVisual.
 public class TraversalVisual : MonoBehaviour
 {
     [SerializeField] private TraversalTuning tuning;
@@ -16,9 +17,6 @@ public class TraversalVisual : MonoBehaviour
     [SerializeField] private Sprite[] puddle;    // dua frame menyusut, lalu empat frame meluncur
     [SerializeField] private Sprite[] smallFlame;
     [SerializeField] private Sprite[] largeFlame;
-    [SerializeField] private Sprite ring;
-    [SerializeField] private LineRenderer wick;  // bagian tali yang belum terbakar
-    [SerializeField] private LineRenderer glow;  // bagian yang sudah menyala
 
     private const float FrameTime = 0.07f;
     private const float FloorOffset = 0.7f; // dari tengah Kindler ke kakinya
@@ -29,14 +27,11 @@ public class TraversalVisual : MonoBehaviour
     private SpriteRenderer[] parts;
     private SpriteRenderer pool;
     private SpriteRenderer flame;
-    private SpriteRenderer lineFlame;
-    private SpriteRenderer marker;
-    private SpriteRenderer button;
+    private WicklineVisual rope;
     private SpriteRenderer[] trail;
     private readonly Vector2[] history = new Vector2[TrailLength];
     private float historyTimer;
     private float meltTime;
-    private float markerSize;
 
     private void Awake()
     {
@@ -44,10 +39,8 @@ public class TraversalVisual : MonoBehaviour
         parts = visual.GetComponentsInChildren<SpriteRenderer>(true);
         pool = CreatePart("Puddle", 10);
         flame = CreatePart("Flame", 14);
-        lineFlame = CreatePart("Line Flame", 15);
-        marker = CreatePart("Marker", 28);
-        marker.sprite = ring;
-        button = CreatePart("Button", 30);
+        rope = gameObject.AddComponent<WicklineVisual>();
+        rope.Setup(wickline, wickTip, tuning, material, smallFlame, guide);
         trail = new SpriteRenderer[TrailLength];
         for (int i = 0; i < TrailLength; i++) trail[i] = CreatePart("Trail", 13 - i / 5);
     }
@@ -61,8 +54,7 @@ public class TraversalVisual : MonoBehaviour
 
         ShowPuddle();
         ShowFireball();
-        ShowLine();
-        ShowMarker();
+        rope.Show();
         flame.enabled = isHidden;
     }
 
@@ -124,56 +116,6 @@ public class TraversalVisual : MonoBehaviour
             trail[i].transform.rotation = turn;
             trail[i].color = new Color(1f, 0.9f, 0.75f, 0.75f - i * 0.055f);
         }
-    }
-
-    // Api merambat dari jangkar ke kepala Kindler. Saat sampai, talinya putus.
-    private void ShowLine()
-    {
-        bool isShown = wickline.IsOnLine;
-        wick.enabled = glow.enabled = lineFlame.enabled = isShown;
-        if (!isShown) return;
-
-        Vector2 anchor = wickline.AnchorPosition;
-        Vector2 head = wickTip.position;
-        Vector2 burning = Vector2.Lerp(anchor, head, wickline.Burned);
-
-        SetLine(wick, burning, head);
-        SetLine(glow, anchor, burning);
-        lineFlame.sprite = Frame(smallFlame, 0, 4);
-        lineFlame.transform.position = PixelArt.Snap(burning);
-    }
-
-    private static void SetLine(LineRenderer line, Vector2 from, Vector2 to)
-    {
-        line.positionCount = 2;
-        line.SetPosition(0, from);
-        line.SetPosition(1, to);
-    }
-
-    // Cincin membesar di jangkar yang akan dipilih, dengan tombolnya selama beberapa pemakaian pertama.
-    private void ShowMarker()
-    {
-        bool isShown = wickline.HasAim;
-        marker.enabled = isShown;
-        button.enabled = isShown && wickline.Uses < tuning.markerButtonUses && !IsTeachingOther();
-        markerSize = Mathf.MoveTowards(markerSize, isShown ? 1f : 0f, Time.unscaledDeltaTime * 8f);
-        if (!isShown) return;
-
-        Vector2 place = wickline.AimPosition;
-        marker.transform.position = PixelArt.Snap(place);
-        marker.transform.localScale = Vector3.one * (markerSize + 1f); // dua kali cincin biasa
-        if (!button.enabled) return;
-
-        button.sprite = ButtonIcons.Get(GameAction.Line, KindlerInput.Device);
-        Vector2 corner = place + new Vector2(-button.sprite.bounds.extents.x, 0.55f);
-        button.transform.position = PixelArt.Snap(corner, PixelArt.World);
-    }
-
-    // Satu petunjuk pada satu waktu: tombol di jangkar mengalah kepada pelajaran yang sedang tampil.
-    private bool IsTeachingOther()
-    {
-        StoryHint hint = guide != null ? guide.Current : null;
-        return hint != null && hint.HasAction && hint.Lesson != Lesson.Wickline;
     }
 
     private SpriteRenderer CreatePart(string partName, int order)

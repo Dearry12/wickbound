@@ -13,9 +13,15 @@ public class KindlerWickline : MonoBehaviour, IKindlerMove
     // Didengarkan oleh gambar, suara, dan pelajaran.
     public event Action Thrown;
     public event Action Released;
+    public event Action Missed; // tombolnya ditekan, tetapi tidak ada yang bisa dipegang
 
     private const float BlockedTime = 0.08f;
+    private const float MinReach = 1f;
     private const float RegrabTime = 0.25f;
+
+    // Saat yang baik untuk melepas: sudah lewat dari bawah jangkar, dan masih melaju ke atas.
+    private const float ReleasePast = 0.4f; // bagian dari panjang tali, ke samping
+    private const float ReleaseRise = 2f;
 
     // Sebuah jangkar: pelita, bara, musuh ringan, atau titik terdekat di sumbu ledak.
     private struct Target
@@ -55,6 +61,38 @@ public class KindlerWickline : MonoBehaviour, IKindlerMove
     // Untuk penanda: jangkar yang akan dipilih kalau tombolnya ditekan sekarang.
     public bool HasAim => aimed.Exists;
     public Vector2 AimPosition => aimed.Position;
+    public Component AimSource => aimed.source;
+    public Component HeldSource => held.source;
+
+    // Kecepatan Kindler kalau talinya dilepas sekarang.
+    public Vector2 LaunchVelocity
+    {
+        get
+        {
+            Vector2 velocity = body.linearVelocity;
+            if (isPulling) return velocity;
+
+            velocity *= tuning.lineLaunch;
+            if (velocity.y > 0f) velocity.y += tuning.lineLaunchLift;
+            return velocity;
+        }
+    }
+
+    public bool IsGoodRelease
+    {
+        get
+        {
+            if (!IsOnLine || isPulling || time < tuning.lineTapTime || body.linearVelocity.y < ReleaseRise) return false;
+            return (body.position.x - lastPosition.x) * Mathf.Sign(body.linearVelocity.x) > length * ReleasePast;
+        }
+    }
+
+    // Cukup dekat dan tidak terhalang dinding, ke arah mana pun.
+    public bool CanReach(Vector2 point)
+    {
+        float distance = Vector2.Distance(point, body.position);
+        return distance >= MinReach && distance <= tuning.lineReach && !IsBehindWall(point);
+    }
 
     private void Awake()
     {
@@ -75,6 +113,7 @@ public class KindlerWickline : MonoBehaviour, IKindlerMove
         bool isBusy = IsOnLine || fuse.IsRiding || health.IsDying || KindlerInput.IsBlocked || !melt.HasRoom();
         aimed = isBusy ? default : FindTarget();
         if (buffer > 0f && aimed.Exists) Throw();
+        else if (KindlerInput.LinePressed && !isBusy) Missed?.Invoke();
 
         // Dilepas: sebentar saja berarti ditarik, lebih lama berarti terlontar.
         if (!IsOnLine || isPulling || KindlerInput.LineHeld) return;
@@ -184,14 +223,7 @@ public class KindlerWickline : MonoBehaviour, IKindlerMove
 
     private void LetGo()
     {
-        Vector2 velocity = body.linearVelocity;
-        if (!isPulling)
-        {
-            velocity *= tuning.lineLaunch;
-            if (velocity.y > 0f) velocity.y += tuning.lineLaunchLift;
-        }
-
-        Finish(velocity);
+        Finish(LaunchVelocity);
     }
 
     private void Finish(Vector2 velocity)
@@ -257,7 +289,7 @@ public class KindlerWickline : MonoBehaviour, IKindlerMove
             var target = new Target { source = source, offset = offset };
             Vector2 toTarget = target.Position - body.position;
             float distance = toTarget.magnitude;
-            if (distance > tuning.lineReach || distance < 1f) return;
+            if (distance > tuning.lineReach || distance < MinReach) return;
 
             // Tanpa arah: ke atas dan ke depan.
             Vector2 wanted = aim != Vector2.zero ? aim : new Vector2(movement.Facing, 1.2f).normalized;

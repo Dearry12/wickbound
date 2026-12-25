@@ -60,7 +60,10 @@ public enum TextId
     ControllerName, ControllerNone, ControllerOn, ControllerOff,
 
     // Burst yang lebih jelas
-    BurstShort, NeedsBurst, BossNeedsBurst, BossFinish
+    BurstShort, NeedsBurst, BossNeedsBurst, BossFinish,
+
+    // Wickline
+    LetGo
 }
 
 public static class GameText
@@ -248,7 +251,9 @@ public static class GameText
         { TextId.BurstShort, "BURST" },
         { TextId.NeedsBurst, "NEEDS A BURST" },
         { TextId.BossNeedsBurst, "Only a Burst hurts him now. Every Burst counts, on him or on a lamp." },
-        { TextId.BossFinish, "FINISH HIM: Burst, or hold Strike and release." }
+        { TextId.BossFinish, "FINISH HIM: Burst, or hold Strike and release." },
+
+        { TextId.LetGo, "LET GO" }
     };
 
     public static string Get(TextId id) => id == TextId.None ? "" : Texts[id];

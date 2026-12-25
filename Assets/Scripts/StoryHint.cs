@@ -36,6 +36,9 @@ public class StoryHint : MonoBehaviour
 
     private const float CoverTime = 0.15f;
 
+    // Diatur oleh StoryGuide: tulisannya menyingkir selama Kindler memegang tali, supaya pelita dan talinya terlihat.
+    public bool IsAside { get; set; }
+
     private SpriteRenderer storyText;
     private SpriteRenderer howText;
     private float practiceTime;
@@ -107,8 +110,8 @@ public class StoryHint : MonoBehaviour
             transform.position = ScreenEdge.KeepInside(place, halfWidth);
         }
 
-        // Selama menu terbuka petunjuknya minggir, lalu kembali seperti semula.
-        cover = Mathf.MoveTowards(cover, KindlerInput.IsBlocked ? 0f : 1f, Time.unscaledDeltaTime / CoverTime);
+        // Selama menu terbuka atau talinya dipegang, petunjuknya minggir, lalu kembali seperti semula.
+        cover = Mathf.MoveTowards(cover, KindlerInput.IsBlocked || IsAside ? 0f : 1f, Time.unscaledDeltaTime / CoverTime);
 
         Color color = Color.Lerp(ColdTint, Color.white, storyAlpha);
         color.a = storyAlpha * cover;
