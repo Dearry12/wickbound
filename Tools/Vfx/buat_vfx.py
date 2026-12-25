@@ -211,9 +211,9 @@ def _(f, k, N): thrust(f, k, N, 84, 6, 6, y0=4)
 
 @fx("match_3", 160, 72, 32, 34, 8, note="Long Match 3: tusukan panjang")
 def _(f, k, N):
-    thrust(f, k, N, 100, 10, 3)
-    if k >= 1: thrust(f, k - 1, N - 2, 108, 3, 8, y0=8); thrust(f, k - 1, N - 2, 108, 3, 5, y0=-8)
-    Sparks(23, 8, (-.4, .4), (5, 10), (4, 7), start=1, r0=8, at=(92, 0)).draw(f, k)
+    thrust(f, k, N, 94, 10, 3)
+    if k >= 1: thrust(f, k - 1, N - 2, 90, 3, 8, y0=8); thrust(f, k - 1, N - 2, 90, 3, 5, y0=-8)
+    Sparks(23, 8, (-.4, .4), (2, 5), (4, 7), start=1, r0=6, at=(84, 0)).draw(f, k)
 
 def wax(f, k, seed, n, at, start=2):
     """Tetes lilin: lebih lambat dan lebih berat dari percikan."""
@@ -229,6 +229,35 @@ def _(f, k, N): crescent(f, k, N, -1.5, 1.5, 58, 21, 5, squash=.9, tilt=.12); wa
 def _(f, k, N):
     crescent(f, k, N, 2.5, -1.0, 70, 30, 7, squash=.9, tilt=-.1)
     wax(f, k, 33, 14, (56, -6), start=1)
+
+# Heavy dan Strike ke atas: jangkauan gambarnya sama dengan hitbox senjatanya.
+@fx("twin_heavy", 128, 128, 48, 62, 9, note="Twin Sparks Heavy: dua goresan besar bersilang")
+def _(f, k, N):
+    crescent(f, k, N - 1, 1.6, -.9, 66, 15, 2, squash=.78, tilt=-.2)
+    if k >= 1: crescent(f, k - 1, N - 1, -1.6, 1.0, 63, 13, 5, squash=.78, tilt=.2, hot=.6)
+    Sparks(24, 9, (-.6, .6), (2, 5), (4, 7), start=2, r0=60).draw(f, k)
+
+@fx("match_heavy", 160, 96, 32, 46, 10, note="Long Match Heavy: tusukan paling tebal")
+def _(f, k, N):
+    thrust(f, k, N, 106, 17, 4)
+    if k >= 1: thrust(f, k - 1, N - 2, 98, 4, 8, y0=14); thrust(f, k - 1, N - 2, 98, 4, 5, y0=-14)
+    Sparks(25, 12, (-.5, .5), (2, 6), (5, 9), start=1, r0=6, at=(94, 0)).draw(f, k)
+
+@fx("ladle_heavy", 224, 208, 88, 98, 11, note="Wax Ladle Heavy: hantaman terbesar, lilinnya tumpah")
+def _(f, k, N):
+    crescent(f, k, N, 2.5, -1.15, 92, 38, 6, squash=.86, tilt=-.1)
+    wax(f, k, 35, 18, (72, -10), start=1)
+
+@fx("twin_up", 96, 80, 48, 26, 5, note="Twin Sparks ke atas")
+def _(f, k, N): crescent(f, k, N, .35, 2.7, 42, 9, 4)
+
+@fx("match_up", 48, 128, 24, 28, 6, note="Long Match ke atas: tusukan tegak")
+def _(f, k, N):
+    f.x, f.y = f.y, -f.x
+    thrust(f, k, N, 82, 6, 1)
+
+@fx("ladle_up", 128, 112, 64, 32, 8, note="Wax Ladle ke atas")
+def _(f, k, N): crescent(f, k, N, .45, 2.65, 67, 22, 2)
 
 @fx("coat", 64, 64, 32, 32, 8, note="Lilin menempel di badan musuh")
 def _(f, k, N):

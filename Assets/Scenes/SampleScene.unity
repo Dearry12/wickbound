@@ -5550,6 +5550,91 @@ MonoBehaviour:
     loopFrom: -1
     sortingOrder: 8
     useRealTime: 0
+  - name: twin_heavy
+    frames:
+    - {fileID: 3710440049156560732, guid: 1c4ca9857125b4ea0ac680960c6a89fa, type: 3}
+    - {fileID: -6711137737095231529, guid: 1c4ca9857125b4ea0ac680960c6a89fa, type: 3}
+    - {fileID: 6523795040313703810, guid: 1c4ca9857125b4ea0ac680960c6a89fa, type: 3}
+    - {fileID: -8099496466134290025, guid: 1c4ca9857125b4ea0ac680960c6a89fa, type: 3}
+    - {fileID: 5754741827401034073, guid: 1c4ca9857125b4ea0ac680960c6a89fa, type: 3}
+    - {fileID: 3469204649958525689, guid: 1c4ca9857125b4ea0ac680960c6a89fa, type: 3}
+    - {fileID: -9150448454713796933, guid: 1c4ca9857125b4ea0ac680960c6a89fa, type: 3}
+    - {fileID: 3698839861556430279, guid: 1c4ca9857125b4ea0ac680960c6a89fa, type: 3}
+    - {fileID: -3839800142453295288, guid: 1c4ca9857125b4ea0ac680960c6a89fa, type: 3}
+    fps: 30
+    loopFrom: -1
+    sortingOrder: 8
+    useRealTime: 0
+  - name: match_heavy
+    frames:
+    - {fileID: -949067056136757485, guid: 11aa56f781ef6459a839fa2810ee8d6c, type: 3}
+    - {fileID: 4880031302650701234, guid: 11aa56f781ef6459a839fa2810ee8d6c, type: 3}
+    - {fileID: 811210427790239386, guid: 11aa56f781ef6459a839fa2810ee8d6c, type: 3}
+    - {fileID: -724209989147991149, guid: 11aa56f781ef6459a839fa2810ee8d6c, type: 3}
+    - {fileID: 9136253090741997800, guid: 11aa56f781ef6459a839fa2810ee8d6c, type: 3}
+    - {fileID: 5595323544908271869, guid: 11aa56f781ef6459a839fa2810ee8d6c, type: 3}
+    - {fileID: 4365374742258189056, guid: 11aa56f781ef6459a839fa2810ee8d6c, type: 3}
+    - {fileID: 383707447605505950, guid: 11aa56f781ef6459a839fa2810ee8d6c, type: 3}
+    - {fileID: 3328053412865675645, guid: 11aa56f781ef6459a839fa2810ee8d6c, type: 3}
+    - {fileID: -3433495882980804682, guid: 11aa56f781ef6459a839fa2810ee8d6c, type: 3}
+    fps: 30
+    loopFrom: -1
+    sortingOrder: 8
+    useRealTime: 0
+  - name: ladle_heavy
+    frames:
+    - {fileID: -5768401931873719485, guid: 3f96422f090dc440d9bec5edd2322964, type: 3}
+    - {fileID: -7681824541557088888, guid: 3f96422f090dc440d9bec5edd2322964, type: 3}
+    - {fileID: 4854356441222780244, guid: 3f96422f090dc440d9bec5edd2322964, type: 3}
+    - {fileID: 3562552263992819564, guid: 3f96422f090dc440d9bec5edd2322964, type: 3}
+    - {fileID: -2985589701941221642, guid: 3f96422f090dc440d9bec5edd2322964, type: 3}
+    - {fileID: 40539966906781739, guid: 3f96422f090dc440d9bec5edd2322964, type: 3}
+    - {fileID: 9099324300957164932, guid: 3f96422f090dc440d9bec5edd2322964, type: 3}
+    - {fileID: -8171599495801417389, guid: 3f96422f090dc440d9bec5edd2322964, type: 3}
+    - {fileID: -7704745141829718461, guid: 3f96422f090dc440d9bec5edd2322964, type: 3}
+    - {fileID: -8753048343485022412, guid: 3f96422f090dc440d9bec5edd2322964, type: 3}
+    - {fileID: -6043913025420907935, guid: 3f96422f090dc440d9bec5edd2322964, type: 3}
+    fps: 30
+    loopFrom: -1
+    sortingOrder: 8
+    useRealTime: 0
+  - name: twin_up
+    frames:
+    - {fileID: 7498831702696622935, guid: 8691585a0157b4d9fb95fe4a5d29dd45, type: 3}
+    - {fileID: -1242550887599136067, guid: 8691585a0157b4d9fb95fe4a5d29dd45, type: 3}
+    - {fileID: -1793419279308431790, guid: 8691585a0157b4d9fb95fe4a5d29dd45, type: 3}
+    - {fileID: 5902815580438088955, guid: 8691585a0157b4d9fb95fe4a5d29dd45, type: 3}
+    - {fileID: 5106682055768151797, guid: 8691585a0157b4d9fb95fe4a5d29dd45, type: 3}
+    fps: 30
+    loopFrom: -1
+    sortingOrder: 8
+    useRealTime: 0
+  - name: match_up
+    frames:
+    - {fileID: 6589590730619641943, guid: 661d5514a6f6e41e885712ba2d432a28, type: 3}
+    - {fileID: -7237526698052900323, guid: 661d5514a6f6e41e885712ba2d432a28, type: 3}
+    - {fileID: 208719430902752977, guid: 661d5514a6f6e41e885712ba2d432a28, type: 3}
+    - {fileID: 2752082603724846846, guid: 661d5514a6f6e41e885712ba2d432a28, type: 3}
+    - {fileID: 2041161724537166339, guid: 661d5514a6f6e41e885712ba2d432a28, type: 3}
+    - {fileID: -6154767240785220859, guid: 661d5514a6f6e41e885712ba2d432a28, type: 3}
+    fps: 30
+    loopFrom: -1
+    sortingOrder: 8
+    useRealTime: 0
+  - name: ladle_up
+    frames:
+    - {fileID: 7277976338775373922, guid: 3dc642b42e6e9474683f94fc3d48008c, type: 3}
+    - {fileID: 5972354306593729908, guid: 3dc642b42e6e9474683f94fc3d48008c, type: 3}
+    - {fileID: -4302020406864848652, guid: 3dc642b42e6e9474683f94fc3d48008c, type: 3}
+    - {fileID: -3654405918048754270, guid: 3dc642b42e6e9474683f94fc3d48008c, type: 3}
+    - {fileID: 2364924654383303013, guid: 3dc642b42e6e9474683f94fc3d48008c, type: 3}
+    - {fileID: 3805770501577967079, guid: 3dc642b42e6e9474683f94fc3d48008c, type: 3}
+    - {fileID: -5356517182631749106, guid: 3dc642b42e6e9474683f94fc3d48008c, type: 3}
+    - {fileID: -5303647521232336493, guid: 3dc642b42e6e9474683f94fc3d48008c, type: 3}
+    fps: 30
+    loopFrom: -1
+    sortingOrder: 8
+    useRealTime: 0
 --- !u!1 &384974021
 GameObject:
   m_ObjectHideFlags: 0

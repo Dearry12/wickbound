@@ -118,8 +118,9 @@ public class KindlerEffects : MonoBehaviour
 
     private void OnStruck(bool hitSomething)
     {
-        string slash = strike.IsUpward ? "slash_up" : strike.IsHeavy ? "slash_heavy" : weapons.Current.slash + "_" + (strike.ComboStep + 1);
-        EffectPlayer.Play(slash, player.transform.position, player.Facing, player.transform);
+        // Setiap senjata punya gambarnya sendiri, sepanjang jangkauan hitbox-nya.
+        string swing = strike.IsUpward ? "up" : strike.IsHeavy ? "heavy" : (strike.ComboStep + 1).ToString();
+        EffectPlayer.Play(weapons.Current.slash + "_" + swing, player.transform.position, player.Facing, player.transform);
     }
 
     // Burst punya gambar ledakannya sendiri.

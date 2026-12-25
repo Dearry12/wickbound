@@ -1,0 +1,467 @@
+fileFormatVersion: 2
+guid: 3f96422f090dc440d9bec5edd2322964
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5768401931873719485
+    second: fx_ladle_heavy_0
+  - first:
+      213: -7681824541557088888
+    second: fx_ladle_heavy_1
+  - first:
+      213: 4854356441222780244
+    second: fx_ladle_heavy_2
+  - first:
+      213: 3562552263992819564
+    second: fx_ladle_heavy_3
+  - first:
+      213: -2985589701941221642
+    second: fx_ladle_heavy_4
+  - first:
+      213: 40539966906781739
+    second: fx_ladle_heavy_5
+  - first:
+      213: 9099324300957164932
+    second: fx_ladle_heavy_6
+  - first:
+      213: -8171599495801417389
+    second: fx_ladle_heavy_7
+  - first:
+      213: -7704745141829718461
+    second: fx_ladle_heavy_8
+  - first:
+      213: -8753048343485022412
+    second: fx_ladle_heavy_9
+  - first:
+      213: -6043913025420907935
+    second: fx_ladle_heavy_10
+  - first:
+      213: -6099155591010212560
+    second: fx_ladle_heavy_11
+  - first:
+      213: 4592166620466972546
+    second: fx_ladle_heavy_12
+  - first:
+      213: 3513269730883981375
+    second: fx_ladle_heavy_13
+  - first:
+      213: 2236980269771527634
+    second: fx_ladle_heavy_14
+  - first:
+      213: 6143732365711108235
+    second: fx_ladle_heavy_15
+  - first:
+      213: -915261662926468873
+    second: fx_ladle_heavy_16
+  - first:
+      213: 3609283563501826284
+    second: fx_ladle_heavy_17
+  - first:
+      213: 499519253422669665
+    second: fx_ladle_heavy_18
+  - first:
+      213: -117383184680820089
+    second: fx_ladle_heavy_19
+  - first:
+      213: -5353543175584513847
+    second: fx_ladle_heavy_20
+  - first:
+      213: -1089740632322471058
+    second: fx_ladle_heavy_21
+  - first:
+      213: -4136966700688953282
+    second: fx_ladle_heavy_22
+  - first:
+      213: 1318285171281292180
+    second: fx_ladle_heavy_23
+  - first:
+      213: -6869111099800664428
+    second: fx_ladle_heavy_24
+  - first:
+      213: 7450334059817619739
+    second: fx_ladle_heavy_25
+  - first:
+      213: -3282430785349482749
+    second: fx_ladle_heavy_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fx_ladle_heavy_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 448
+        height: 416
+      alignment: 9
+      pivot: {x: 0.39286, y: 0.47115}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 509c1859c08934c43b415e8dc6986d29
+      internalID: -5768401931873719485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ladle_heavy_1
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 448
+        height: 416
+      alignment: 9
+      pivot: {x: 0.39286, y: 0.47115}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9172b5da76cc74dedbfd592024b07918
+      internalID: -7681824541557088888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ladle_heavy_2
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 448
+        height: 416
+      alignment: 9
+      pivot: {x: 0.39286, y: 0.47115}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 104b4f257d84c4964889897baefcbd21
+      internalID: 4854356441222780244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ladle_heavy_3
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 0
+        width: 448
+        height: 416
+      alignment: 9
+      pivot: {x: 0.39286, y: 0.47115}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a280268ab003040af8c323cf44a274c5
+      internalID: 3562552263992819564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ladle_heavy_4
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 0
+        width: 448
+        height: 416
+      alignment: 9
+      pivot: {x: 0.39286, y: 0.47115}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c019e0c0913854878a1a2fb0d9cabb43
+      internalID: -2985589701941221642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ladle_heavy_5
+      rect:
+        serializedVersion: 2
+        x: 2240
+        y: 0
+        width: 448
+        height: 416
+      alignment: 9
+      pivot: {x: 0.39286, y: 0.47115}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2aef1bc3be7a4d87997f5fda6977fe2
+      internalID: 40539966906781739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ladle_heavy_6
+      rect:
+        serializedVersion: 2
+        x: 2688
+        y: 0
+        width: 448
+        height: 416
+      alignment: 9
+      pivot: {x: 0.39286, y: 0.47115}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bb150f181ff242afb92deedf0aad156
+      internalID: 9099324300957164932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ladle_heavy_7
+      rect:
+        serializedVersion: 2
+        x: 3136
+        y: 0
+        width: 448
+        height: 416
+      alignment: 9
+      pivot: {x: 0.39286, y: 0.47115}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1dcdd030f3bea45db98efba06cf75c1d
+      internalID: -8171599495801417389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ladle_heavy_8
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 0
+        width: 448
+        height: 416
+      alignment: 9
+      pivot: {x: 0.39286, y: 0.47115}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a037bbe500bfc4410aee88caae40ae61
+      internalID: -7704745141829718461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ladle_heavy_9
+      rect:
+        serializedVersion: 2
+        x: 4032
+        y: 0
+        width: 448
+        height: 416
+      alignment: 9
+      pivot: {x: 0.39286, y: 0.47115}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d5b04081b37341d0a16c1624a17a8f3
+      internalID: -8753048343485022412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_ladle_heavy_10
+      rect:
+        serializedVersion: 2
+        x: 4480
+        y: 0
+        width: 448
+        height: 416
+      alignment: 9
+      pivot: {x: 0.39286, y: 0.47115}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eac09b622ba6348119163e70ebfda76b
+      internalID: -6043913025420907935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 24481e23f0ef445208f15b8945017035
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      fx_ladle_heavy_0: -5768401931873719485
+      fx_ladle_heavy_1: -7681824541557088888
+      fx_ladle_heavy_10: -6043913025420907935
+      fx_ladle_heavy_2: 4854356441222780244
+      fx_ladle_heavy_3: 3562552263992819564
+      fx_ladle_heavy_4: -2985589701941221642
+      fx_ladle_heavy_5: 40539966906781739
+      fx_ladle_heavy_6: 9099324300957164932
+      fx_ladle_heavy_7: -8171599495801417389
+      fx_ladle_heavy_8: -7704745141829718461
+      fx_ladle_heavy_9: -8753048343485022412
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

@@ -54,7 +54,10 @@ public enum TextId
     SoundOff, NoMovesYet, Credits, CreditsGame, CreditsMusic, CreditsSound, CreditsTools,
 
     // Latihan Burst
-    PracticeDash, PracticeStrike, NoEmberNear, BurstDamage
+    PracticeDash, PracticeStrike, NoEmberNear, BurstDamage,
+
+    // Controller
+    ControllerName, ControllerNone, ControllerOn, ControllerOff
 }
 
 public static class GameText
@@ -232,7 +235,12 @@ public static class GameText
         { TextId.PracticeDash, "DASH leaves an ember." },
         { TextId.PracticeStrike, "STRIKE an enemy next to an ember." },
         { TextId.NoEmberNear, "No ember nearby. Dash first." },
-        { TextId.BurstDamage, "4x damage" }
+        { TextId.BurstDamage, "4x damage" },
+
+        { TextId.ControllerName, "Controller: " },
+        { TextId.ControllerNone, "Controller: not detected" },
+        { TextId.ControllerOn, "Controller connected" },
+        { TextId.ControllerOff, "Controller disconnected" }
     };
 
     public static string Get(TextId id) => id == TextId.None ? "" : Texts[id];

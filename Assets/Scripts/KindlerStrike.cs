@@ -102,6 +102,12 @@ public class KindlerStrike : MonoBehaviour
         else Strike(damage, tuning.strikeKnockback, 0f);
     }
 
+    // Setelah berganti, jeda senjata lama tidak boleh menahan senjata yang lebih cepat.
+    public void UseNewCooldown()
+    {
+        nextStrikeTime = Mathf.Min(nextStrikeTime, lastStrikeTime + weapons.Current.cooldown);
+    }
+
     // Senjata baru langsung menyerang, tanpa menunggu jeda senjata lama.
     public void StrikeOpening()
     {

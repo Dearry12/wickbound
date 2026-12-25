@@ -97,6 +97,7 @@ public class PauseMenu : MonoBehaviour
 
         isPaused = false;
         Time.timeScale = 1f;
+        if (CombatFeel.Instance != null) CombatFeel.Instance.ResumeTime();
         controllerLostLabel.enabled = false;
         panel.SetActive(false);
         StartCoroutine(UnblockInput());

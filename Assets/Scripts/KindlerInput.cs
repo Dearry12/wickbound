@@ -19,7 +19,12 @@ public static class KindlerInput
 
     public static bool IsPaused { get; set; }   // diatur oleh PauseMenu
     public static bool IsWatching { get; set; } // diatur oleh PowerMoment
-    public static bool IsChoosing { get; set; } // diatur oleh KindlerPass: arah dipakai untuk memilih senjata
+
+    // Diatur oleh KindlerPass. Arah yang ditekan setelah ini memilih senjata.
+    // Arah yang sudah ditahan sebelumnya tetap menjadi arah lari sampai dilepas.
+    public static bool IsChoosing { get; private set; }
+    private static float carriedMove;
+    private static Vector2 carriedAim;
 
     // Kindler tidak menerima tombol apa pun.
     public static bool IsBlocked => IsPaused || IsWatching;
@@ -107,9 +112,16 @@ public static class KindlerInput
     {
         get
         {
-            float move = 0f;
-            if (IsBlocked || IsChoosing) return move;
+            if (IsBlocked) return 0f;
+            return IsChoosing ? carriedMove : HeldMove;
+        }
+    }
 
+    private static float HeldMove
+    {
+        get
+        {
+            float move = 0f;
             var keyboard = Keyboard.current;
             if (keyboard != null)
             {
@@ -205,6 +217,59 @@ public static class KindlerInput
             if (gamepad != null && aim == Vector2.zero) aim = Stick(gamepad) + gamepad.dpad.ReadValue();
             return aim.magnitude > VerticalThreshold ? aim.normalized : Vector2.zero;
         }
+    }
+
+    public static void BeginChoosing()
+    {
+        IsChoosing = true;
+        carriedMove = HeldMove;
+        carriedAim = new Vector2(carriedMove, HeldVertical);
+    }
+
+    public static void EndChoosing()
+    {
+        IsChoosing = false;
+    }
+
+    // Arah baru untuk memilih senjata, atau nol. Dipanggil setiap frame selama memilih.
+    public static Vector2 ReadChoice()
+    {
+        // Begitu dilepas atau dibalik, sebuah arah tidak lagi dibawa: tekanan berikutnya adalah pilihan.
+        if (HeldMove != carriedMove) carriedMove = 0f;
+        if (!IsHeld(Vector2.right * carriedAim.x)) carriedAim.x = 0f;
+        if (!IsHeld(Vector2.up * carriedAim.y)) carriedAim.y = 0f;
+
+        Vector2 choice = Vector2.zero;
+        foreach (Vector2 direction in Directions)
+        {
+            bool isCarried = direction == Vector2.right * carriedAim.x || direction == Vector2.up * carriedAim.y;
+            if (!isCarried && IsHeld(direction)) choice += direction;
+        }
+
+        return choice.normalized;
+    }
+
+    private static readonly Vector2[] Directions = { Vector2.up, Vector2.right, Vector2.down, Vector2.left };
+
+    private static float HeldVertical => IsHeld(Vector2.up) ? 1f : IsHeld(Vector2.down) ? -1f : 0f;
+
+    // Stik hanya dihitung untuk satu arah, yaitu yang paling dekat.
+    private static bool IsHeld(Vector2 direction)
+    {
+        var keyboard = Keyboard.current;
+        if (keyboard != null)
+        {
+            if (direction.x < 0f && keyboard.aKey.isPressed) return true;
+            if (direction.x > 0f && keyboard.dKey.isPressed) return true;
+            if (direction.y < 0f && keyboard.sKey.isPressed) return true;
+            if (direction.y > 0f && keyboard.wKey.isPressed) return true;
+        }
+
+        var gamepad = Gamepad.current;
+        if (gamepad == null || direction == Vector2.zero) return false;
+
+        Vector2 aim = Stick(gamepad) + gamepad.dpad.ReadValue();
+        return Vector2.Dot(aim, direction) > Mathf.Max(VerticalThreshold, aim.magnitude * 0.7f);
     }
 
     // Dua tombol menu ini tidak ikut diblokir, karena dipakai saat menu terbuka.

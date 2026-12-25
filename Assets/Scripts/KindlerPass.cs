@@ -97,15 +97,16 @@ public class KindlerPass : MonoBehaviour
 
     private void OpenChoice()
     {
-        IsChoosing = KindlerInput.IsChoosing = true;
+        IsChoosing = true;
+        KindlerInput.BeginChoosing();
         Choice = weapons.Current;
         if (CombatFeel.Instance != null) CombatFeel.Instance.HoldSlow(tuning.passSlowScale);
     }
 
-    // Senjata yang letaknya paling searah dengan stik.
+    // Senjata yang letaknya paling searah. Arah lari yang sudah ditahan sejak tadi tidak ikut memilih.
     private void Point()
     {
-        Vector2 aim = KindlerInput.Aim;
+        Vector2 aim = KindlerInput.ReadChoice();
         if (aim == Vector2.zero) return;
 
         float best = 0.5f; // kira-kira 60 derajat
@@ -124,7 +125,8 @@ public class KindlerPass : MonoBehaviour
         isHolding = false;
         if (!IsChoosing) return;
 
-        IsChoosing = KindlerInput.IsChoosing = false;
+        IsChoosing = false;
+        KindlerInput.EndChoosing();
         if (CombatFeel.Instance != null) CombatFeel.Instance.HoldSlow(1f);
     }
 
@@ -134,6 +136,7 @@ public class KindlerPass : MonoBehaviour
         Vector2 from = transform.position;
         nextPassTime = Time.time + tuning.passCooldown;
         weapons.PassTo(next);
+        strike.UseNewCooldown();
 
         // Menyerang dulu, baru meninggalkan api, supaya apinya tersisa untuk Burst berikutnya.
         if (isPerfect)

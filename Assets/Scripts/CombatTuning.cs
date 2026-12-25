@@ -75,7 +75,7 @@ public class CombatTuning : ScriptableObject
     public float wildfireHeight = 2.2f; // lebih rendah dari satu anak tangga
 
     [Header("Pass the Flame: api berpindah ke senjata lain")]
-    public float passHoldTime = 0.18f;  // lebih lama dari ini: memilih, bukan mengganti
+    public float passHoldTime = 0.3f;  // lebih lama dari ini: memilih, bukan mengganti
     public float passSlowScale = 0.25f; // selama memilih
     public float passCooldown = 0.2f;
 

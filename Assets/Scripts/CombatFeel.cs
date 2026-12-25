@@ -64,6 +64,12 @@ public class CombatFeel : MonoBehaviour
         if (stopTimer <= 0f) Time.timeScale = RunningScale;
     }
 
+    // Setelah jeda: hit stop atau gerak lambat yang belum selesai dilanjutkan.
+    public void ResumeTime()
+    {
+        Time.timeScale = stopTimer > 0f ? 0f : RunningScale;
+    }
+
     // Kecepatan waktu di luar hit stop: yang paling lambat dari dua sebabnya.
     private float RunningScale => Mathf.Min(heldScale, slowTimer > 0f ? slowScale : 1f);
 

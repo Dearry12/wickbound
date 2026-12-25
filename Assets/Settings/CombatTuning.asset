@@ -56,7 +56,7 @@ MonoBehaviour:
   wildfireKnockback: 3
   wildfireReach: 6
   wildfireHeight: 2.2
-  passHoldTime: 0.18
+  passHoldTime: 0.3
   passSlowScale: 0.25
   passCooldown: 0.2
   leftFlameCooldown: 4

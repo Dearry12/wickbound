@@ -801,6 +801,126 @@
    ],
    "seconds": 0.4,
    "note": "Semua api arena padam: gelombang dingin dari tudung"
+  },
+  "twin_heavy": {
+   "file": "fx_twin_heavy.png",
+   "cell": [
+    256,
+    256
+   ],
+   "frames": 9,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    96,
+    124
+   ],
+   "pivot": [
+    0.375,
+    0.48438
+   ],
+   "seconds": 0.3,
+   "note": "Twin Sparks Heavy: dua goresan besar bersilang"
+  },
+  "match_heavy": {
+   "file": "fx_match_heavy.png",
+   "cell": [
+    320,
+    192
+   ],
+   "frames": 10,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    64,
+    92
+   ],
+   "pivot": [
+    0.2,
+    0.47917
+   ],
+   "seconds": 0.333,
+   "note": "Long Match Heavy: tusukan paling tebal"
+  },
+  "ladle_heavy": {
+   "file": "fx_ladle_heavy.png",
+   "cell": [
+    448,
+    416
+   ],
+   "frames": 11,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    176,
+    196
+   ],
+   "pivot": [
+    0.39286,
+    0.47115
+   ],
+   "seconds": 0.367,
+   "note": "Wax Ladle Heavy: hantaman terbesar, lilinnya tumpah"
+  },
+  "twin_up": {
+   "file": "fx_twin_up.png",
+   "cell": [
+    192,
+    160
+   ],
+   "frames": 5,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    96,
+    52
+   ],
+   "pivot": [
+    0.5,
+    0.325
+   ],
+   "seconds": 0.167,
+   "note": "Twin Sparks ke atas"
+  },
+  "match_up": {
+   "file": "fx_match_up.png",
+   "cell": [
+    96,
+    256
+   ],
+   "frames": 6,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    48,
+    56
+   ],
+   "pivot": [
+    0.5,
+    0.21875
+   ],
+   "seconds": 0.2,
+   "note": "Long Match ke atas: tusukan tegak"
+  },
+  "ladle_up": {
+   "file": "fx_ladle_up.png",
+   "cell": [
+    256,
+    224
+   ],
+   "frames": 8,
+   "fps": 30,
+   "loop": false,
+   "pivotPixels": [
+    128,
+    64
+   ],
+   "pivot": [
+    0.5,
+    0.28571
+   ],
+   "seconds": 0.267,
+   "note": "Wax Ladle ke atas"
   }
  }
 }
