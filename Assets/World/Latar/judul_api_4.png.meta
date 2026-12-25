@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 89e5134c9399f40f390ae3dc5fd52cb2
+guid: 925ef476bcf1646d4aac999da822eea0
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4645839126149155000
-    second: lilin_menu_dingin_0
+      213: 488222496447122625
+    second: judul_api_4_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -52,7 +52,7 @@ TextureImporter:
   alignment: 9
   spritePivot: {x: 0.5, y: 0}
   spritePixelsToUnits: 64
-  spriteBorder: {x: 8, y: 8, z: 8, w: 36}
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
@@ -74,7 +74,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: lilin_menu_dingin_0
+      name: judul_api_4_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 13
         y: 0
-        width: 40
-        height: 72
+        width: 46
+        height: 101
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8b84bbd0216597040800000000000000
-      internalID: 4645839126149155000
+      spriteID: 1ccc51816c386c600800000000000000
+      internalID: 488222496447122625
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      lilin_menu_dingin_0: 4645839126149155000
+      judul_api_4_0: 488222496447122625
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

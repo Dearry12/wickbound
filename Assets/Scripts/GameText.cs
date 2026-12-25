@@ -48,7 +48,13 @@ public enum TextId
     Story, HoldToSkip, Intro1, Intro2, Intro3, Intro4, Intro5, GoalClimb, GoalRelight,
 
     // Cara melakukannya, untuk petunjuk yang dulu hanya punya nama
-    KnotHow, LampsHow, HomeHow
+    KnotHow, LampsHow, HomeHow,
+
+    // Menu bilah
+    SoundOff, NoMovesYet, Credits, CreditsGame, CreditsMusic, CreditsSound, CreditsTools,
+
+    // Latihan Burst
+    PracticeDash, PracticeStrike, NoEmberNear, BurstDamage
 }
 
 public static class GameText
@@ -213,7 +219,20 @@ public static class GameText
 
         { TextId.KnotHow, "Dash past it, then strike it." },
         { TextId.LampsHow, "Dash under a lamp, then strike up." },
-        { TextId.HomeHow, "Dash into the furnace." }
+        { TextId.HomeHow, "Dash into the furnace." },
+
+        { TextId.SoundOff, "Sound effects are off" },
+        { TextId.NoMovesYet, "No moves learned yet." },
+        { TextId.Credits, "CREDITS" },
+        { TextId.CreditsGame, "GAME\nWickbound, made in Unity 6." },
+        { TextId.CreditsMusic, "MUSIC\nWritten for this game. Played with the FluidR3 GM\ninstruments by Frank Wen (MIT License)." },
+        { TextId.CreditsSound, "SOUND EFFECTS  (CC0, from OpenGameArt)\nKenney, rubberduck, artisticdude, StarNinjas, BMacZero,\nPagDev, JaggedStone, AntumDeluge, dave.des, cyberdevil,\nqubodup, Independent.nu, vehicle, NenadSimic" },
+        { TextId.CreditsTools, "Art, sound and code tools were written with AI assistance." },
+
+        { TextId.PracticeDash, "DASH leaves an ember." },
+        { TextId.PracticeStrike, "STRIKE an enemy next to an ember." },
+        { TextId.NoEmberNear, "No ember nearby. Dash first." },
+        { TextId.BurstDamage, "4x damage" }
     };
 
     public static string Get(TextId id) => id == TextId.None ? "" : Texts[id];

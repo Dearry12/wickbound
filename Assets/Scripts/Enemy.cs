@@ -122,6 +122,9 @@ public abstract class Enemy : MonoBehaviour, IStrikeTarget
     protected virtual bool CanBeHurtBy(bool isBurst, HitKind kind) => true;
     protected virtual bool TryStartNextPhase() => false;
 
+    // Apakah Burst ada gunanya sekarang. Dibaca BurstMarks.
+    public virtual bool IsOpenToBurst => !isDead && CanBeHurtBy(true, HitKind.Strike);
+
     // Pukulan yang memecahkan pelindung tidak ikut melukai.
     protected virtual bool TryBreakArmor(bool isBurst, HitKind kind) => false;
 

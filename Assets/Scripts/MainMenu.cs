@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Layar judul: empat lilin di dasar The Wickwell. Api yang sama melompat di antara pilihannya.
+// Layar judul: pilihan utama di kiri, pilihan kecil di bawahnya, dan Kindler di kanan.
 public class MainMenu : MonoBehaviour
 {
     [SerializeField] private string gameScene = "SampleScene";
@@ -12,13 +12,20 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private MenuPanel mainPanel;
     [SerializeField] private MenuPanel settingsPanel;
     [SerializeField] private MenuPanel startOverPanel;
+    [SerializeField] private MenuPanel movesPanel;
+    [SerializeField] private MenuPanel creditsPanel;
 
     [Header("Baris menu")]
     [SerializeField] private Button startButton;
     [SerializeField] private Button continueButton;
     [SerializeField] private Button settingsButton;
-    [SerializeField] private Button storyButton;
     [SerializeField] private Button quitButton;
+    [SerializeField] private Button storyButton;
+    [SerializeField] private Button movesButton;
+    [SerializeField] private Button creditsButton;
+
+    [Header("Credits")]
+    [SerializeField] private Button creditsBackButton;
 
     [Header("Konfirmasi mulai baru")]
     [SerializeField] private Button startOverButton;
@@ -34,13 +41,16 @@ public class MainMenu : MonoBehaviour
     {
         GameSave.StopTracking();
         bool hasProgress = GameSave.Data.hasProgress;
-        continueButton.gameObject.SetActive(hasProgress);
+        continueButton.interactable = hasProgress; // tanpa simpanan: tetap terlihat, tetapi redup
         mainPanel.SetFirst(hasProgress ? continueButton : startButton);
         mainPanel.Open();
 
         startButton.onClick.AddListener(OnStart);
         continueButton.onClick.AddListener(OnContinue);
         settingsButton.onClick.AddListener(() => mainPanel.OpenNext(settingsPanel));
+        movesButton.onClick.AddListener(() => mainPanel.OpenNext(movesPanel));
+        creditsButton.onClick.AddListener(() => mainPanel.OpenNext(creditsPanel));
+        creditsBackButton.onClick.AddListener(creditsPanel.Back);
         storyButton.onClick.AddListener(OnStory);
         quitButton.onClick.AddListener(OnQuit);
         startOverButton.onClick.AddListener(StartNew);

@@ -8,6 +8,7 @@ public class Door : MonoBehaviour
     [SerializeField] private Vector2 direction = Vector2.up; // jeruji mendatar bergeser ke samping
     [SerializeField] private float riseHeight = 8f;
     [SerializeField] private float riseTime = 1.2f;
+    [SerializeField] private Sound openSound;
 
     private Vector3 closedPosition;
     private float timer;
@@ -24,6 +25,7 @@ public class Door : MonoBehaviour
         closedPosition = transform.position;
         timer = instant ? riseTime : 0f;
         GetComponent<Collider2D>().enabled = false;
+        if (!instant) AudioManager.Play(openSound);
     }
 
     private void Update()

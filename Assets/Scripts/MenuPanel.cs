@@ -3,19 +3,19 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-// Satu halaman menu berisi lilin. Selalu ada yang terpilih, jadi menu bisa dipakai tanpa mouse.
+// Satu halaman menu berisi bilah. Selalu ada yang terpilih, jadi menu bisa dipakai tanpa mouse.
 // Esc atau tombol kanan controller kembali ke halaman sebelumnya.
+// Letak bilahnya diatur VerticalLayoutGroup, jadi yang disembunyikan tidak meninggalkan lubang.
 public class MenuPanel : MonoBehaviour
 {
-    // Berjajar: kiri dan kanan berpindah. Daftar: atas dan bawah. Bebas: diatur Unity menurut letaknya.
-    private enum Layout { Row, List, Free }
+    // Daftar: atas dan bawah berpindah. Bebas: diatur Unity menurut letaknya.
+    private enum Layout { List, Free }
 
     [SerializeField] private Selectable first;
     [SerializeField] private MenuPanel previous; // kosong untuk halaman pertama
     [SerializeField] private Layout layout;
-    [SerializeField] private float spacing = 110f; // jarak antarlilin yang berjajar
 
-    private readonly List<CandleRow> rows = new List<CandleRow>();
+    private readonly List<Selectable> rows = new List<Selectable>();
     private GameObject lastSelected;
 
     // Satu tekanan tombol hanya boleh menutup satu halaman.
@@ -27,8 +27,15 @@ public class MenuPanel : MonoBehaviour
     private void Update()
     {
         GameObject selected = EventSystem.current.currentSelectedGameObject;
-        if (selected != null && selected.transform.IsChildOf(transform)) lastSelected = selected;
-        else SelectRow();
+        if (selected != null && selected.transform.IsChildOf(transform))
+        {
+            if (selected != lastSelected) MenuSounds.Move();
+            lastSelected = selected;
+        }
+        else
+        {
+            SelectRow();
+        }
 
         if (previous != null && KindlerInput.BackPressed && !ChangedThisFrame) Back();
     }
@@ -49,6 +56,7 @@ public class MenuPanel : MonoBehaviour
 
     public void Back()
     {
+        MenuSounds.Back();
         gameObject.SetActive(false);
         previous.Show(); // kembali ke baris yang tadi membukanya
     }
@@ -67,41 +75,38 @@ public class MenuPanel : MonoBehaviour
     {
         changedFrame = Time.frameCount;
         gameObject.SetActive(true);
-        Arrange();
+        LinkRows();
         SelectRow();
     }
 
-    // Lilin yang disembunyikan tidak meninggalkan lubang, dan ujung kiri bersambung ke ujung kanan.
-    public void Arrange()
+    // Bilah paling bawah bersambung ke yang paling atas. Yang redup atau disembunyikan dilewati.
+    // Kiri dan kanan sengaja kosong: hanya itu yang menggeser volume, jadi atas dan bawah tidak pernah mengubahnya.
+    private void LinkRows()
     {
-        rows.Clear();
-        foreach (CandleRow row in GetComponentsInChildren<CandleRow>(false)) rows.Add(row);
         if (layout == Layout.Free) return;
+
+        rows.Clear();
+        foreach (MenuRow row in GetComponentsInChildren<MenuRow>(false))
+        {
+            if (row.Item.IsInteractable()) rows.Add(row.Item);
+        }
 
         for (int i = 0; i < rows.Count; i++)
         {
-            Selectable before = rows[(i + rows.Count - 1) % rows.Count].Item;
-            Selectable after = rows[(i + 1) % rows.Count].Item;
-            var navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnUp = before, selectOnDown = after };
-
-            // Lilin volume memakai atas dan bawah untuk mengubah tingginya, jadi tidak boleh pindah lilin.
-            if (rows[i].Item is Slider) navigation.selectOnUp = navigation.selectOnDown = null;
-
-            if (layout == Layout.Row)
+            rows[i].navigation = new Navigation
             {
-                navigation.selectOnLeft = before;
-                navigation.selectOnRight = after;
-                var place = (RectTransform)rows[i].transform;
-                place.anchoredPosition = new Vector2(Mathf.Round((i - (rows.Count - 1) * 0.5f) * spacing), place.anchoredPosition.y);
-            }
-
-            rows[i].Item.navigation = navigation;
+                mode = Navigation.Mode.Explicit,
+                selectOnUp = rows[(i + rows.Count - 1) % rows.Count],
+                selectOnDown = rows[(i + 1) % rows.Count]
+            };
         }
     }
 
     private void SelectRow()
     {
         bool canReturn = lastSelected != null && lastSelected.activeInHierarchy;
-        EventSystem.current.SetSelectedGameObject(canReturn ? lastSelected : first.gameObject);
+        GameObject row = canReturn ? lastSelected : first.gameObject;
+        lastSelected = row; // dipilih oleh menu, bukan oleh pemain, jadi tidak berbunyi
+        EventSystem.current.SetSelectedGameObject(row);
     }
 }

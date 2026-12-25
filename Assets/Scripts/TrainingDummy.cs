@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 // Sasaran latihan yang diam, untuk menguji Strike dan Burst.
@@ -9,6 +10,11 @@ public class TrainingDummy : MonoBehaviour, IStrikeTarget
     [SerializeField] private float flashDuration = 0.12f;
     [SerializeField] private Color strikeFlash = Color.white;
     [SerializeField] private Color burstFlash = new Color(0.96f, 0.60f, 0.14f);
+
+    [SerializeField] private bool isRooted; // tidak terdorong, supaya tetap di samping baranya
+
+    // Kena pukul. True kalau oleh Burst. Didengarkan oleh BurstPractice.
+    public event Action<bool> Struck;
 
     private Rigidbody2D body;
     private SpriteRenderer sprite;
@@ -26,6 +32,13 @@ public class TrainingDummy : MonoBehaviour, IStrikeTarget
         normalColor = sprite.color;
         startPosition = body.position;
         health = maxHealth;
+    }
+
+    public void PlaceAt(Vector2 position)
+    {
+        startPosition = position;
+        transform.position = position;
+        body.position = position;
     }
 
     private void Update()
@@ -56,6 +69,7 @@ public class TrainingDummy : MonoBehaviour, IStrikeTarget
 
         sprite.color = isBurst ? burstFlash : strikeFlash;
         flashTimer = flashDuration;
+        Struck?.Invoke(isBurst);
 
         if (health <= 0)
         {
@@ -65,6 +79,8 @@ public class TrainingDummy : MonoBehaviour, IStrikeTarget
             body.position = startPosition;
             return true;
         }
+
+        if (isRooted) return true;
 
         knockbackSpeed = direction * knockbackDistance / knockbackDuration;
         knockbackTimer = knockbackDuration;

@@ -21,6 +21,7 @@ public class CrustedAshling : Ashling
     }
 
     public override bool IsLight => false; // keraknya terlalu berat
+    public override bool IsOpenToBurst => !IsDefeated; // Burst memecahkan keraknya
     protected override bool CanBeHurtBy(bool isBurst, HitKind kind) => !HasCrust;
 
     protected override bool TryBreakArmor(bool isBurst, HitKind kind)

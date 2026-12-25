@@ -21,8 +21,8 @@ public class LessonLog : MonoBehaviour
     [SerializeField] private Lamp[] lamps;
     [SerializeField] private PowerMoment moment;
 
-    // Ledakan yang tidak disengaja sebelum tempat latihannya belum dihitung bisa, supaya tetap dijelaskan di sana.
-    [SerializeField] private float burstTaughtFromX;
+    // Kalau diisi, Burst baru dihitung bisa setelah latihannya selesai. Ledakan yang tidak disengaja belum cukup.
+    [SerializeField] private BurstPractice burstPractice;
 
     [Header("Bantuan yang menunggu")]
     [SerializeField] private int hitsBeforeFlashHint = 3;
@@ -161,7 +161,7 @@ public class LessonLog : MonoBehaviour
 
     private void OnExploded(Vector2 position, bool isHot)
     {
-        if (position.x >= burstTaughtFromX) Finish(Lesson.EmberBurst);
+        if (burstPractice == null) Finish(Lesson.EmberBurst);
     }
 
     private void OnStruck(bool hitSomething)

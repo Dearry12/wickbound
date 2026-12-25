@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-// Halaman Weapons: senjata yang sudah ditemukan berjajar seperti lilin. Memilihnya langsung memakainya.
+// Halaman Weapons: senjata yang sudah ditemukan tersusun sebagai bilah. Memilihnya langsung memakainya.
 [RequireComponent(typeof(MenuPanel))]
 public class WeaponsPage : MonoBehaviour
 {

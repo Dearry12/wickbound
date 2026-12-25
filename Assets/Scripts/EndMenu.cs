@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Akhir permainan: setelah kalimat penutup, dua lilin menawarkan kembali ke judul atau tinggal sebentar.
+// Akhir permainan: setelah kalimat penutup, dua bilah menawarkan kembali ke judul atau tinggal sebentar.
 public class EndMenu : MonoBehaviour
 {
     [SerializeField] private Furnace furnace;

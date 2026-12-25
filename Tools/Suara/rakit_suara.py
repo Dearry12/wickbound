@@ -246,5 +246,23 @@ save("snuffer_sapu", [cut("swishes__swish-13", 1, speed=0.18, low=120, fade_out=
 save("snuffer_hantam", [snap(volume=0.9), weight(1.0, name="pukul__hit35", speed=0.65, length=0.4), cut("rpg__metalPot3", 0.8, speed=0.55, fade_out=0.4), cut("metal__bong1", 0.45, speed=0.45, length=1.8, fade_out=1.0), cut("sfx100__slam_02", 1, speed=0.7),
                         cut("rpg__doorClose_3", 0.8, speed=0.55, high=500), cut("breaking__bfh1_rock_falling_01", 0.35, 0.12), cut("breaking__bfh1_rock_falling_09", 0.25, 0.4)], 0.5, 0.97, drive=3.0)
 
+# ---------- Langkah dan benda yang bergerak ----------
+for i, step in enumerate(["rpg__footstep02", "rpg__footstep03", "rpg__footstep04", "rpg__footstep05"], 1):
+    # Sepatu kecil di batu. Paling pelan dari semuanya, karena terdengar terus-menerus.
+    save(f"langkah_{i}", [cut(step, 1, length=0.16, speed=1.05, low=120), cut("rpg__cloth3", 0.15, low=300, length=0.12)], 0.12)
+
+# Jeruji ditarik naik: kunci lepas, rantai dan batu bergesek, lalu berhenti di atas.
+save("pintu_naik", [cut("rpg__metalLatch", 0.8, speed=0.8), cut("metalwood__metal_sheet_03", 0.5, 0.08, speed=0.55, length=0.9, fade_in=0.05, fade_out=0.3),
+                    cut("rpg__creak2", 0.5, 0.1, speed=0.7, length=0.9, fade_out=0.3), cut("rpg__doorClose_3", 0.7, 1.0, speed=0.75, low=60)], 0.24)
+save("pijakan_retak", [cut(CRACKS[0], 0.8), cut("breaking__bfh1_rock_falling_02", 0.5, 0.05, length=0.4), cut(CRACKS[2], 0.5, 0.25)], 0.18)
+save("pijakan_runtuh", [cut("breaking__bfh1_rock_breaking_01", 0.8, speed=0.95, length=0.7, fade_out=0.3), cut("breaking__bfh1_rock_falling_06", 0.4, 0.2)], 0.24)
+
+# ---------- Menu ----------
+# Kayu dan lilin yang kecil, bukan bunyi komputer. Memilih seperti sumbu yang tersambar api.
+save("menu_pindah", [cut("metalwood__wood_hit_03", 1, lead=0.003, length=0.06, speed=1.5, low=300, high=5000), cut("rpg__cloth3", 0.2, low=600, length=0.06)], 0.13)
+save("menu_pilih", [cut("metalwood__wood_hit_05", 0.8, lead=0.003, length=0.12, low=150), cut("swishes__swish-12", 0.5, 0.02, speed=0.5, low=300, fade_out=0.08),
+                    cut("fire__fire", 0.7, 0.05, start=11.4, length=0.45, low=700, fade_in=0.03, fade_out=0.35)], 0.2)
+save("menu_kembali", [cut("metalwood__wood_hit_07", 0.8, lead=0.003, length=0.1, speed=0.8, low=120), cut("sfx100__splash_01", 0.3, 0.02, low=2500, length=0.2, fade_out=0.16)], 0.16)
+
 for name, sources in used.items():
     print(f"{name}|{', '.join(sources)}")

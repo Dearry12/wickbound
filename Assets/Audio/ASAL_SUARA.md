@@ -87,6 +87,16 @@ yang ditulis dengan bantuan AI (Claude). Rekaman aslinya tidak disimpan di repo.
 | `snuffer_aba.wav` | metalwood / metal_sheet_03, rpg / creak2, sfx100 / metal_09 |
 | `snuffer_sapu.wav` | metalwood / metal_sheet_06, pukul / hit37, senjata / sword-thermos-scrape-04, swishes / swish-12, swishes / swish-13, swishes / swish-9 |
 | `snuffer_hantam.wav` | breaking / bfh1_rock_falling_01, breaking / bfh1_rock_falling_09, golok / golok_8, metal / bong1, pukul / hit35, rpg / doorClose_3, rpg / metalPot3, sfx100 / slam_02 |
+| `langkah_1.wav` | rpg / cloth3, rpg / footstep02 |
+| `langkah_2.wav` | rpg / cloth3, rpg / footstep03 |
+| `langkah_3.wav` | rpg / cloth3, rpg / footstep04 |
+| `langkah_4.wav` | rpg / cloth3, rpg / footstep05 |
+| `pintu_naik.wav` | metalwood / metal_sheet_03, rpg / creak2, rpg / doorClose_3, rpg / metalLatch |
+| `pijakan_retak.wav` | breaking / bfh1_rock_falling_02, metalwood / wood_cracking_01, metalwood / wood_cracking_04 |
+| `pijakan_runtuh.wav` | breaking / bfh1_rock_breaking_01, breaking / bfh1_rock_falling_06 |
+| `menu_pindah.wav` | metalwood / wood_hit_03, rpg / cloth3 |
+| `menu_pilih.wav` | fire / fire, metalwood / wood_hit_05, swishes / swish-12 |
+| `menu_kembali.wav` | metalwood / wood_hit_07, sfx100 / splash_01 |
 
 ## Musik (`Assets/Music`)
 

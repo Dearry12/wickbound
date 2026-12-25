@@ -22,6 +22,8 @@ public class SaveData
     public string weapon = "";                        // yang sedang dipegang
     public List<string> lessons = new List<string>(); // yang sudah pernah diajarkan, lihat LessonLog
 
+    public int bursts;                                // jumlah Ignition Burst, lihat BurstMarks
+
     // Pengaturan, bukan progres: tetap sama saat memulai permainan baru.
     public float volume = 0.8f; // efek suara. Namanya tetap, supaya simpanan lama terbaca.
     public float musicVolume = -1f; // -1: belum pernah diatur, jadi mengikuti volume

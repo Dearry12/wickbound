@@ -1,32 +1,30 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// Volume di halaman Settings: lilin yang memanjang dan memendek. Atas dan bawah mengubahnya, dari 0 sampai 10.
-[RequireComponent(typeof(Slider), typeof(CandleRow))]
+// Volume di halaman Settings, dari 0 sampai 10. Hanya kiri dan kanan yang mengubahnya.
+// Efek suara langsung berbunyi pada volume barunya. Musik memang sedang terdengar.
+[RequireComponent(typeof(Slider), typeof(MenuRow))]
 public class VolumeSlider : MonoBehaviour
 {
     private enum Channel { Music, SoundEffects }
 
     [SerializeField] private Channel channel;
-    [SerializeField] private Text label;
-    [SerializeField] private float shortest = 24f;
-    [SerializeField] private float tallest = 96f;
 
     private Slider slider;
-    private CandleRow candle;
+    private MenuRow row;
 
     private float SavedVolume => channel == Channel.Music ? GameSave.Data.MusicVolume : GameSave.Data.volume;
 
     private void Awake()
     {
         slider = GetComponent<Slider>();
-        candle = GetComponent<CandleRow>();
+        row = GetComponent<MenuRow>();
     }
 
     private void OnEnable()
     {
         slider.SetValueWithoutNotify(Mathf.Round(SavedVolume * slider.maxValue));
-        ShowLabel();
+        ShowValue();
         slider.onValueChanged.AddListener(OnChanged);
     }
 
@@ -43,21 +41,21 @@ public class VolumeSlider : MonoBehaviour
         if (channel == Channel.Music)
         {
             data.musicVolume = volume;
+            MenuSounds.Move();
         }
         else
         {
             data.musicVolume = data.MusicVolume; // berhenti mengikuti volume efek
             data.volume = volume;
+            MenuSounds.SampleEffect();
         }
 
         GameSave.Write();
-        ShowLabel();
+        ShowValue();
     }
 
-    private void ShowLabel()
+    private void ShowValue()
     {
-        TextId title = channel == Channel.Music ? TextId.Music : TextId.SoundEffects;
-        label.text = $"{GameText.Get(title)}\n{slider.value / slider.maxValue * 100f:0}%";
-        candle.SetHeight(Mathf.Lerp(shortest, tallest, slider.value / slider.maxValue));
+        row.Value.text = $"{slider.value / slider.maxValue * 100f:0}%";
     }
 }

@@ -13,6 +13,10 @@ public class CrumblingLedge : MonoBehaviour
     [SerializeField] private ParticleSystem debris;
     [SerializeField] private int debrisCount = 8;
 
+    [Header("Suara")]
+    [SerializeField] private Sound crackSound;    // mulai retak: tanda untuk segera pergi
+    [SerializeField] private Sound collapseSound;
+
     private Collider2D platform;
     private Vector3 restPosition;
     private float timer;
@@ -37,6 +41,7 @@ public class CrumblingLedge : MonoBehaviour
 
         isStepped = true;
         timer = crumbleTime;
+        AudioManager.Play(crackSound);
     }
 
     private void Update()
@@ -64,6 +69,7 @@ public class CrumblingLedge : MonoBehaviour
         visual.localPosition = restPosition;
         debris.transform.position = platform.transform.position;
         debris.Emit(debrisCount);
+        AudioManager.Play(collapseSound);
     }
 
     private void SetGone(bool gone)

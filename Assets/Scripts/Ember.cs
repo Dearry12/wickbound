@@ -5,11 +5,15 @@ using UnityEngine;
 public class Ember : MonoBehaviour
 {
     private const int MaxActive = 3;
+    private const float PulseSpeed = 16f;
 
     // Daftar semua bara yang sedang menyala, dari yang tertua.
     private static readonly List<Ember> active = new List<Ember>();
 
     public static IReadOnlyList<Ember> Active => active;
+
+    // Dipakai latihan Burst: bara tidak menua, jadi pemain tidak diburu waktu.
+    public static bool KeepsBurning { get; set; }
 
     [SerializeField] private float lifetime = 2f;
 
@@ -30,7 +34,11 @@ public class Ember : MonoBehaviour
     // Bara kecil dari Twin Sparks: ledakannya lebih lemah.
     public bool IsSmall { get; private set; }
 
+    // Ada musuh yang bisa diledakkan dengan bara ini sekarang. Diisi BurstMarks, terlihat sebagai denyut.
+    public bool IsReady { get; set; }
+
     private float age;
+    private float pictureTime; // tetap berjalan walaupun umurnya ditahan
     private bool isPlanted; // Left Flame: apinya di ujung senjata yang tertancap
 
     // Musuh tempat bara ini menempel, atau null.
@@ -121,7 +129,8 @@ public class Ember : MonoBehaviour
 
     private void Update()
     {
-        age += Time.deltaTime;
+        if (!KeepsBurning) age += Time.deltaTime;
+        pictureTime += Time.deltaTime;
 
         if (age >= lifetime)
         {
@@ -141,7 +150,9 @@ public class Ember : MonoBehaviour
         Sprite[] frames = left > 0.6f && !IsSmall ? large : left > 0.3f ? medium : small;
         if (IsHot && left > 0.3f) frames = hot;
 
-        flame.sprite = frames[(int)(age / frameTime) % frames.Length];
+        flame.sprite = frames[(int)(pictureTime / frameTime) % frames.Length];
+        float pulse = IsReady ? 1.2f + 0.2f * Mathf.Sin(pictureTime * PulseSpeed) : 1f;
+        flame.transform.localScale = new Vector3(pulse, pulse, 1f);
     }
 
     public void MakeSmall()

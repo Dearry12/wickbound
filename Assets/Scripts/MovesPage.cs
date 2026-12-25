@@ -8,17 +8,13 @@ using UnityEngine.UI;
 public class MovesPage : MonoBehaviour
 {
     [SerializeField] private MoveBook book;
-    [SerializeField] private LessonLog log;   // boleh kosong: semua gerakan ditampilkan
+    [SerializeField] private LessonLog log;   // kosong di layar judul: dibaca dari simpanan
     [SerializeField] private Button[] rows;  // satu untuk setiap isi buku, urutannya sama
     [SerializeField] private Button backRow;
 
-    [Header("Letak daftar")]
-    [SerializeField] private Vector2 firstPlace = new Vector2(-270f, 92f);
-    [SerializeField] private Vector2 step = new Vector2(128f, 24f);
-    [SerializeField] private int rowsPerColumn = 9;
-
     [Header("Peragaan")]
     [SerializeField] private GameObject preview; // hilang selama Back yang dipilih
+    [SerializeField] private Text empty;         // tampil selama belum ada gerakan yang dipelajari
     [SerializeField] private EchoImage echo;
     [SerializeField] private Text title;
     [SerializeField] private Text use;
@@ -41,18 +37,21 @@ public class MovesPage : MonoBehaviour
         int shown = 0;
         for (int i = 0; i < rows.Length; i++)
         {
-            bool isLearned = log == null || log.IsDone(book.entries[i].lesson);
+            bool isLearned = IsLearned(book.entries[i].lesson);
             rows[i].gameObject.SetActive(isLearned);
             if (!isLearned) continue;
 
-            int column = shown / rowsPerColumn;
-            int line = shown % rowsPerColumn;
-            ((RectTransform)rows[i].transform).anchoredPosition = firstPlace + new Vector2(column * step.x, -line * step.y);
             if (shown == 0) GetComponent<MenuPanel>().SetFirst(rows[i]);
             shown++;
         }
 
+        empty.enabled = shown == 0;
         if (shown == 0) GetComponent<MenuPanel>().SetFirst(backRow);
+    }
+
+    private bool IsLearned(Lesson lesson)
+    {
+        return log != null ? log.IsDone(lesson) : GameSave.Data.lessons.Contains(lesson.ToString());
     }
 
     private void Update()

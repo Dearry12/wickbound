@@ -2,19 +2,19 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-// Satu api kecil untuk seluruh menu. Melompat dari sumbu ke sumbu mengikuti pilihan pemain.
+// Satu api kecil untuk seluruh menu. Melompat dari bilah ke bilah mengikuti pilihan pemain.
 public class FlameCursor : MonoBehaviour
 {
     [SerializeField] private Image flame;
     [SerializeField] private Image glow;
     [SerializeField] private Sprite[] frames;
-    [SerializeField] private float hopTime = 0.13f;
-    [SerializeField] private float hopHeight = 16f;
+    [SerializeField] private float hopTime = 0.12f;
+    [SerializeField] private float hopHeight = 5f;
 
     private const float FrameTime = 0.09f;
     private const float FadeTime = 0.15f;
 
-    private CandleRow current;
+    private MenuRow current;
     private Vector3 from;
     private float hop = 1f; // 1 berarti sudah hinggap
     private float strength;
@@ -35,7 +35,7 @@ public class FlameCursor : MonoBehaviour
     private void LateUpdate()
     {
         GameObject selected = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
-        CandleRow row = selected != null && selected.activeInHierarchy ? selected.GetComponent<CandleRow>() : null;
+        MenuRow row = selected != null && selected.activeInHierarchy ? selected.GetComponent<MenuRow>() : null;
 
         if (row != current && row != null)
         {
@@ -47,7 +47,7 @@ public class FlameCursor : MonoBehaviour
         current = row;
         strength = Mathf.MoveTowards(strength, row != null && !IsBlownOut ? 1f : 0f, Time.unscaledDeltaTime / FadeTime);
         flame.enabled = glow.enabled = strength > 0f;
-        if (row != null) Follow(row.WickTip);
+        if (row != null) Follow(row.FlamePoint);
 
         flame.sprite = frames[(int)(Time.unscaledTime / FrameTime) % frames.Length];
         flame.transform.localScale = new Vector3(1f, strength, 1f);

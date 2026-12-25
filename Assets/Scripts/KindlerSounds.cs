@@ -8,6 +8,8 @@ public class KindlerSounds : MonoBehaviour
     [SerializeField] private Sound jump;
     [SerializeField] private Sound land;
     [SerializeField] private Sound dash;
+    [SerializeField] private Sound step;
+    [SerializeField] private float stepLength = 1.6f; // satu langkah setiap sekian unit
 
     [Header("Serangan")]
     // Satu suara untuk setiap tebasan dalam rangkaian. Yang terakhir paling berat.
@@ -54,6 +56,7 @@ public class KindlerSounds : MonoBehaviour
     private KindlerMelt melting;
     private KindlerWickline wickline;
     private KindlerFuse fuse;
+    private float walked;
 
     private void Awake()
     {
@@ -121,6 +124,23 @@ public class KindlerSounds : MonoBehaviour
         health.Died -= OnDied;
         health.Respawned -= OnRespawned;
         health.Rested -= OnRested;
+    }
+
+    // Langkah dihitung dari jarak, jadi iramanya selalu cocok dengan kecepatan lari.
+    private void Update()
+    {
+        bool isWalking = movement.IsGrounded && !movement.IsDashing && !movement.IsMelted && !movement.IsTaken;
+        if (!isWalking || Mathf.Abs(movement.Velocity.x) < 1f)
+        {
+            walked = stepLength * 0.5f; // langkah pertama terdengar lebih cepat
+            return;
+        }
+
+        walked += Mathf.Abs(movement.Velocity.x) * Time.deltaTime;
+        if (walked < stepLength) return;
+
+        walked -= stepLength;
+        AudioManager.Play(step);
     }
 
     private void OnJumped() => AudioManager.Play(jump);
